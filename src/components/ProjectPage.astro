@@ -1,0 +1,124 @@
+---
+// One project's page, written for a business that wants one like it: what they get at a glance, every
+// website feature, every ERP feature, the roles, then a call to talk. Heritage.Clo, Jual Tanah and PHYLLA
+// use it; each passes its words (src/content/<id>.ts) and the folder of its screenshots (public/assets/<folder>).
+// Unlike the kit's one-section-per-screen pages, every section here is as tall as its content (.hc-flow),
+// and each screenshot's frame fits the whole picture, so nothing is cropped and no screen is left half empty.
+import Base from "../layouts/Base.astro";
+import type { Feature } from "../content/heritage";
+
+type Part = { label: string; h2: string; features: Feature[] };
+interface Props {
+  path: string;
+  assets: string; // the folder in public/assets with the screenshots
+  heroPosition?: string; // where the hero window centres its picture (CSS object-position)
+  content: {
+    page: { title: string; description: string };
+    hero: { pill: string; pillMuted: string; h1: string; lead: string; primary: string; secondary: string; url: string; windowLabel: string };
+    pack: { label: string; h2: string; items: { icon: string; title: string; text: string }[] };
+    website: Part;
+    erp: Part;
+    roles: { label: string; h2: string; items: { title: string; text: string }[] };
+    statement: { label: string; text: string; cta: string };
+  };
+}
+const { path, assets, heroPosition = "top", content } = Astro.props;
+const { page, hero, pack, website, erp, roles, statement } = content;
+const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+const icons: Record<string, string> = {
+  shop: '<path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',
+  erp: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M12.5 9h5M12.5 13h5M12.5 17h3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+// Phone screenshots are 390x844 (some saved at twice that for sharp screens); the frame keeps that shape.
+const img = (f: Feature) => ({ src: `assets/${assets}/${f.shot}.webp`, w: f.phone ? 390 : 1440, h: f.phone ? 844 : 900 });
+const chunks = <T,>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+---
+<Base title={page.title} description={page.description} path={path}>
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#package"><span>{hero.pill}</span><span class="muted pill__more">{hero.pillMuted}</span></a>
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero__lead">{hero.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/#contact-form">{hero.primary}<Fragment set:html={arrow} /></a>
+          <a class="btn btn--secondary" href="#package">{hero.secondary}</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label={hero.windowLabel}>
+        <figure class="ly-piece shot" aria-hidden="true"><div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">{hero.url}</span></div><img src={`assets/${assets}/home.webp`} alt="" width="1440" height="900" style={`object-position: ${heroPosition}`}></figure>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section hc-flow" id="package" aria-labelledby="package-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label muted">{pack.label}</p>
+        <h2 id="package-h">{pack.h2}</h2>
+      </div>
+      <ul class="work grid">
+        {pack.items.map((w) => (
+          <li class="work__item span-4">
+            <span class="work__icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[w.icon]}></svg></span>
+            <h3>{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {[{ id: "website", part: website }, { id: "erp", part: erp }].map(({ id, part }) => (
+    <section class="section hc-flow hc-part" id={id} aria-labelledby={`${id}-h`}>
+      <div class="wrap">
+        <div class="section-head"><p class="t-label muted">{part.label}</p><h2 id={`${id}-h`}>{part.h2}</h2></div>
+        <div class="hc-rows">
+          {chunks(part.features, 2).map((row) => (
+            <div class="grid">
+              {row.map((f) => {
+                const s = img(f);
+                return (
+                  <article class="card card--row card--open span-6 hc-feat">
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                    <p class="hc-gain"><span class="hc-gain__k">What you get</span>{f.gain}</p>
+                    <div class="panel hc-panel">
+                      <figure class={f.phone ? "phone hc-shot hc-shot--phone" : "shot hc-shot"}><img src={s.src} alt={f.alt} width={s.w} height={s.h} loading="lazy"></figure>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section hc-flow" id="roles" aria-labelledby="roles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label muted">{roles.label}</p>
+        <h2 id="roles-h">{roles.h2}</h2>
+      </div>
+      <ul class="work grid">
+        {roles.items.map((r) => (
+          <li class="work__item span-4"><h3>{r.title}</h3><p class="muted">{r.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section statement hc-flow" id="why" data-moment="word-highlight" aria-labelledby="why-h">
+    <div class="wrap">
+      <div>
+        <h2 class="t-label" id="why-h">{statement.label}</h2>
+        <p class="mo-wh__text" set:html={statement.text}></p>
+        <div class="btn-row"><a class="btn btn--primary" href="/#contact-form">{statement.cta}<Fragment set:html={arrow} /></a></div>
+      </div>
+    </div>
+  </section>
+</Base>
