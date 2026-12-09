@@ -1,5 +1,6 @@
 ---
-// Every Metro's product: their logos on the first screen, then one screen per app with a picture of its site.
+// Every Metro's product: their logos on the first screen, straight on the page (each jumps to its app),
+// then one screen per app with a picture of its site.
 // A product shows here once it has a picture in `sites` and a logo in `logos`.
 import Base from "../layouts/Base.astro";
 import { products, statusLabel, productsSection, pageOf, isReady } from "../content/site";
@@ -31,12 +32,11 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
           <h1 id="products-h">{productsSection.h1}</h1>
           <p class="hero__lead">{productsSection.lead}</p>
         </div>
-        <div class="hero__window p-window" data-fx="painterly-landscape" data-fx-seed="3" role="img" aria-label={`The logos of Metro's apps: ${logoNames.join(", ")}${third ? " and a third app still locked" : ""}`}>
-          <ul class="ly-piece p-logos" aria-hidden="true">
-            {products.filter((p) => logos[p.id]).map((p) => { const l = logos[p.id]; return <li class="p-logo"><img class={`p-logo__img ${l.cls}`} src={l.ink} alt="" width={l.w} height={l.h}></li>; })}
-            {third && <li class="p-logo"><span class="p-logo__soon"><Fragment set:html={lock} /></span></li>}
-          </ul>
-        </div>
+        <ul class="p-logos p-logos--bare" aria-label={`The apps: ${logoNames.join(", ")}`}>
+          {products.filter((p) => logos[p.id]).map((p) => { const l = logos[p.id]; return (
+            <li class="p-logo"><a href={`#app-${p.id}`} aria-label={p.name}><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></a></li>
+          ); })}
+        </ul>
       </div>
     </div>
   </section>
