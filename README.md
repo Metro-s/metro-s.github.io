@@ -21,14 +21,18 @@ The nav's Products menu, the product cards and the footer update by themselves f
 step 3 is done, the page keeps showing the last product that has a showcase, and `npm run build`
 prints a reminder.
 
-## Add a client or partner project
-Heritage.Clo is the model: a page written for a business that wants one like it, feature by feature,
-each with what the business gets and a real screenshot.
+## Add a project page (partner work, or our own app before it launches)
+Heritage.Clo, Jual Tanah and PHYLLA are the model: a page written for a business that wants one like it,
+feature by feature, each with what the business gets and a real screenshot. All three share one layout,
+`src/components/ProjectPage.astro`; each has its own words and pictures.
 
-1. In `src/content/site.ts`, add the project to `products` with `status: "delivered"` (it shows as
-   "Partner project" in the menu, the footer and the Products page) and `page: "/<its id>"`.
-2. Put its screenshots (1440x900, webp) and logo (an ink and a white copy) in `public/assets/<its id>/`.
-3. Copy `src/content/heritage.ts` and `src/pages/heritage-clo.astro`, rename them, and change the words.
+1. In `src/content/site.ts`, add the project to `products` with `page: "/<its id>"` and a status:
+   `"delivered"` for a partner project (shows as "Partner project") or `"demo"` for our own app that
+   works but hasn't launched (shows as "Working demo", under "On the way" in the menu).
+2. Put its screenshots (webp: 1440x900 for a computer, 390x844 or twice that for a phone; the hero uses
+   `home.webp`) and logo (an ink and a white copy) in `public/assets/<folder>/`.
+3. Copy `src/content/jualtanah.ts` and `src/pages/jual-tanah.astro`, rename them, change the words, and
+   point the page at its folder (`assets="<folder>"`).
 4. Add its picture and logo to the `sites` and `logos` lists at the top of `src/pages/products.astro`.
 
 ## Preview on your computer
@@ -53,8 +57,9 @@ Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes `di
 ## Structure
 ```
 src/content/site.ts    Metro's copy and the product list
-src/content/<id>.ts    the words of a product's own page (estro.ts, heritage.ts)
-src/pages/<id>.astro   a product's own page (anana, estro, heritage-clo)
+src/content/<id>.ts    the words of a product's own page (estro.ts, heritage.ts, jualtanah.ts, phylla.ts)
+src/pages/<id>.astro   a product's own page (anana, estro, heritage-clo, jual-tanah, phylla)
+src/components/ProjectPage.astro  the layout the project pages share (Heritage.Clo, Jual Tanah, PHYLLA)
 src/showcase/          one folder per product with a showcase (its words and screens)
 src/showcase/index.ts  picks the newest live product to show
 src/pages/index.astro  the page

@@ -358,3 +358,11 @@ main > section.section.hc-flow + section.section.hc-flow { padding-top: 0; }
 .p-logo__img--heritage { height: 44px; }
 .split-col .p-logo__img--heritage { height: 40px; }
 .p-window .p-logo__img--heritage { height: clamp(44px, 5vw, 72px); }
+/* products page: Jual Tanah's logo is an icon beside its name, so it sits taller to match the others;
+   PHYLLA's is a long, thin wordmark, so it sits lower */
+.p-logo__img--jualtanah { height: 52px; }
+.split-col .p-logo__img--jualtanah { height: 42px; }
+.p-window .p-logo__img--jualtanah { height: clamp(46px, 5.2vw, 76px); }
+.p-logo__img--phylla { height: 26px; }
+.split-col .p-logo__img--phylla { height: 22px; }
+.p-window .p-logo__img--phylla { height: clamp(20px, 2.3vw, 32px); }
