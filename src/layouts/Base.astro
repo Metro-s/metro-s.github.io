@@ -4,8 +4,8 @@
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
 import { site, nav, products, statusLabel, closing, pageOf, isReady } from "../content/site";
 
-interface Props { title: string; description: string; path?: string }
-const { title, description, path = "" } = Astro.props;
+interface Props { title: string; description: string; path?: string; image?: string }
+const { title, description, path = "", image = "share.jpg" } = Astro.props;
 const url = site.url + path;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ready = products.filter(isReady);
@@ -14,12 +14,16 @@ const delivered = products.filter((p) => p.status === "delivered");
 const next = products.filter((p) => !isReady(p));
 const andList = (a: string[]) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const is = (a: unknown[]) => (a.length === 1 ? "is" : "are");
+const demo = products.filter((p) => p.status === "demo");
+const later = products.filter((p) => !isReady(p) && p.status !== "demo");
+// One short sentence per group, so the line never strings three "and"s together.
 const closingParts = [
   live.length && `${andList(live.map((p) => p.name))} ${is(live)} live`,
   delivered.length && `${andList(delivered.map((p) => p.name))} ${is(delivered)} built with ${delivered.length === 1 ? "a partner" : "partners"}`,
-  next.length && `${andList(next.map((p) => p.name))} ${is(next)} on the way`,
+  demo.length && `${andList(demo.map((p) => p.name))} ${demo.length === 1 ? "is a working demo" : "are working demos"}`,
+  later.length && `${andList(later.map((p) => p.name))} ${is(later)} on the way`,
 ].filter(Boolean) as string[];
-const closingLine = andList(closingParts) + ".";
+const closingLine = closingParts.map((t) => t + ".").join(" ");
 ---
 <!doctype html>
 <!-- type: software (a studio making its own software and building for partners: Metro's; anana, Heritage.Clo, Estro, Jual Tanah, PHYLLA)
@@ -37,7 +41,7 @@ const closingLine = andList(closingParts) + ".";
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={url}>
-<meta property="og:image" content={`${site.url}share.jpg`}>
+<meta property="og:image" content={`${site.url}${image}`}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">

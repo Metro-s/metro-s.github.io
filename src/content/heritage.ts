@@ -3,6 +3,8 @@
 // each feature says what it does in plain words, then what the business gets from it.
 // The screenshots are of the finished system (its sample shop), in public/assets/heritage.
 
+import type { Feature } from "../components/project";
+
 export const page = {
   title: "Heritage.Clo by Metro's: an online clothing shop with its own ERP",
   description:
@@ -31,11 +33,11 @@ export const pack = {
   ],
 };
 
-export type Feature = { title: string; text: string; gain: string; shot: string; alt: string; phone?: boolean };
 
 export const website = {
   label: "For your customers",
   h2: "The website your customers see",
+  lead: "Where customers shop, design their own shirts and follow their orders, on a laptop or a phone.",
   features: [
     {
       title: "A home page that sells",
@@ -91,6 +93,7 @@ export const website = {
 export const erp = {
   label: "For your team",
   h2: "The ERP: a private back office for your team",
+  lead: "The private back office where the team runs orders, custom orders, stock, customers and the website itself.",
   features: [
     {
       title: "Dashboard",

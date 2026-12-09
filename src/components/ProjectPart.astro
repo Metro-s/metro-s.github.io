@@ -1,0 +1,91 @@
+---
+// One part of a project, on its own page: every feature of its website (/<id>-website) or of its ERP
+// (/<id>-erp). Each feature is one row, its words beside its screenshot, the sides taking turns, so a
+// client reads one thing at a time. A switch at the top moves between the two parts and the overview;
+// the foot sends the reader to the other part and to the call to talk (buy or rent).
+import Base from "../layouts/Base.astro";
+import type { ProjectContent, PartKey } from "./project";
+import { partPath } from "./project";
+
+interface Props {
+  path: string; // the project's overview, e.g. "jual-tanah"
+  name: string;
+  assets: string; // the folder in public/assets with the screenshots
+  part: PartKey;
+  content: ProjectContent;
+}
+const { path, name, assets, part, content } = Astro.props;
+const here = content[part];
+const otherKey: PartKey = part === "website" ? "erp" : "website";
+const other = content[otherKey];
+const tabs: { key: PartKey | "overview"; label: string; href: string }[] = [
+  { key: "overview", label: "Overview", href: `/${path}` },
+  { key: "website", label: "The website", href: partPath(path, "website") },
+  { key: "erp", label: "The ERP", href: partPath(path, "erp") },
+];
+const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+const n = (i: number) => String(i + 1).padStart(2, "0");
+const title = `${name}: ${part === "website" ? "the website" : "the ERP"}, feature by feature · Metro's`;
+const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
+---
+<Base title={title} description={`${here.lead} Every feature of ${name}'s ${part === "website" ? "website" : "ERP"}, with what a business gets from it.`} path={partPath(path, part).slice(1)} image={`assets/${assets}/${here.features[0].shot}.webp`}>
+  <section class="section hc-flow pp-head" aria-labelledby="part-h">
+    <div class="wrap">
+      <nav class="pp-tabs" aria-label={`${name}'s pages`}>
+        {tabs.map((t) => <a class:list={["pp-tab", { "is-on": t.key === part }]} href={t.href} aria-current={t.key === part ? "page" : undefined}>{t.label}</a>)}
+      </nav>
+      <p class="t-label muted">{name} · {here.label}</p>
+      <h1 id="part-h">{here.h2}</h1>
+      <p class="t-lead muted pp-head__lead">{here.lead}</p>
+      <ol class="pp-index">
+        {here.features.map((f, i) => <li><a href={`#f${i + 1}`}><span class="pp-index__n">{n(i)}</span>{f.title}</a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section hc-flow pp-list" aria-label={`${here.h2}: every feature`}>
+    <div class="wrap">
+      {here.features.map((f, i) => (
+        <article class:list={["pp-feat grid", { "pp-feat--flip": i % 2 === 1 }]} id={`f${i + 1}`}>
+          <div class="pp-feat__text">
+            <p class="pp-feat__n">{n(i)}</p>
+            <h2 class="pp-feat__h">{f.title}</h2>
+            <p>{f.text}</p>
+            <p class="hc-gain"><span class="hc-gain__k">What you get</span>{f.gain}</p>
+          </div>
+          <div class="panel hc-panel pp-feat__pic">
+            {f.phone
+              ? <figure class="phone hc-shot hc-shot--phone pp-phone"><img src={`assets/${assets}/${f.shot}.webp`} alt={f.alt} width="390" height="844" loading="lazy"></figure>
+              : <figure class="shot hc-shot"><img src={`assets/${assets}/${f.shot}.webp`} alt={f.alt} width="1440" height="900" loading="lazy"></figure>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section hc-flow" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="section-head"><p class="t-label muted">Next</p><h2 id="next-h">{other.h2}</h2></div>
+      <div class="grid pp-doors">
+        <a class="pp-door span-6" href={partPath(path, otherKey)}>
+          <div class="panel hc-panel pp-door__pic">
+            <figure class="shot hc-shot"><img src={`assets/${assets}/${otherShot}.webp`} alt="" width="1440" height="900" loading="lazy"></figure>
+          </div>
+          <div class="pp-door__text">
+            <p class="t-label pp-door__tag">{otherKey === "website" ? "The website" : "The ERP"} <span class="muted">· {other.features.length} features</span></p>
+            <p class="muted">{other.lead}</p>
+            <p class="link pp-door__link">See every feature<Fragment set:html={arrow} /></p>
+          </div>
+        </a>
+        <div class="pp-door pp-door--talk span-6">
+          <div class="pp-door__text">
+            <p class="t-label pp-door__tag">One like this, for you</p>
+            <h3>{content.statement.cta}</h3>
+            <p class="muted">Tell us about your business. We build it with your brand and the features you need, and you buy it or rent it by the month.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="/#contact-form">Get in touch<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href={`/${path}`}>Back to {name}</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -4,7 +4,7 @@
 // The screenshots are of the working demo (its sample ads and accounts), in public/assets/jualtanah.
 // The website is in Malay first, so its screenshots are too; English can be switched on.
 
-import type { Feature } from "./heritage";
+import type { Feature } from "../components/project";
 
 export const page = {
   title: "Jual Tanah by Metro's: a land marketplace for Malaysia, with its own ERP",
@@ -37,6 +37,7 @@ export const pack = {
 export const website = {
   label: "For buyers and sellers",
   h2: "The website your users see",
+  lead: "Where people buy and sell land, find experts and learn before they buy, in Malay and English.",
   features: [
     {
       title: "A home page that gets people searching",
@@ -116,6 +117,7 @@ export const website = {
 export const erp = {
   label: "For your team",
   h2: "The ERP: a private back office for your team",
+  lead: "The private back office where the team reviews ads, looks after customers and experts, follows the money and edits the website.",
   features: [
     {
       title: "Dashboard",

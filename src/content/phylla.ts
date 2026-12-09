@@ -4,7 +4,7 @@
 // The screenshots are of the working demo (its sample couples and designs), in public/assets/phylla.
 // The website is in Malay first, so its screenshots are too; visitors switch to English in one tap.
 
-import type { Feature } from "./heritage";
+import type { Feature } from "../components/project";
 
 export const page = {
   title: "PHYLLA by Metro's: premium digital wedding invitations, with their own ERP",
@@ -37,6 +37,7 @@ export const pack = {
 export const website = {
   label: "For couples and their guests",
   h2: "The website couples and guests see",
+  lead: "Where couples choose and make their invitation, and where their guests open it, RSVP and leave their wishes.",
   features: [
     {
       title: "A home page with its own style",
@@ -116,6 +117,7 @@ export const website = {
 export const erp = {
   label: "For your team",
   h2: "The ERP: a private back office for your team",
+  lead: "The private back office where the team makes the designs, looks after every invitation, works with designers and sets the prices.",
   features: [
     {
       title: "Cover designer",
