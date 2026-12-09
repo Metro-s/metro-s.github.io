@@ -1,8 +1,8 @@
 ---
-// Jual Tanah's page: Metro's land marketplace with its own ERP, written for a business that wants one like it.
-// The layout is shared with the other project pages (src/components/ProjectPage.astro); the words live in
-// src/content/jualtanah.ts and the screenshots in public/assets/jualtanah.
+// Jual Tanah's overview page, written for a business that wants one like it: the shared layout is
+// src/components/ProjectPage.astro, the words src/content/jualtanah.ts, the screenshots public/assets/jualtanah.
+// Its website and ERP each have their own page: /jual-tanah-website and /jual-tanah-erp.
 import ProjectPage from "../components/ProjectPage.astro";
 import * as content from "../content/jualtanah";
 ---
-<ProjectPage path="jual-tanah" assets="jualtanah" content={content} />
+<ProjectPage path="jual-tanah" name="Jual Tanah" assets="jualtanah" content={content} />

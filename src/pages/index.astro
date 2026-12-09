@@ -1,8 +1,9 @@
 ---
 // Metro's home page: about the company, naming its products in the hero. Each product has its own page
-// (/anana, /heritage-clo, /estro) and
+// (/anana, /estro, /heritage-clo, /jual-tanah, /phylla) and
 // /products lists them all. The words come from src/content/site.ts; this file is layout only.
 import Base from "../layouts/Base.astro";
+import OfferSection from "../components/OfferSection.astro";
 import { site, hero, about, contact, CONTACT_EMAIL, FORM_ENDPOINT } from "../content/site";
 
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
@@ -49,6 +50,8 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
     </div>
   </section>
 
+  <OfferSection />
+
   <section class="section" id="contact-form" style="--h: 1" aria-labelledby="write-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -74,6 +77,14 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
             <p class="form__status" role="status" data-form-status></p>
             {!FORM_ENDPOINT && <p class="t-small muted">{contact.note}</p>}
           </form>
+          <!-- a link such as /?topic=rent#contact-form ("Ask us for a price") picks the matching topic -->
+          <script is:inline>
+          (function () {
+            var t = new URLSearchParams(location.search).get('topic'), sel = document.getElementById('f-topic');
+            if (!t || !sel) return;
+            for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text.toLowerCase().indexOf(t.toLowerCase()) !== -1) { sel.selectedIndex = i; break; }
+          })();
+          </script>
         </div>
       </div>
     </div>

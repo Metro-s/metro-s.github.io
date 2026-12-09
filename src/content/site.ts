@@ -125,7 +125,7 @@ export const productsSection = {
   title: "Products from Metro's: Estro, anana, Heritage.Clo, Jual Tanah and PHYLLA",
   description: "Every app Metro's makes: Estro, an online vinyl record shop, and anana, a wedding card generator, both live now; Heritage.Clo, a clothing shop with its own ERP, built with a partner; and Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, both working demos.",
   h1: "Apps from Metro's, one problem each",
-  lead: "Estro, an online vinyl record shop, is open now. anana, a wedding card generator, is live from RM5 for one day. Heritage.Clo, a clothing shop with its own ERP, is our first partner project. Jual Tanah and PHYLLA, each with its own ERP, are working demos.",
+  lead: "Estro, an online vinyl record shop, is open now. anana, a wedding card generator, is live from RM5 for one day. Heritage.Clo, a clothing shop with its own ERP, is our first partner project. Jual Tanah and PHYLLA, each with its own ERP, are working demos. We build any of them for your business, to buy or to rent by the month.",
   heads: { anana: "anana, the wedding card generator", "heritage-clo": "Heritage.Clo, the clothing shop and ERP", estro: "Estro, the vinyl record shop", "jual-tanah": "Jual Tanah, the land marketplace and ERP", phylla: "PHYLLA, the wedding invitations and ERP" } as Record<string, string>,
   third: { label: "Metro's third app", text: "A third idea is in the works. <strong>We will name it</strong> when there is something to show." },
 };
@@ -137,27 +137,51 @@ export const about = {
     "Metro's is an ICT company that started in 2026. We design, build and run apps, our own and our partners'. anana came first, Heritage.Clo was <strong>our first partner project</strong>, Estro, our vinyl record shop, is open now, and Jual Tanah and PHYLLA are working demos.",
   work: [
     { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, then Estro, a vinyl record shop; Jual Tanah, a land marketplace, and PHYLLA, wedding invitations, are next." },
-    { icon: "client", title: "Apps for clients", text: "We also build for clients and partners: web apps, mobile apps and digital tools. Heritage.Clo, a clothing shop with its own ERP, was our first." },
+    { icon: "client", title: "Apps for clients", text: "We also build for clients and partners: websites with their own ERP, web apps and digital tools. Buy one outright, or rent it by the month. Heritage.Clo, a clothing shop with its own ERP, was our first." },
     { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
   ],
 };
 
+// How a client gets a system like the ones on the project pages: bought outright, or rented by the month.
+// Shown on every project page and the home page. No prices here: each system is priced for its client.
+export const offer = {
+  label: "Two ways to get one",
+  h2: "Buy it, or rent it by the month",
+  lead: "Every system is built for your business, with your brand, your words and the features you need. Then you choose how to pay for it.",
+  items: [
+    {
+      icon: "key",
+      title: "Buy it",
+      text: "Pay for the build once, and the system is yours to run. If you like, we keep hosting and looking after it for you.",
+      points: ["One price for the build", "Your brand, your words, your features", "Hosting and care from us, if you want it"],
+    },
+    {
+      icon: "calendar",
+      title: "Rent it",
+      text: "Pay by the month and start sooner, with much less to pay up front. We host it, keep it running, fix it and update it for as long as you rent.",
+      points: ["Less to pay up front", "Hosting, fixes and updates included", "A system that keeps improving"],
+    },
+  ],
+  cta: "Ask us for a price",
+  ctaHref: "/?topic=rent#contact-form",
+};
+
 export const contact = {
   h2: "Write to Metro's",
-  text: "Partnerships, client work, hiring or press: tell us what you have in mind and we answer by email.",
+  text: "A system to buy or rent, a partnership, hiring or press: tell us what you have in mind and we answer by email.",
   fields: {
     name: "Your name",
     nameError: "Write the name we should answer to.",
     email: "Email",
     emailError: "Write an email address with an @, like name@example.com.",
     topic: "What it is about",
-    topics: ["Partnerships", "Client work", "Hiring", "Press"],
+    topics: ["Partnerships", "Client work", "Renting a system", "Hiring", "Press"],
     message: "Message",
     messageError: "Write a few words so we know how to help.",
   },
   submit: "Send your message",
   sent: "Your message is on its way. We answer by email.",
-  note: "Sending opens your email app until our form service is set up.",
+  note: "Sending opens your email app with your message ready to go.",
 };
 
 export const closing = {
