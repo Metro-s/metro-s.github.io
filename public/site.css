@@ -441,3 +441,17 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
   .pp-feat { row-gap: var(--s-5, 24px); }
 }
 .offer__card .work__icon { background: var(--bg); }
+
+/* products page: the apps' logos straight on the page under the words, no painted window behind them.
+   Each logo is its own white or ink file (on-dark / on-light), at one optical size, and jumps to its app. */
+.p-logos--bare { list-style: none; margin: clamp(48px, 8vh, 96px) auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 5vw, 80px) clamp(36px, 6vw, 96px); max-width: 1100px; }
+.p-logos--bare .p-logo { height: auto; margin: 0; }
+.p-logos--bare .p-logo a { display: flex; align-items: center; min-height: 48px; opacity: .85; transition: opacity .2s, transform .2s; }
+.p-logos--bare .p-logo a:hover { opacity: 1; transform: translateY(-2px); }
+.p-logos--bare .p-logo__img { height: clamp(30px, 3.4vw, 46px); width: auto; }
+.p-logos--bare .p-logo__img--anana { height: clamp(26px, 2.9vw, 38px); }
+.p-logos--bare .p-logo__img--heritage { height: clamp(36px, 4vw, 54px); }
+.p-logos--bare .p-logo__img--jualtanah { height: clamp(34px, 3.8vw, 52px); }
+.p-logos--bare .p-logo__img--phylla { height: clamp(16px, 1.8vw, 24px); }
+#products.hero .hero-text { justify-content: center; }
+@media (min-width: 1024px) { .p-logos--bare { flex-wrap: nowrap; max-width: none; column-gap: clamp(36px, 4.2vw, 72px); } }
