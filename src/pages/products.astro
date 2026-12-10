@@ -1,5 +1,5 @@
 ---
-// Every Metro's product: their logos on the first screen, straight on the page (each jumps to its app),
+// Every Metro's product: their logos on the first screen in one band, each with its status (each jumps to its app),
 // then one screen per app with a picture of its site.
 // A product shows here once it has a picture in `sites` and a logo in `logos`.
 import Base from "../layouts/Base.astro";
@@ -32,9 +32,14 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
           <h1 id="products-h">{productsSection.h1}</h1>
           <p class="hero__lead">{productsSection.lead}</p>
         </div>
-        <ul class="p-logos p-logos--bare" aria-label={`The apps: ${logoNames.join(", ")}`}>
+        <ul class="p-band" aria-label="Metro's apps">
           {products.filter((p) => logos[p.id]).map((p) => { const l = logos[p.id]; return (
-            <li class="p-logo"><a href={`#app-${p.id}`} aria-label={p.name}><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></a></li>
+            <li class="p-band__item">
+              <a class="p-band__link" href={`#app-${p.id}`}>
+                <span class="p-band__logo" aria-hidden="true"><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></span>
+                <span class="sr-only">{p.name}, </span><span class:list={["p-band__label", { "is-live": p.status === "live" }]}>{statusLabel[p.status]}</span>
+              </a>
+            </li>
           ); })}
         </ul>
       </div>

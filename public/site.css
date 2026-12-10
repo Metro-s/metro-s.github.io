@@ -442,16 +442,39 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
 }
 .offer__card .work__icon { background: var(--bg); }
 
-/* products page: the apps' logos straight on the page under the words, no painted window behind them.
-   Each logo is its own white or ink file (on-dark / on-light), at one optical size, and jumps to its app. */
-.p-logos--bare { list-style: none; margin: clamp(48px, 8vh, 96px) auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 5vw, 80px) clamp(36px, 6vw, 96px); max-width: 1100px; }
-.p-logos--bare .p-logo { height: auto; margin: 0; }
-.p-logos--bare .p-logo a { display: flex; align-items: center; min-height: 48px; opacity: .85; transition: opacity .2s, transform .2s; }
-.p-logos--bare .p-logo a:hover { opacity: 1; transform: translateY(-2px); }
-.p-logos--bare .p-logo__img { height: clamp(30px, 3.4vw, 46px); width: auto; }
-.p-logos--bare .p-logo__img--anana { height: clamp(26px, 2.9vw, 38px); }
-.p-logos--bare .p-logo__img--heritage { height: clamp(36px, 4vw, 54px); }
-.p-logos--bare .p-logo__img--jualtanah { height: clamp(34px, 3.8vw, 52px); }
-.p-logos--bare .p-logo__img--phylla { height: clamp(16px, 1.8vw, 24px); }
+/* products page: the apps' logos in one band under the words, no painted window behind them. Each sits in an
+   even cell with its status under it (Live, Partner project, Working demo), between a thin line above and
+   below; each logo is its white or ink file for the theme (.on-dark / .on-light) and jumps to its app.
+   A phone sets them two to a row. */
 #products.hero .hero-text { justify-content: center; }
-@media (min-width: 1024px) { .p-logos--bare { flex-wrap: nowrap; max-width: none; column-gap: clamp(36px, 4.2vw, 72px); } }
+.p-band { list-style: none; margin: clamp(48px, 8vh, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.p-band__item { min-width: 0; }
+.p-band__item + .p-band__item { border-left: 1px solid var(--line); }
+.p-band__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; padding: clamp(24px, 3.4vw, 40px) 12px; color: inherit; text-decoration: none; transition: background-color .2s; }
+.p-band__link:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.p-band__logo { display: flex; align-items: center; justify-content: center; height: 52px; }
+.p-band__logo .p-logo__img { display: none; width: auto; max-width: 100%; height: clamp(26px, 2.6vw, 36px); transition: transform .2s; }
+.p-band__link:hover .p-logo__img { transform: translateY(-2px); }
+.p-band__logo .p-logo__img--anana { height: clamp(22px, 2.2vw, 30px); }
+.p-band__logo .p-logo__img--heritage { height: clamp(32px, 3.2vw, 44px); }
+.p-band__logo .p-logo__img--jualtanah { height: clamp(30px, 3vw, 42px); }
+.p-band__logo .p-logo__img--phylla { height: clamp(14px, 1.4vw, 19px); }
+.p-band__logo .on-dark { display: block; }
+:root[data-theme="light"] .p-band__logo .on-dark { display: none; }
+:root[data-theme="light"] .p-band__logo .on-light { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .p-band__logo .on-dark { display: none; }
+  :root:not([data-theme]) .p-band__logo .on-light { display: block; }
+}
+.p-band__label { font-size: 13px; letter-spacing: .01em; color: var(--muted); }
+.p-band__label.is-live { color: var(--accent); }
+@media (max-width: 639px) {
+  .p-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-band__item { border-top: 1px solid var(--line); }
+  .p-band__item:nth-child(-n+2) { border-top: 0; }
+  .p-band__item + .p-band__item { border-left: 0; }
+  .p-band__item:nth-child(even) { border-left: 1px solid var(--line); }
+  .p-band__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .p-band__link { padding: 22px 8px; gap: 10px; }
+  .p-band__logo { height: 40px; }
+}
