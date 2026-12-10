@@ -146,21 +146,24 @@ export const about = {
 
 // How a client gets a system like the ones on the project pages: bought outright, or rented by the month.
 // Shown on every project page and the home page. No prices here: each system is priced for its client.
+// "Like this? Get one like it": a client doesn't buy our app, they get one built like it for their own
+// business, then buy it or rent it by the month. On a project page the words name the project.
 export const offer = {
-  label: "Two ways to get one",
-  h2: "Buy it, or rent it by the month",
-  lead: "Every system is built for your business, with your brand, your words and the features you need. Then you choose how to pay for it.",
+  label: "One like this, for your business",
+  h2: (name?: string) => (name ? `Like ${name}? Get one like it, yours to buy or rent` : "Like what we build? Get one like it, yours to buy or rent"),
+  lead: (name?: string) =>
+    `We build ${name ? "one like it" : "it"} for your business, with your brand, your words and the features you need. Then you choose how to have it: buy it outright, or rent it by the month.`,
   items: [
     {
       icon: "key",
-      title: "Buy it",
-      text: "Pay for the build once, and the system is yours to run. If you like, we keep hosting and looking after it for you.",
+      title: "Buy yours",
+      text: "Pay once for the build, and the system is yours to run. If you like, we keep hosting and looking after it for you.",
       points: ["One price for the build", "Your brand, your words, your features", "Hosting and care from us, if you want it"],
     },
     {
       icon: "calendar",
-      title: "Rent it",
-      text: "Pay by the month and start sooner, with much less to pay up front. We host it, keep it running, fix it and update it for as long as you rent.",
+      title: "Rent yours",
+      text: "Pay by the month and start sooner, with much less to pay up front. We build it, host it, keep it running, fix it and update it for as long as you rent.",
       points: ["Less to pay up front", "Hosting, fixes and updates included", "A system that keeps improving"],
     },
   ],

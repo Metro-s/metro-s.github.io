@@ -1,38 +1,7 @@
 ---
-// anana's own page: what it is, its designs beside the invitation guests open, and what goes into it.
-// The words and screens live in src/showcase/anana.
-import Base from "../layouts/Base.astro";
-import { products } from "../content/site";
-import { showcases } from "../showcase";
-const { content, HeroWindow, Product, Features } = showcases.anana;
-const anana = products.find((p) => p.id === "anana")!;
-const fh = content.hero;
-const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+// anana's overview, laid out like the other projects' (src/components/ProjectPage.astro); its words are in
+// src/content/anana.ts. Its features have their own page: /anana-website. anana has no ERP on the site.
+import ProjectPage from "../components/ProjectPage.astro";
+import * as content from "../content/anana";
 ---
-<Base title={content.page.title} description={content.page.description} path="anana">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <a class="pill" href="#latest"><span>{fh.pill}</span><span class="muted pill__more">{fh.pillMuted}</span></a>
-        <h1 id="hero-h">{fh.h1}</h1>
-        <p class="hero__lead">{fh.lead}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href={anana.url}>{anana.action}<Fragment set:html={arrow} /></a>
-          <a class="btn btn--secondary" href="#features">{fh.secondary}</a>
-        </div>
-      </div>
-      <HeroWindow />
-    </div></div>
-  </section>
-  <Product />
-  <Features />
-  <section class="section statement" id="why" style="--h: 1" data-moment="word-highlight" aria-labelledby="why-h">
-    <div class="wrap">
-      <div>
-        <h2 class="t-label" id="why-h">{content.statement.label}</h2>
-        <p class="mo-wh__text" set:html={content.statement.text}></p>
-        <div class="btn-row"><a class="btn btn--primary" href={anana.url}>{anana.action}<Fragment set:html={arrow} /></a></div>
-      </div>
-    </div>
-  </section>
-</Base>
+<ProjectPage path="anana" name="anana" assets="anana" content={content} />
