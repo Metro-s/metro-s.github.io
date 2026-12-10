@@ -33,7 +33,7 @@ const icons: Record<string, string> = {
 // hidden (SHOW_ERP in src/content/flags.ts) there is one wide door, to the website.
 const parts = [
   { key: "website", tag: "The website", part: website, shot: "home", href: partPath(path, "website") },
-  { key: "erp", tag: "The ERP", part: erp, shot: erp.features[0].shot, href: partPath(path, "erp") },
+  ...(erp ? [{ key: "erp", tag: "The ERP", part: erp, shot: erp.features[0].shot, href: partPath(path, "erp") }] : []),
 ].filter((d) => SHOW_ERP || d.key !== "erp");
 // What you get: a card marked erp shows only with the ERP, one marked noErp only without it.
 const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
@@ -46,7 +46,7 @@ const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
         <h1 id="hero-h">{hero.h1}</h1>
         <p class="hero__lead">{hero.lead}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/#contact-form">{hero.primary}<Fragment set:html={arrow} /></a>
+          <a class="btn btn--primary" href={hero.primaryHref ?? "/#contact-form"}>{hero.primary}<Fragment set:html={arrow} /></a>
           <a class="btn btn--secondary" href="#parts">{hero.secondary}</a>
         </div>
       </div>
@@ -78,7 +78,7 @@ const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
     <div class="wrap">
       <div class="section-head">
         <p class="t-label muted">Inside {name}</p>
-        <h2 id="parts-h">{SHOW_ERP ? "Two parts, one system" : "Every feature, one by one"}</h2>
+        <h2 id="parts-h">{parts.length > 1 ? "Two parts, one system" : "Every feature, one by one"}</h2>
       </div>
       <div class:list={["grid pp-doors", { "pp-doors--one": parts.length === 1 }]}>
         {parts.map((d) => (
@@ -98,9 +98,9 @@ const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
     </div>
   </section>
 
-  <OfferSection flow />
+  <OfferSection flow name={name} />
 
-  {SHOW_ERP && <section class="section hc-flow" id="roles" aria-labelledby="roles-h">
+  {SHOW_ERP && roles && <section class="section hc-flow" id="roles" aria-labelledby="roles-h">
     <div class="wrap">
       <div class="section-head">
         <p class="t-label muted">{roles.label}</p>

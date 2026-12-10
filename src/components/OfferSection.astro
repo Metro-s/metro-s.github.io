@@ -1,10 +1,10 @@
 ---
-// "Buy it, or rent it by the month": the two ways a client gets a system, on the home page and every
-// project page. The words live in `offer` in src/content/site.ts. `flow` makes the section as tall as its
+// "Like this? Get one like it, yours to buy or rent": a system built like ours for the client's business,
+// on the home page and every project page (`name` puts the project in the words). The words live in `offer` in src/content/site.ts. `flow` makes the section as tall as its
 // content (the project pages); without it the section is one screen, like the home page's others.
 import { offer } from "../content/site";
-interface Props { flow?: boolean }
-const { flow = false } = Astro.props;
+interface Props { flow?: boolean; name?: string }
+const { flow = false, name } = Astro.props;
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const icons: Record<string, string> = {
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
@@ -16,8 +16,8 @@ const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 
   <div class="wrap">
     <div class="section-head">
       <p class="t-label muted">{offer.label}</p>
-      <h2 id="offer-h">{offer.h2}</h2>
-      <p class="t-lead muted offer__lead">{offer.lead}</p>
+      <h2 id="offer-h">{offer.h2(name)}</h2>
+      <p class="t-lead muted offer__lead">{offer.lead(name)}</p>
     </div>
     <div class="grid offer__grid">
       {offer.items.map((o) => (

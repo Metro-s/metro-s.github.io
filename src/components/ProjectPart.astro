@@ -17,18 +17,19 @@ interface Props {
   content: ProjectContent;
 }
 const { path, name, assets, part, content } = Astro.props;
-const here = content[part];
+const here = content[part]!;
 const otherKey: PartKey = part === "website" ? "erp" : "website";
 const other = content[otherKey];
 const tabs: { key: PartKey | "overview"; label: string; href: string }[] = [
   { key: "overview", label: "Overview", href: `/${path}` },
   { key: "website", label: "The website", href: partPath(path, "website") },
   { key: "erp", label: "The ERP", href: partPath(path, "erp") },
-].filter((t) => SHOW_ERP || t.key !== "erp");
+].filter((t) => t.key !== "erp" || (SHOW_ERP && content.erp));
+const showOther = SHOW_ERP && !!other; // the door to the other part
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const n = (i: number) => String(i + 1).padStart(2, "0");
 const title = `${name}: ${part === "website" ? "the website" : "the ERP"}, feature by feature · Metro's`;
-const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
+const otherShot = otherKey === "website" ? "home" : other?.features[0].shot;
 ---
 <Base title={title} description={`${here.lead} Every feature of ${name}'s ${part === "website" ? "website" : "ERP"}, with what a business gets from it.`} path={partPath(path, part).slice(1)} image={`assets/${assets}/${here.features[0].shot}.webp`}>
   <section class="section hc-flow pp-head" aria-labelledby="part-h">
@@ -67,9 +68,9 @@ const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
 
   <section class="section hc-flow" id="next" aria-labelledby="next-h">
     <div class="wrap">
-      <div class="section-head"><p class="t-label muted">Next</p><h2 id="next-h">{SHOW_ERP ? other.h2 : `Want ${name} for your business?`}</h2></div>
+      <div class="section-head"><p class="t-label muted">Next</p><h2 id="next-h">{showOther ? other!.h2 : `Want one like ${name} for your business?`}</h2></div>
       <div class="grid pp-doors">
-        {SHOW_ERP && <a class="pp-door span-6" href={partPath(path, otherKey)}>
+        {showOther && other && <a class="pp-door span-6" href={partPath(path, otherKey)}>
           <div class="panel hc-panel pp-door__pic">
             <figure class="shot hc-shot"><img src={`assets/${assets}/${otherShot}.webp`} alt="" width="1440" height="900" loading="lazy"></figure>
           </div>
@@ -79,7 +80,7 @@ const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
             <p class="link pp-door__link">See every feature<Fragment set:html={arrow} /></p>
           </div>
         </a>}
-        <div class:list={["pp-door pp-door--talk", SHOW_ERP ? "span-6" : "span-12"]}>
+        <div class:list={["pp-door pp-door--talk", showOther ? "span-6" : "span-12"]}>
           <div class="pp-door__text">
             <p class="t-label pp-door__tag">One like this, for you</p>
             <h3>{content.statement.cta}</h3>
