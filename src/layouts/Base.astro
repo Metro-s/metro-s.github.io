@@ -3,6 +3,13 @@
 // Each page passes its own title, description and path, and puts its sections in the slot.
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
 import { site, nav, products, statusLabel, closing, pageOf, isReady } from "../content/site";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+// A stamp from each file's contents, added to its link (site.css?v=…): when the file changes, the link
+// changes, so a browser never pairs a new page with the copy of the old file it kept (GitHub Pages lets
+// browsers keep them for 10 minutes, which once left the Products logos unstyled).
+const stamp = (file: string) => createHash("sha256").update(readFileSync(join(process.cwd(), "public", file))).digest("hex").slice(0, 10);
 
 interface Props { title: string; description: string; path?: string; image?: string }
 const { title, description, path = "", image = "share.jpg" } = Astro.props;
@@ -106,7 +113,7 @@ const closingLine = closingParts.map((t) => t + ".").join(" ");
 <link rel="stylesheet" href="assets/ui/calendar/fragment.css">
 <link rel="stylesheet" href="assets/ui/notify/fragment.css">
 <link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href={`site.css?v=${stamp("site.css")}`}>
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script is:inline src="assets/backgrounds/backgrounds.js"></script>
 <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -191,7 +198,7 @@ const closingLine = closingParts.map((t) => t + ".").join(" ");
   </div>
 </footer>
 
-<script is:inline src="theme.js"></script>
+<script is:inline src={`theme.js?v=${stamp("theme.js")}`}></script>
 <script is:inline type="module" src="assets/system.js"></script>
 <script is:inline type="module" src="assets/motion/motion.js"></script>
 <script is:inline type="module" src="assets/layout/layout.js"></script>
