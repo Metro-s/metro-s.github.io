@@ -478,3 +478,12 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
   .p-band__link { padding: 22px 8px; gap: 10px; }
   .p-band__logo { height: 40px; }
 }
+
+/* a project's overview while the ERP is hidden (SHOW_ERP, src/content/flags.ts): one door, to the website,
+   its picture and words side by side on a computer, stacked on a phone. */
+@media (min-width: 900px) {
+  .pp-door--wide { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+  .pp-door--wide .pp-door__text { padding: 0; border: 0; }
+  .pp-door--wide h3 { font-size: clamp(26px, 2.4vw, 34px); }
+}
+.pp-door--talk.span-12 .pp-door__text { max-width: 640px; }

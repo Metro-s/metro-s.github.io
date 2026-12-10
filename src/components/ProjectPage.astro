@@ -1,13 +1,15 @@
 ---
 // A project's overview page, written for a business that wants one like it: the hero, what they get at a
 // glance, then two doors, one to the website's features and one to the ERP's (each on its own page,
-// ProjectPart.astro), the two ways to get one (buy or rent), the roles, and a call to talk.
+// ProjectPart.astro), the two ways to get one (buy or rent), the roles, and a call to talk. While the ERP
+// is hidden (SHOW_ERP, src/content/flags.ts) only the website's door shows, and no roles.
 // Heritage.Clo, Jual Tanah and PHYLLA use it; each passes its words (src/content/<id>.ts) and the folder
 // of its screenshots (public/assets/<folder>). Sections are as tall as their content (.hc-flow).
 import Base from "../layouts/Base.astro";
 import OfferSection from "./OfferSection.astro";
 import type { ProjectContent } from "./project";
 import { partPath } from "./project";
+import { SHOW_ERP } from "../content/flags";
 
 interface Props {
   path: string;
@@ -23,13 +25,18 @@ const icons: Record<string, string> = {
   shop: '<path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',
   erp: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M12.5 9h5M12.5 13h5M12.5 17h3"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+  pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 };
-// The two doors: the website (its home page) and the ERP (its first feature's screen).
+// The two doors: the website (its home page) and the ERP (its first feature's screen). While the ERP is
+// hidden (SHOW_ERP in src/content/flags.ts) there is one wide door, to the website.
 const parts = [
   { key: "website", tag: "The website", part: website, shot: "home", href: partPath(path, "website") },
   { key: "erp", tag: "The ERP", part: erp, shot: erp.features[0].shot, href: partPath(path, "erp") },
-];
+].filter((d) => SHOW_ERP || d.key !== "erp");
+// What you get: a card marked erp shows only with the ERP, one marked noErp only without it.
+const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
 ---
 <Base title={page.title} description={page.description} path={path} image={`assets/${assets}/home.webp`}>
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
@@ -56,7 +63,7 @@ const parts = [
         <h2 id="package-h">{pack.h2}</h2>
       </div>
       <ul class="work grid">
-        {pack.items.map((w) => (
+        {packItems.map((w) => (
           <li class="work__item span-4">
             <span class="work__icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[w.icon]}></svg></span>
             <h3>{w.title}</h3>
@@ -71,11 +78,11 @@ const parts = [
     <div class="wrap">
       <div class="section-head">
         <p class="t-label muted">Inside {name}</p>
-        <h2 id="parts-h">Two parts, one system</h2>
+        <h2 id="parts-h">{SHOW_ERP ? "Two parts, one system" : "Every feature, one by one"}</h2>
       </div>
-      <div class="grid pp-doors">
+      <div class:list={["grid pp-doors", { "pp-doors--one": parts.length === 1 }]}>
         {parts.map((d) => (
-          <a class="pp-door span-6" href={d.href}>
+          <a class:list={["pp-door", parts.length === 1 ? "pp-door--wide span-12" : "span-6"]} href={d.href}>
             <div class="panel hc-panel pp-door__pic">
               <figure class="shot hc-shot"><img src={`assets/${assets}/${d.shot}.webp`} alt="" width="1440" height="900" loading="lazy"></figure>
             </div>
@@ -93,7 +100,7 @@ const parts = [
 
   <OfferSection flow />
 
-  <section class="section hc-flow" id="roles" aria-labelledby="roles-h">
+  {SHOW_ERP && <section class="section hc-flow" id="roles" aria-labelledby="roles-h">
     <div class="wrap">
       <div class="section-head">
         <p class="t-label muted">{roles.label}</p>
@@ -105,7 +112,7 @@ const parts = [
         ))}
       </ul>
     </div>
-  </section>
+  </section>}
 
   <section class="section statement hc-flow" id="why" data-moment="word-highlight" aria-labelledby="why-h">
     <div class="wrap">

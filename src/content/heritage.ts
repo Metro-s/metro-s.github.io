@@ -4,18 +4,19 @@
 // The screenshots are of the finished system (its sample shop), in public/assets/heritage.
 
 import type { Feature } from "../components/project";
+import { erpText } from "./flags";
 
 export const page = {
-  title: "Heritage.Clo by Metro's: an online clothing shop with its own ERP",
+  title: erpText("Heritage.Clo by Metro's: an online clothing shop with its own ERP", "Heritage.Clo by Metro's: an online clothing shop with its own shirt designer"),
   description:
-    "Heritage.Clo is Metro's first partner project: an online clothing shop with a custom shirt designer, and a private ERP where the team runs orders, stock, customers, reports and the website itself.",
+    erpText("Heritage.Clo is Metro's first partner project: an online clothing shop with a custom shirt designer, and a private ERP where the team runs orders, stock, customers, reports and the website itself.", "Heritage.Clo is Metro's first partner project: an online clothing shop where customers browse, pay, follow their orders and design their own shirts, on a laptop or a phone."),
 };
 
 export const hero = {
   pill: "Partner project",
   pillMuted: "Built with Heritage.Clo",
-  h1: "Heritage.Clo, an online shop with its own ERP",
-  lead: "We built Heritage.Clo together with the clothing brand of the same name. Customers shop and design their own shirts on the website, and the team runs orders, stock and the website itself from a private back office.",
+  h1: erpText("Heritage.Clo, an online shop with its own ERP", "Heritage.Clo, an online shop with its own shirt designer"),
+  lead: erpText("We built Heritage.Clo together with the clothing brand of the same name. Customers shop and design their own shirts on the website, and the team runs orders, stock and the website itself from a private back office.", "We built Heritage.Clo together with the clothing brand of the same name. Customers shop, design their own shirts and follow their orders, on a laptop or a phone."),
   primary: "Build one like this",
   secondary: "See what's inside",
   windowLabel: "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo",
@@ -24,11 +25,13 @@ export const hero = {
 // The three things a business gets, at a glance.
 export const pack = {
   label: "What you get",
-  h2: "A shop, a back office, and one system behind both",
+  h2: erpText("A shop, a back office, and one system behind both", "A shop your customers enjoy, on any screen"),
   items: [
     { icon: "shop", title: "A website your customers shop on", text: "Browse, pick a size and colour, pay and track the order. On a laptop or a phone." },
-    { icon: "erp", title: "An ERP your team runs it from", text: "Orders, stock, customers, promotions, reports and the website's own words and photos, behind one login." },
-    { icon: "link", title: "One system, always in step", text: "A sale on the website lands in orders, stock and reports at once. Nothing is copied between apps by hand." },
+    { erp: true, icon: "erp", title: "An ERP your team runs it from", text: "Orders, stock, customers, promotions, reports and the website's own words and photos, behind one login." },
+    { erp: true, icon: "link", title: "One system, always in step", text: "A sale on the website lands in orders, stock and reports at once. Nothing is copied between apps by hand." },
+    { noErp: true, icon: "pen", title: "Shirts made to their design", text: "Customers put their own words and pictures on a shirt, see it straight away and order it with the rest of their cart." },
+    { noErp: true, icon: "link", title: "Your own pages and news", text: "About us, Contact us, FAQ and policy pages, plus a news page for launches and stories." },
   ],
 };
 
@@ -41,7 +44,7 @@ export const website = {
     {
       title: "A home page that sells",
       text: "The logo draws itself and flies into place, then full-screen photos change behind the headline and a Shop now button, followed by new arrivals, best sellers and news.",
-      gain: "First-time visitors meet your brand at its best, and you upload the photos yourself from the ERP.",
+      gain: erpText("First-time visitors meet your brand at its best, and you upload the photos yourself from the ERP.", "First-time visitors meet your brand at its best, in your own photos."),
       shot: "home", alt: "Heritage.Clo's home page: a full-screen photo behind the headline and a Shop now button",
     },
     {
@@ -82,7 +85,7 @@ export const website = {
     },
     {
       title: "Your own pages and news",
-      text: "About us, Contact us, FAQ and policy pages, plus a news page for launches and stories, all written and updated from the ERP.",
+      text: erpText("About us, Contact us, FAQ and policy pages, plus a news page for launches and stories, all written and updated from the ERP.", "About us, Contact us, FAQ and policy pages, plus a news page for launches and stories, all in your own words."),
       gain: "Your brand's story and answers to common questions, in your own words.",
       shot: "about", alt: "Heritage.Clo's About us page with the brand's story",
     },

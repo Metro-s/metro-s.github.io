@@ -28,14 +28,20 @@ an overview (`/<id>`: what you get, two doors, buy or rent, roles) and one page 
 ERP (`/<id>-website`, `/<id>-erp`: every feature on its own row). They share
 `src/components/ProjectPage.astro` and `ProjectPart.astro`; each project has its own words and pictures.
 
+**The ERP is hidden for now.** `SHOW_ERP` in `src/content/flags.ts` is `false` until Metro's launches its
+ERP: the ERP pages aren't built, the overviews show only the website's door and no roles, and every sentence
+wrapped in `erpText("with the ERP", "without it")` shows its second version. What-you-get cards marked
+`erp: true` show only with the ERP, and those marked `noErp: true` only without it. Set it to `true` to
+bring it all back.
+
 1. In `src/content/site.ts`, add the project to `products` with `page: "/<its id>"` and a status:
    `"delivered"` for a partner project (shows as "Partner project") or `"demo"` for our own app that
    works but hasn't launched (shows as "Working demo", under "On the way" in the menu).
 2. Put its screenshots (webp: 1440x900 for a computer, 390x844 or twice that for a phone; the hero uses
    `home.webp`) and logo (an ink and a white copy) in `public/assets/<folder>/`.
-3. Copy `src/content/jualtanah.ts` and the three pages `src/pages/jual-tanah.astro`,
-   `jual-tanah-website.astro` and `jual-tanah-erp.astro`, rename them, change the words, and point the pages
-   at its folder (`assets="<folder>"`).
+3. Copy `src/content/jualtanah.ts` and the pages `src/pages/jual-tanah.astro` and
+   `jual-tanah-website.astro`, rename them, change the words, and point the pages at its folder
+   (`assets="<folder>"`). Add it to the list in `src/pages/[project]-erp.astro` for its ERP page.
 4. Add its picture and logo to the `sites` and `logos` lists at the top of `src/pages/products.astro`.
 
 ## Preview on your computer

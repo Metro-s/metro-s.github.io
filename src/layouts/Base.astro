@@ -3,6 +3,7 @@
 // Each page passes its own title, description and path, and puts its sections in the slot.
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
 import { site, nav, products, statusLabel, closing, pageOf, isReady } from "../content/site";
+import { SHOW_ERP } from "../content/flags";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +13,8 @@ import { join } from "node:path";
 const stamp = (file: string) => createHash("sha256").update(readFileSync(join(process.cwd(), "public", file))).digest("hex").slice(0, 10);
 
 interface Props { title: string; description: string; path?: string; image?: string }
-const { title, description, path = "", image = "share.jpg" } = Astro.props;
+// The share picture: share-erp.jpg mentions the ERP, so it is used only while SHOW_ERP (src/content/flags.ts) is on.
+const { title, description, path = "", image = SHOW_ERP ? "share-erp.jpg" : "share.jpg" } = Astro.props;
 const url = site.url + path;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ready = products.filter(isReady);
