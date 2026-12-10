@@ -19,7 +19,6 @@ export const hero = {
   lead: "Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work. The team runs all of it from a private ERP.",
   primary: "Build one like this",
   secondary: "See what's inside",
-  url: "jualtanah · home page",
   windowLabel: "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, beside photos of land",
 };
 

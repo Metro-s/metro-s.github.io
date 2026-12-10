@@ -6,12 +6,12 @@ import Base from "../layouts/Base.astro";
 import { products, statusLabel, productsSection, pageOf, isReady } from "../content/site";
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const lock = `<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>`;
-const sites: Record<string, { src: string; w: number; h: number; url: string; label: string }> = {
-  anana: { src: "assets/anana/home.webp", w: 1760, h: 1100, url: "anana.wedding-card-generator.workers.dev", label: "anana's home page: Your wedding invitation, beautifully online" },
-  "heritage-clo": { src: "assets/heritage/home.webp", w: 1440, h: 900, url: "heritageclo · home page", label: "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo" },
-  estro: { src: "assets/estro-home.webp", w: 1440, h: 900, url: "estro.tailbfda78.ts.net", label: "Estro's home page, a record shop selling vinyl across Southeast Asia" },
-  "jual-tanah": { src: "assets/jualtanah/home.webp", w: 1440, h: 900, url: "jualtanah · home page", label: "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, beside photos of land" },
-  phylla: { src: "assets/phylla/home.webp", w: 1440, h: 900, url: "phylla · home page", label: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses" },
+const sites: Record<string, { src: string; w: number; h: number; label: string }> = {
+  anana: { src: "assets/anana/home.webp", w: 1760, h: 1100, label: "anana's home page: Your wedding invitation, beautifully online" },
+  "heritage-clo": { src: "assets/heritage/home.webp", w: 1440, h: 900, label: "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo" },
+  estro: { src: "assets/estro-home.webp", w: 1440, h: 900, label: "Estro's home page, a record shop selling vinyl across Southeast Asia" },
+  "jual-tanah": { src: "assets/jualtanah/home.webp", w: 1440, h: 900, label: "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, beside photos of land" },
+  phylla: { src: "assets/phylla/home.webp", w: 1440, h: 900, label: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses" },
 };
 const third = products.find((p) => p.status === "idea");
 // Each app's logo: one file for light backgrounds (ink) and one for dark (white), with its size and class.
@@ -62,7 +62,7 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
               <p><a class="link" href={pageOf(p)}>{p.link}<Fragment set:html={arrow} /></a></p>
             </div>
             <div class="panel p-site span-7" role="img" aria-label={site.label}>
-              <figure class="shot p-shot" aria-hidden="true"><div class="shot__bar" aria-hidden="true"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">{site.url}</span></div><img src={site.src} alt="" width={site.w} height={site.h} loading="lazy"></figure>
+              <figure class="shot p-shot" aria-hidden="true"><div class="shot__bar" aria-hidden="true"><span class="shot__dots"><i></i><i></i><i></i></span></div><img src={site.src} alt="" width={site.w} height={site.h} loading="lazy"></figure>
             </div>
           </div>
         </div>

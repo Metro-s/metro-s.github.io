@@ -18,7 +18,6 @@ export const hero = {
   lead: "We built Heritage.Clo together with the clothing brand of the same name. Customers shop and design their own shirts on the website, and the team runs orders, stock and the website itself from a private back office.",
   primary: "Build one like this",
   secondary: "See what's inside",
-  url: "heritageclo · home page",
   windowLabel: "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo",
 };
 

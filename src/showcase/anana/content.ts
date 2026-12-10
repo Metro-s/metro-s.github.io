@@ -92,7 +92,6 @@ export const shots = {
   pricing: { src: "assets/anana/pricing.webp", w: 1100, h: 440, alt: "anana's prices: RM5.00 for 1 day, RM15.00 for 30 days, up to 90 days" },
   linkPreview: { src: "assets/anana/link-preview.webp", w: 1200, h: 630, alt: "The picture a shared anana link shows in WhatsApp, in the Floral design" },
   thumb: { src: "assets/anana/card-thumb.webp", w: 420, h: 592, alt: "" },
-  url: "anana.wedding-card-generator.workers.dev",
 };
 
 export const features = {

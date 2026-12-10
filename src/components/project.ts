@@ -7,7 +7,7 @@ export type Part = { label: string; h2: string; lead: string; features: Feature[
 
 export type ProjectContent = {
   page: { title: string; description: string };
-  hero: { pill: string; pillMuted: string; h1: string; lead: string; primary: string; secondary: string; url: string; windowLabel: string };
+  hero: { pill: string; pillMuted: string; h1: string; lead: string; primary: string; secondary: string; windowLabel: string };
   pack: { label: string; h2: string; items: { icon: string; title: string; text: string }[] };
   website: Part;
   erp: Part;

@@ -19,7 +19,6 @@ export const hero = {
   lead: "PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes. The team and its designers run everything from a private ERP.",
   primary: "Build one like this",
   secondary: "See what's inside",
-  url: "phylla · home page",
   windowLabel: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses",
 };
 
@@ -91,7 +90,7 @@ export const website = {
       title: "An editor for the couple",
       text: "Couples fill in their names, events, story, gallery and gift details, choose the address and publish. They share links with each guest's name, by copying them or straight to WhatsApp.",
       gain: "Couples do it themselves in an evening, and your team doesn't have to.",
-      shot: "editor", alt: "The couple's editor: a share box with a guest's name, Copy and WhatsApp, and the sections to show",
+      shot: "editor", alt: "The couple's editor: a share box for a guest's name with Copy and WhatsApp, and the sections to show",
     },
     {
       title: "Music and the guest list",
@@ -175,9 +174,9 @@ export const erp = {
     },
     {
       title: "Website colours",
-      text: "Three colours style the whole customer website, with a live preview and a warning when text would be hard to read.",
+      text: "Three colours style the whole customer website, with a live preview and a warning when text would be hard to read. Here the owner has made it pink.",
       gain: "Make the site your own brand, or refresh it for a season, without a developer.",
-      shot: "erp-brand", alt: "Website colours: three colours beside a live preview of the website",
+      shot: "erp-brand", alt: "Website colours: deep rose, blush pink and terracotta beside a live preview of the website in them",
     },
     {
       title: "Roles and permissions",
