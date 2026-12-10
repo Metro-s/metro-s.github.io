@@ -1,0 +1,22 @@
+---
+// Every project's ERP page, one feature per row (src/components/ProjectPart.astro): /heritage-clo-erp,
+// /jual-tanah-erp and /phylla-erp. They are built only while SHOW_ERP (src/content/flags.ts) is true;
+// while it is false, none of them exist on the site.
+import ProjectPart from "../components/ProjectPart.astro";
+import { SHOW_ERP } from "../content/flags";
+import * as heritage from "../content/heritage";
+import * as jualtanah from "../content/jualtanah";
+import * as phylla from "../content/phylla";
+
+export function getStaticPaths() {
+  if (!SHOW_ERP) return [];
+  return [
+    { params: { project: "heritage-clo" }, props: { name: "Heritage.Clo", assets: "heritage", content: heritage } },
+    { params: { project: "jual-tanah" }, props: { name: "Jual Tanah", assets: "jualtanah", content: jualtanah } },
+    { params: { project: "phylla" }, props: { name: "PHYLLA", assets: "phylla", content: phylla } },
+  ];
+}
+const { project } = Astro.params;
+const { name, assets, content } = Astro.props;
+---
+<ProjectPart path={project!} name={name} assets={assets} part="erp" content={content} />

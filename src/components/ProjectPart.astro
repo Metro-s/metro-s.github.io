@@ -2,10 +2,12 @@
 // One part of a project, on its own page: every feature of its website (/<id>-website) or of its ERP
 // (/<id>-erp). Each feature is one row, its words beside its screenshot, the sides taking turns, so a
 // client reads one thing at a time. A switch at the top moves between the two parts and the overview;
-// the foot sends the reader to the other part and to the call to talk (buy or rent).
+// the foot sends the reader to the other part and to the call to talk (buy or rent). While the ERP is
+// hidden (SHOW_ERP, src/content/flags.ts) there is no ERP tab and no door to it: the foot is only the talk.
 import Base from "../layouts/Base.astro";
 import type { ProjectContent, PartKey } from "./project";
 import { partPath } from "./project";
+import { SHOW_ERP } from "../content/flags";
 
 interface Props {
   path: string; // the project's overview, e.g. "jual-tanah"
@@ -22,7 +24,7 @@ const tabs: { key: PartKey | "overview"; label: string; href: string }[] = [
   { key: "overview", label: "Overview", href: `/${path}` },
   { key: "website", label: "The website", href: partPath(path, "website") },
   { key: "erp", label: "The ERP", href: partPath(path, "erp") },
-];
+].filter((t) => SHOW_ERP || t.key !== "erp");
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const n = (i: number) => String(i + 1).padStart(2, "0");
 const title = `${name}: ${part === "website" ? "the website" : "the ERP"}, feature by feature · Metro's`;
@@ -65,9 +67,9 @@ const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
 
   <section class="section hc-flow" id="next" aria-labelledby="next-h">
     <div class="wrap">
-      <div class="section-head"><p class="t-label muted">Next</p><h2 id="next-h">{other.h2}</h2></div>
+      <div class="section-head"><p class="t-label muted">Next</p><h2 id="next-h">{SHOW_ERP ? other.h2 : `Want ${name} for your business?`}</h2></div>
       <div class="grid pp-doors">
-        <a class="pp-door span-6" href={partPath(path, otherKey)}>
+        {SHOW_ERP && <a class="pp-door span-6" href={partPath(path, otherKey)}>
           <div class="panel hc-panel pp-door__pic">
             <figure class="shot hc-shot"><img src={`assets/${assets}/${otherShot}.webp`} alt="" width="1440" height="900" loading="lazy"></figure>
           </div>
@@ -76,8 +78,8 @@ const otherShot = otherKey === "website" ? "home" : other.features[0].shot;
             <p class="muted">{other.lead}</p>
             <p class="link pp-door__link">See every feature<Fragment set:html={arrow} /></p>
           </div>
-        </a>
-        <div class="pp-door pp-door--talk span-6">
+        </a>}
+        <div class:list={["pp-door pp-door--talk", SHOW_ERP ? "span-6" : "span-12"]}>
           <div class="pp-door__text">
             <p class="t-label pp-door__tag">One like this, for you</p>
             <h3>{content.statement.cta}</h3>

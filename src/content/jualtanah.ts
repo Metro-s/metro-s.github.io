@@ -5,18 +5,19 @@
 // The website is in Malay first, so its screenshots are too; English can be switched on.
 
 import type { Feature } from "../components/project";
+import { erpText } from "./flags";
 
 export const page = {
-  title: "Jual Tanah by Metro's: a land marketplace for Malaysia, with its own ERP",
+  title: erpText("Jual Tanah by Metro's: a land marketplace for Malaysia, with its own ERP", "Jual Tanah by Metro's: a land marketplace for Malaysia"),
   description:
-    "Jual Tanah is Metro's land marketplace for Malaysia: land ads with document checks, a map, an experts marketplace and land tools, run from a private ERP for ads, customers, payments, reports and the website itself.",
+    erpText("Jual Tanah is Metro's land marketplace for Malaysia: land ads with document checks, a map, an experts marketplace and land tools, run from a private ERP for ads, customers, payments, reports and the website itself.", "Jual Tanah is Metro's land marketplace for Malaysia: land ads with document checks, a map of every plot, an experts marketplace and land tools, in Malay and English."),
 };
 
 export const hero = {
   pill: "Our own product",
   pillMuted: "Working demo",
-  h1: "Jual Tanah, a land marketplace with its own ERP",
-  lead: "Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work. The team runs all of it from a private ERP.",
+  h1: erpText("Jual Tanah, a land marketplace with its own ERP", "Jual Tanah, a land marketplace for Malaysia"),
+  lead: erpText("Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work. The team runs all of it from a private ERP.", "Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work."),
   primary: "Build one like this",
   secondary: "See what's inside",
   windowLabel: "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, beside photos of land",
@@ -25,11 +26,13 @@ export const hero = {
 // The three things a business gets, at a glance.
 export const pack = {
   label: "What you get",
-  h2: "A marketplace, a back office, and one system behind both",
+  h2: erpText("A marketplace, a back office, and one system behind both", "A marketplace for buyers, sellers and experts"),
   items: [
     { icon: "shop", title: "A marketplace buyers and sellers use", text: "Land ads, search, a map, chat and an experts marketplace, in Malay and English. On a laptop or a phone." },
-    { icon: "erp", title: "An ERP your team runs it from", text: "Ad reviews, customers, experts, payments, reports and the website's own words and settings, behind one login." },
-    { icon: "link", title: "One system, always in step", text: "An approved ad goes live, a paid order shows up in the accounts, and the reports count it, all without copying anything." },
+    { erp: true, icon: "erp", title: "An ERP your team runs it from", text: "Ad reviews, customers, experts, payments, reports and the website's own words and settings, behind one login." },
+    { erp: true, icon: "link", title: "One system, always in step", text: "An approved ad goes live, a paid order shows up in the accounts, and the reports count it, all without copying anything." },
+    { noErp: true, icon: "pin", title: "Every plot on one map", text: "Buyers see where each piece of land is, next to the ads around it, before they ask a single question." },
+    { noErp: true, icon: "link", title: "Experts and land tools", text: "Surveyors, builders and other experts with their own pages and quotes, plus land tools and guides for first-time buyers." },
   ],
 };
 
@@ -40,7 +43,7 @@ export const website = {
   features: [
     {
       title: "A home page that gets people searching",
-      text: "A bold headline beside photos of land, then featured ads to swipe through, experts by trade, land tools and guides. The team arranges the sections from the ERP.",
+      text: erpText("A bold headline beside photos of land, then featured ads to swipe through, experts by trade, land tools and guides. The team arranges the sections from the ERP.", "A bold headline beside photos of land, then featured ads to swipe through, experts by trade, land tools and guides."),
       gain: "Visitors see straight away what they can do here, and start looking for land.",
       shot: "home", alt: "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, 25 land ads for sale, and experts by trade below",
     },

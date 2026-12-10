@@ -5,18 +5,19 @@
 // The website is in Malay first, so its screenshots are too; visitors switch to English in one tap.
 
 import type { Feature } from "../components/project";
+import { erpText } from "./flags";
 
 export const page = {
-  title: "PHYLLA by Metro's: premium digital wedding invitations, with their own ERP",
+  title: erpText("PHYLLA by Metro's: premium digital wedding invitations, with their own ERP", "PHYLLA by Metro's: premium digital wedding invitations"),
   description:
-    "PHYLLA is Metro's platform for premium digital wedding invitations: couples pick a design, fill in their day and share one link, guests RSVP and leave wishes, and the team runs designs, orders, designers and royalties from a private ERP.",
+    erpText("PHYLLA is Metro's platform for premium digital wedding invitations: couples pick a design, fill in their day and share one link, guests RSVP and leave wishes, and the team runs designs, orders, designers and royalties from a private ERP.", "PHYLLA is Metro's platform for premium digital wedding invitations: couples pick a design, fill in their day and share one link, and guests open it, RSVP and leave their wishes."),
 };
 
 export const hero = {
   pill: "Our own product",
   pillMuted: "Working demo",
-  h1: "PHYLLA, digital wedding cards with their own ERP",
-  lead: "PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes. The team and its designers run everything from a private ERP.",
+  h1: erpText("PHYLLA, digital wedding cards with their own ERP", "PHYLLA, premium digital wedding cards"),
+  lead: erpText("PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes. The team and its designers run everything from a private ERP.", "PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes."),
   primary: "Build one like this",
   secondary: "See what's inside",
   windowLabel: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses",
@@ -25,11 +26,12 @@ export const hero = {
 // The three things a business gets, at a glance.
 export const pack = {
   label: "What you get",
-  h2: "A shop, the invitations, and an ERP behind both",
+  h2: erpText("A shop, the invitations, and an ERP behind both", "A shop, and invitations guests remember"),
   items: [
     { icon: "shop", title: "A website couples buy from", text: "Designs to browse, live samples, packages and checkout, then an editor for their own invitation. In Malay and English." },
     { icon: "heart", title: "Invitations guests remember", text: "A cover that opens, the couple, the events, a countdown, RSVP and wishes, on one link made for phones." },
-    { icon: "erp", title: "An ERP your team runs it from", text: "Designs, invitations, orders, prices, designers and their royalties, the website's colours and every setting, behind one login." },
+    { erp: true, icon: "erp", title: "An ERP your team runs it from", text: "Designs, invitations, orders, prices, designers and their royalties, the website's colours and every setting, behind one login." },
+    { noErp: true, icon: "pen", title: "An editor for the couple", text: "Couples fill in their names, events, story and gallery, choose their address, and share a link with each guest's name." },
   ],
 };
 
