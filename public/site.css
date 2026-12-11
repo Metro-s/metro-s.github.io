@@ -487,3 +487,14 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
   .pp-door--wide h3 { font-size: clamp(26px, 2.4vw, 34px); }
 }
 .pp-door--talk.span-12 .pp-door__text { max-width: 640px; }
+
+/* EN | BM: the language switch beside the theme switch */
+.lang-switch { display: inline-flex; gap: 2px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+.lang-switch > * { display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 999px; color: var(--muted); text-decoration: none; }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lang-switch__on { background: var(--surface); color: var(--ink); }
+@media (max-width: 1023px) {
+  /* in the open phone menu: the language switch on the left, the colour theme on the right, one row */
+  .nav.is-open .nav__actions { grid-template-columns: auto auto; justify-content: space-between; align-items: center; }
+}
