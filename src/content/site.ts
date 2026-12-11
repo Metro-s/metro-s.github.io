@@ -7,9 +7,9 @@ import { erpText } from "./flags";
 export const ANANA_URL = "https://anana.wedding-card-generator.workers.dev/";
 export const ESTRO_URL = "https://estro.tailbfda78.ts.net/";
 
-// Stand-in until you give us a real address: the form opens the visitor's email app with this address.
+// The form opens the visitor's email app with this address.
 // When you have a Formspree form, put its address in FORM_ENDPOINT (e.g. "https://formspree.io/f/abcd1234").
-export const CONTACT_EMAIL = "hello@metros.example";
+export const CONTACT_EMAIL = "metrosworkwithyou@gmail.com";
 export const FORM_ENDPOINT = "";
 
 export const site = {
