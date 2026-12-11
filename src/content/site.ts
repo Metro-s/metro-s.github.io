@@ -117,7 +117,7 @@ export const hero = {
   pill: "Founded in 2026",
   pillMuted: "An ICT company",
   h1: "We design, build and run apps",
-  lead: erpText("Metro's is an ICT company founded in 2026. anana, our wedding card generator, and Estro, our vinyl record shop, are live. Heritage.Clo, an online clothing shop with its own ERP, is our first partner project. Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, are working demos.", "Metro's is an ICT company founded in 2026. anana, our wedding card generator, and Estro, our vinyl record shop, are live. Heritage.Clo, an online clothing shop, is our first partner project. Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, are working demos."),
+  lead: erpText("Metro's is an ICT company founded in 2026. Two of our apps are live: anana, a wedding card generator, and Estro, a vinyl record shop. Heritage.Clo, an online clothing shop with its own ERP, was our first partner project. Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, are working demos.", "Metro's is an ICT company founded in 2026. Two of our apps are live: anana, a wedding card generator, and Estro, a vinyl record shop. Heritage.Clo, an online clothing shop, was our first partner project. Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, are working demos."),
   primary: "See our products",
   secondary: "Get in touch",
   windowLabel: "The Metro's logo, drawn by hand, on a painted green landscape",
@@ -136,11 +136,11 @@ export const about = {
   label: "About Metro's",
   // <strong> marks the words that turn to the accent colour as you scroll.
   statement:
-    "Metro's is an ICT company that started in 2026. We design, build and run apps, our own and our partners'. anana came first, Heritage.Clo was <strong>our first partner project</strong>, Estro, our vinyl record shop, is open now, and Jual Tanah and PHYLLA are working demos.",
+    "Metro's started in 2026. We make apps and keep them running after launch, for ourselves and <strong>for our partners</strong>. anana came first, and Heritage.Clo was the first one we built for someone else.",
   work: [
-    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, then Estro, a vinyl record shop; Jual Tanah, a land marketplace, and PHYLLA, wedding invitations, are next." },
-    { icon: "client", title: "Apps for clients", text: erpText("We also build for clients and partners: websites with their own ERP, web apps and digital tools. Buy one outright, or rent it by the month. Heritage.Clo, a clothing shop with its own ERP, was our first.", "We also build for clients and partners: websites, web apps and digital tools. Buy one outright, or rent it by the month. Heritage.Clo, a clothing shop, was our first.") },
-    { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
+    { icon: "apps", title: "Our own apps", text: "We build our own apps, each one for a single problem. anana and Estro, a vinyl record shop, are out; Jual Tanah, a land marketplace, and PHYLLA, wedding invitations, come next." },
+    { icon: "client", title: "Apps for clients", text: erpText("We build websites with their own ERP, web apps and digital tools for clients and partners, to buy outright or rent by the month. Heritage.Clo, a clothing shop with its own ERP, was the first.", "We build websites, web apps and digital tools for clients and partners, to buy outright or rent by the month. Heritage.Clo, a clothing shop, was the first.") },
+    { icon: "run", title: "Running the apps we launch", text: "After launch we host our apps, fix what breaks and keep them up to date." },
   ],
 };
 
@@ -152,19 +152,19 @@ export const offer = {
   label: "One like this, for your business",
   h2: (name?: string) => (name ? `Like ${name}? Get one like it, yours to buy or rent` : "Like what we build? Get one like it, yours to buy or rent"),
   lead: (name?: string) =>
-    `We build ${name ? "one like it" : "it"} for your business, with your brand, your words and the features you need. Then you choose how to have it: buy it outright, or rent it by the month.`,
+    `We build ${name ? "one like it" : "it"} for your business, in your brand and with the features you need. Then you buy it outright or rent it by the month.`,
   items: [
     {
       icon: "key",
       title: "Buy yours",
-      text: "Pay once for the build, and the system is yours to run. If you like, we keep hosting and looking after it for you.",
-      points: ["One price for the build", "Your brand, your words, your features", "Hosting and care from us, if you want it"],
+      text: "You pay once for the build and the system is yours. We can keep hosting and looking after it if you want.",
+      points: ["One price, paid once", "The system is yours", "Hosting and care from us, if you want it"],
     },
     {
       icon: "calendar",
       title: "Rent yours",
-      text: "Pay by the month and start sooner, with much less to pay up front. We build it, host it, keep it running, fix it and update it for as long as you rent.",
-      points: ["Less to pay up front", "Hosting, fixes and updates included", "A system that keeps improving"],
+      text: "You pay by the month, so there is much less to pay up front and you can start sooner. For as long as you rent, we host the system and keep it fixed and up to date.",
+      points: ["Less to pay up front", "Hosting, fixes and updates included", "New improvements as we make them"],
     },
   ],
   cta: "Ask us for a price",
@@ -173,7 +173,7 @@ export const offer = {
 
 export const contact = {
   h2: "Write to Metro's",
-  text: "A system to buy or rent, a partnership, hiring or press: tell us what you have in mind and we answer by email.",
+  text: "Tell us what you have in mind, whether it's a system to buy or rent, a partnership, a job or a press question. We answer by email.",
   fields: {
     name: "Your name",
     nameError: "Write the name we should answer to.",
@@ -191,7 +191,7 @@ export const contact = {
 
 export const closing = {
   h2: "Apps from Metro's",
-  lede: "An ICT company building apps, our own and our partners'.",
+  lede: "An ICT company making apps for ourselves and our partners.",
   productsTitle: "Products",
   companyTitle: "Metro's",
   companyLinks: [

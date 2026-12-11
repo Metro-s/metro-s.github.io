@@ -74,8 +74,8 @@ export const hero = {
   pillMuted: "Syarikat ICT",
   h1: "Kami mereka, membina dan mengendalikan aplikasi",
   lead: erpText(
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. anana, penjana kad kahwin kami, dan Estro, kedai piring hitam kami, sudah dilancarkan. Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. anana, penjana kad kahwin kami, dan Estro, kedai piring hitam kami, sudah dilancarkan. Heritage.Clo, kedai pakaian dalam talian, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Dua aplikasi kami sudah dilancarkan: anana, penjana kad kahwin, dan Estro, kedai piring hitam. Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Dua aplikasi kami sudah dilancarkan: anana, penjana kad kahwin, dan Estro, kedai piring hitam. Heritage.Clo, kedai pakaian dalam talian, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
   ),
   primary: "Lihat produk kami",
   secondary: "Hubungi kami",
@@ -107,11 +107,11 @@ export const about = {
   label: "Tentang Metro's",
   // <strong> marks the words that turn to the accent colour as you scroll.
   statement:
-    "Metro's ialah syarikat ICT yang bermula pada 2026. Kami mereka, membina dan mengendalikan aplikasi, milik kami sendiri dan milik rakan kongsi kami. anana yang pertama, Heritage.Clo ialah <strong>projek rakan kongsi pertama kami</strong>, Estro, kedai piring hitam kami, kini dibuka, dan Jual Tanah serta PHYLLA ialah demo yang berfungsi.",
+    "Metro's bermula pada 2026. Kami membuat aplikasi dan terus menjaganya selepas dilancarkan, untuk diri sendiri dan <strong>untuk rakan kongsi kami</strong>. anana yang pertama, dan Heritage.Clo pula yang pertama kami bina untuk orang lain.",
   work: [
-    { icon: "apps", title: "Aplikasi kami sendiri", text: "Kami mereka dan membina aplikasi sendiri, satu masalah pada satu masa. anana yang pertama, kemudian Estro, kedai piring hitam; Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin, menyusul selepas ini." },
-    { icon: "client", title: "Aplikasi untuk pelanggan", text: erpText("Kami juga membina untuk pelanggan dan rakan kongsi: laman web dengan ERP sendiri, aplikasi web dan alatan digital. Beli terus, atau sewa secara bulanan. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah yang pertama.", "Kami juga membina untuk pelanggan dan rakan kongsi: laman web, aplikasi web dan alatan digital. Beli terus, atau sewa secara bulanan. Heritage.Clo, kedai pakaian, ialah yang pertama.") },
-    { icon: "run", title: "Mengendalikan aplikasi yang kami lancarkan", text: "Kami mengendalikan apa yang kami lancarkan: hosting, pembaikan dan kemas kini." },
+    { icon: "apps", title: "Aplikasi kami sendiri", text: "Kami membina aplikasi sendiri, setiap satu untuk satu masalah. anana dan Estro, kedai piring hitam, sudah dilancarkan; Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin, menyusul." },
+    { icon: "client", title: "Aplikasi untuk pelanggan", text: erpText("Kami membina laman web dengan ERP sendiri, aplikasi web dan alatan digital untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah yang pertama.", "Kami membina laman web, aplikasi web dan alatan digital untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian, ialah yang pertama.") },
+    { icon: "run", title: "Mengendalikan aplikasi yang kami lancarkan", text: "Selepas dilancarkan, kami menjadi hos aplikasi kami, membaiki apa yang rosak dan terus mengemas kininya." },
   ],
 };
 
@@ -119,19 +119,19 @@ export const offer = {
   label: "Satu seperti ini, untuk perniagaan anda",
   h2: (name?: string) => (name ? `Suka ${name}? Dapatkan satu seperti itu, untuk dibeli atau disewa` : "Suka apa yang kami bina? Dapatkan satu seperti itu, untuk dibeli atau disewa"),
   lead: (_name?: string) =>
-    "Kami membinanya untuk perniagaan anda, dengan jenama anda, kata-kata anda dan ciri yang anda perlukan. Kemudian anda pilih cara memilikinya: beli terus, atau sewa secara bulanan.",
+    "Kami membinanya untuk perniagaan anda, dengan jenama anda dan ciri yang anda perlukan. Kemudian anda beli terus atau sewa secara bulanan.",
   items: [
     {
       icon: "key",
       title: "Beli sistem anda",
-      text: "Bayar sekali untuk pembinaan, dan sistem itu menjadi milik anda. Jika mahu, kami terus menjadi hos dan menjaganya untuk anda.",
-      points: ["Satu harga untuk pembinaan", "Jenama, kata-kata dan ciri anda sendiri", "Hosting dan penjagaan daripada kami, jika anda mahu"],
+      text: "Anda bayar sekali untuk pembinaan dan sistem itu menjadi milik anda. Jika mahu, kami boleh terus menjadi hos dan menjaganya.",
+      points: ["Satu harga, bayar sekali", "Sistem itu milik anda", "Hosting dan penjagaan daripada kami, jika anda mahu"],
     },
     {
       icon: "calendar",
       title: "Sewa sistem anda",
-      text: "Bayar secara bulanan dan mula lebih cepat, dengan bayaran pendahuluan yang jauh lebih rendah. Kami membinanya, menjadi hos, memastikannya berjalan, membaiki dan mengemas kininya selagi anda menyewa.",
-      points: ["Bayaran pendahuluan lebih rendah", "Hosting, pembaikan dan kemas kini termasuk", "Sistem yang terus bertambah baik"],
+      text: "Anda bayar secara bulanan, jadi bayaran pendahuluan jauh lebih rendah dan anda boleh mula lebih awal. Selagi anda menyewa, kami menjadi hos sistem itu, membaikinya dan mengemas kininya.",
+      points: ["Bayaran pendahuluan lebih rendah", "Hosting, pembaikan dan kemas kini termasuk", "Penambahbaikan baharu apabila kami membuatnya"],
     },
   ],
   cta: "Minta harga daripada kami",
@@ -140,7 +140,7 @@ export const offer = {
 
 export const contact = {
   h2: "Tulis kepada Metro's",
-  text: "Sistem untuk dibeli atau disewa, perkongsian, jawatan kosong atau media: beritahu kami apa yang anda fikirkan dan kami akan membalas melalui e-mel.",
+  text: "Beritahu kami apa yang anda fikirkan, sama ada sistem untuk dibeli atau disewa, perkongsian, jawatan kosong atau soalan media. Kami membalas melalui e-mel.",
   fields: {
     name: "Nama anda",
     nameError: "Tulis nama untuk kami gunakan semasa membalas.",
@@ -158,7 +158,7 @@ export const contact = {
 
 export const closing = {
   h2: "Aplikasi dari Metro's",
-  lede: "Syarikat ICT yang membina aplikasi, milik kami sendiri dan milik rakan kongsi kami.",
+  lede: "Syarikat ICT yang membuat aplikasi untuk diri sendiri dan rakan kongsi kami.",
   productsTitle: "Produk",
   companyTitle: "Metro's",
   companyLinks: [
