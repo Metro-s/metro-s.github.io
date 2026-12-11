@@ -170,16 +170,12 @@
   #features .panel { --p-h: 150px; }
   .hero .acts { display: none; }
   #contact-form textarea { min-height: 56px; }
-  #contact-form .span-5 { position: relative; } #contact-form h2 { padding-right: 56px; }
-  .contact-icon { position: absolute; top: 0; right: 0; width: 44px; height: 44px; } .contact-icon svg { width: 22px; height: 22px; }
-  #contact-form .muted:not(.t-lead) { display: none; }
+  #contact-form .muted:not(.t-lead, .contact-direct) { display: none; }
   #contact-form textarea { min-height: 72px; }
   .inv-mock__msg { display: none; }
   .close__word { font-size: 16vw; }
 }
 .d-win .loop-pause:focus-visible { outline: 2px solid #dafa9c !important; outline-offset: 2px; }
-.contact-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--accent); color: var(--p-bg); }
-.contact-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* the calendar's dates: one look for all three, the reception day ringed rather than filled */
 .ui-cal__ev.is-now .ui-cal__date { background: var(--u-bg); box-shadow: inset 0 0 0 2px var(--u-ink); }
 .ui-cal__ev.is-now .ui-cal__date :is(b, i) { color: var(--u-ink); }
@@ -197,8 +193,10 @@ footer.footer--statement { padding-top: var(--s-8); }
 /* ---- About: the statement on top, what Metro's does along the foot of the screen */
 #about > .wrap.about { display: flex; flex-direction: column; justify-content: center; gap: clamp(48px, 9vh, 112px); }
 .work { list-style: none; margin: 0; padding: 0; row-gap: var(--s-7); }
-.work__item { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.work__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--s-2); border-radius: var(--r-md, 12px); background: var(--surface); color: var(--accent); }
+.work__item { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: var(--s-3); row-gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.work__item > p { grid-column: 1 / -1; }
+/* the icon sits beside its heading, in the accent colour, with no box around it */
+.work__icon { display: block; line-height: 0; color: var(--accent); }
 .work__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .work__item h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
 .work__item p { margin: 0; max-width: 36ch; }
@@ -207,8 +205,8 @@ footer.footer--statement { padding-top: var(--s-8); }
 @media (max-width: 639px) {
   #about > .wrap.about { gap: var(--s-7); }
   .work { row-gap: var(--s-5); }
-  .work__item { grid-template-columns: 40px 1fr; column-gap: var(--s-4); row-gap: 2px; padding-top: var(--s-4); }
-  .work__icon { grid-row: span 2; width: 40px; height: 40px; margin: 0; } .work__icon svg { width: 20px; height: 20px; }
+  .work__item { column-gap: var(--s-3); row-gap: var(--s-2); padding-top: var(--s-4); }
+  .work__icon svg { width: 20px; height: 20px; }
   .work__item h3 { font-size: 17px; }
 }
 .footer__soon::before { content: " · "; }
@@ -378,9 +376,10 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 /* ---- buy it, or rent it: two cards with what each includes (OfferSection.astro) */
 .offer__lead { max-width: 56ch; margin-top: var(--s-3, 12px); }
 .offer__grid { margin-top: var(--s-7, 48px); }
-.offer__card { display: grid; align-content: start; gap: var(--s-3, 12px); padding: var(--s-6, 32px); border-radius: var(--r-lg, 24px); background: var(--surface); }
+.offer__card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s-3, 12px); align-content: start; gap: var(--s-3, 12px); padding: var(--s-6, 32px); border-radius: var(--r-lg, 24px); background: var(--surface); }
 .offer__card h3 { margin: 0; font: 500 24px/1.2 var(--font-display); letter-spacing: -0.01em; }
 .offer__card > p { margin: 0; max-width: 44ch; }
+.offer__card > :not(.work__icon, h3) { grid-column: 1 / -1; }
 .offer__points { display: grid; gap: 10px; margin: var(--s-3, 12px) 0 0; padding: var(--s-4, 16px) 0 0; border-top: 1px solid var(--line); }
 .offer__points li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .offer__points svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -440,7 +439,6 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
   .pp-feat__text, .pp-feat--flip .pp-feat__text, .pp-feat__pic, .pp-feat--flip .pp-feat__pic { grid-column: 1 / -1; grid-row: auto; }
   .pp-feat { row-gap: var(--s-5, 24px); }
 }
-.offer__card .work__icon { background: var(--bg); }
 
 /* products page: the apps' logos in one band under the words, no painted window behind them. Each sits in an
    even cell with its status under it (Live, Partner project, Working demo), between a thin line above and
