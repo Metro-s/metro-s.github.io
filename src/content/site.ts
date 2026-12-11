@@ -184,6 +184,7 @@ export const contact = {
     message: "Message",
     messageError: "Write a few words so we know how to help.",
   },
+  direct: "Or write to us directly:",
   submit: "Send your message",
   sent: "Your message is on its way. We answer by email.",
   note: "Sending opens your email app with your message ready to go.",

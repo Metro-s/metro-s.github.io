@@ -151,6 +151,7 @@ export const contact = {
     message: "Mesej",
     messageError: "Tulis beberapa patah perkataan supaya kami tahu cara membantu.",
   },
+  direct: "Atau tulis terus kepada kami:",
   submit: "Hantar mesej anda",
   sent: "Mesej anda sedang dihantar. Kami akan membalas melalui e-mel.",
   note: "Butang hantar membuka aplikasi e-mel anda dengan mesej yang sedia untuk dihantar.",
