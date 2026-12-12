@@ -3,7 +3,6 @@
 // anana has no ERP or staff roles on the site, so `erp` and `roles` are left out. The screenshots are of
 // the live app (its public pages and the sample invitation, Adam & Hawa), in public/assets/anana.
 import type { Feature } from "../components/project";
-import { ANANA_URL } from "./site";
 
 export const page = {
   title: "anana by Metro's: online wedding invitations that open on your date",
@@ -16,8 +15,7 @@ export const hero = {
   pillMuted: "From RM5 for one day",
   h1: "Wedding invitations that open on your date",
   lead: "anana is Metro's first app. Couples pick one of eight designs, add their names, date, venue and photos, and share one link on WhatsApp or by QR code.",
-  primary: "Try anana",
-  primaryHref: ANANA_URL,
+  primary: "Build one like this",
   secondary: "See what's inside",
   windowLabel: "anana's home page: Your wedding invitation, beautifully online",
 };

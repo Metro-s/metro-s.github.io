@@ -1,7 +1,6 @@
 // Estro's page (src/pages/estro.astro). Estro is open: every line says what the live shop does today.
 // Card payments through Stripe are built but not yet switched on in the live shop, so the page says
 // bank transfer now and cards next; change that card when they are switched on.
-import { ESTRO_URL } from "./site";
 
 export const page = {
   title: "Estro by Metro's: an online vinyl record shop, open now",
@@ -13,8 +12,8 @@ export const hero = {
   pillMuted: "Metro's second app",
   h1: "Estro, an online shop for vinyl records",
   lead: "Estro sells new and used records from Malaysia to customers across Southeast Asia. Every record is bought by hand, from crate digging, collectors and distributors.",
-  primary: "Visit Estro",
-  url: ESTRO_URL,
+  primary: "Build one like this",
+  url: "/#contact-form",
   secondary: "See every product",
   windowLabel: "The seven countries Estro sells to, each with its own currency",
 };
