@@ -3,7 +3,7 @@
 // glance, then two doors, one to the website's features and one to the ERP's (each on its own page,
 // ProjectPart.astro), the two ways to get one (buy or rent), the roles, and a call to talk. While the ERP
 // is hidden (SHOW_ERP, src/content/flags.ts) only the website's door shows, and no roles.
-// Heritage.Clo, Jual Tanah and PHYLLA use it; each passes its words (src/content/<id>.ts) and the folder
+// anana, Estro, Heritage.Clo, Jual Tanah and PHYLLA use it; each passes its words (src/content/<id>.ts) and the folder
 // of its screenshots (public/assets/<folder>). Sections are as tall as their content (.hc-flow).
 import Base from "../layouts/Base.astro";
 import OfferSection from "./OfferSection.astro";
@@ -28,6 +28,7 @@ const icons: Record<string, string> = {
   pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  chat: '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13.5h5"/>',
 };
 // The two doors: the website (its home page) and the ERP (its first feature's screen). While the ERP is
 // hidden (SHOW_ERP in src/content/flags.ts) there is one wide door, to the website.

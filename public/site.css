@@ -233,15 +233,6 @@ footer.footer--statement { padding-top: var(--s-8); }
 .hero--centred .hero__window--brand > .brand-mark { top: 50%; left: 50%; width: min(520px, 64%); transform: translate(-50%, -50%); }
 .brand-mark img { display: block; width: 100%; height: auto; }
 @media (max-width: 639px) { .hero--centred .hero__window--brand > .brand-mark { top: 50%; left: 50%; width: 78%; transform: translate(-50%, -50%); } }
-/* estro's hero: the seven countries and their currencies */
-.hero--centred .hero__window > .estro-regions { width: min(440px, calc(100% - 48px)); }
-.estro-regions__list { grid-template-columns: 1fr 1fr; }
-.estro-regions__cur { margin-left: auto; font: 500 12px/1 var(--font-mono); }
-.estro-code { width: auto; min-width: 32px; padding: 0 6px; }
-@media (max-width: 639px) { .estro-regions__list { grid-template-columns: 1fr; } .estro-regions__list li:nth-child(n+4) { display: none; } }
-.estro-regions { --fx-bg: #1a1a1a; --fx-surface: #222222; --fx-ink: #ffffff; --fx-muted: #a8a8a8; --fx-accent: #dafa9c; --fx-accent-ink: #0f0f0f; }
-.estro-regions .ui-panel { box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 24px 48px -24px rgb(0 0 0 / .5); }
-.estro-regions__list li { padding: 8px 10px; }
 /* more room above the closing heading, so it never shares a screen with the last section's heading */
 @media (min-width: 1024px) { footer#contact { padding-top: calc(var(--s-7, 64px) + 64px); } }
 #why .btn-row { margin-top: var(--s-6, 40px); }
