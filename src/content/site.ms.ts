@@ -7,10 +7,10 @@ import { products as productsEn, type Product } from "./site";
 
 export const site = {
   name: "Metro's",
-  title: "Metro's: syarikat ICT yang mereka, membina dan mengendalikan aplikasi, untuk diri sendiri dan rakan kongsi",
+  title: "Metro's: syarikat ICT yang membina aplikasi web, sistem dan laman web, untuk diri sendiri dan orang lain",
   description: erpText(
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membuat aplikasi sendiri, seperti anana, penjana kad kahwin, dan Jual Tanah, pasaran tanah, serta membina untuk rakan kongsi, seperti Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri.",
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membuat aplikasi sendiri, seperti anana, penjana kad kahwin, dan Jual Tanah, pasaran tanah, serta membina untuk rakan kongsi, seperti Heritage.Clo, kedai pakaian dalam talian.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membina aplikasi web, sistem dan laman web, untuk kami sendiri dan untuk perniagaan lain. Aplikasi kami sendiri, seperti anana, penjana kad kahwin, dan Jual Tanah, pasaran tanah, sedang dibangunkan. Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri, ialah projek rakan kongsi pertama kami.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membina aplikasi web, sistem dan laman web, untuk kami sendiri dan untuk perniagaan lain. Aplikasi kami sendiri, seperti anana, penjana kad kahwin, dan Jual Tanah, pasaran tanah, sedang dibangunkan. Heritage.Clo, kedai pakaian dalam talian, ialah projek rakan kongsi pertama kami.",
   ),
   url: "https://metro-s.github.io/",
 };
@@ -19,13 +19,13 @@ export const site = {
 const words: Record<string, Pick<Product, "line" | "text" | "action" | "link">> = {
   estro: {
     line: "Kedai piring hitam",
-    text: "Kedai dalam talian untuk piring hitam baharu dan terpakai, kini dibuka, berpangkalan di Malaysia dan menghantar ke seluruh Asia Tenggara.",
+    text: "Kedai dalam talian untuk piring hitam baharu dan terpakai, berpangkalan di Malaysia, untuk pembeli di seluruh Asia Tenggara.",
     action: "Lawati Estro",
     link: "Lihat Estro",
   },
   anana: {
     line: "Penjana kad kahwin",
-    text: "Penjana kad kahwin dengan lapan reka bentuk dan tiga bahasa, kini sudah dilancarkan.",
+    text: "Penjana kad kahwin dengan lapan reka bentuk dan tiga bahasa.",
     action: "Cuba anana",
     link: "Lihat anana",
   },
@@ -56,12 +56,12 @@ const words: Record<string, Pick<Product, "line" | "text" | "action" | "link">> 
 };
 export const products: Product[] = productsEn.map((p) => ({ ...p, ...words[p.id] }));
 
-export const statusLabel = { live: "Sudah dilancarkan", delivered: "Projek rakan kongsi", demo: "Demo berfungsi", soon: "Akan datang", idea: "Sesuatu yang baharu sedang dibuat" };
+export const statusLabel = { live: "Sedang dibangunkan", delivered: "Projek rakan kongsi", demo: "Sedang dibangunkan", soon: "Akan datang", idea: "Sesuatu yang baharu sedang dibuat" };
 
 export const nav = {
   products: "Produk",
-  menuLive: "Sedia sekarang",
-  menuNext: "Akan datang",
+  menuLive: "Hasil kerja kami",
+  menuNext: "Juga sedang dibangunkan",
   links: [
     { label: "Tentang kami", href: "/ms#about" },
     { label: "Hubungi", href: "/ms#contact-form" },
@@ -72,10 +72,10 @@ export const nav = {
 export const hero = {
   pill: "Ditubuhkan pada 2026",
   pillMuted: "Syarikat ICT",
-  h1: "Kami mereka, membina dan mengendalikan aplikasi",
+  h1: "Kami membina aplikasi web, sistem dan laman web",
   lead: erpText(
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Dua aplikasi kami sudah dilancarkan: anana, penjana kad kahwin, dan Estro, kedai piring hitam. Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
-    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Dua aplikasi kami sudah dilancarkan: anana, penjana kad kahwin, dan Estro, kedai piring hitam. Heritage.Clo, kedai pakaian dalam talian, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membina untuk diri sendiri dan untuk perniagaan lain. Aplikasi kami sendiri sedang dibangunkan: Estro, kedai piring hitam; anana, penjana kad kahwin; Jual Tanah, pasaran tanah; dan PHYLLA, kad jemputan kahwin digital. Heritage.Clo, kedai pakaian dalam talian dengan ERP sendiri, ialah yang pertama kami bina untuk orang lain.",
+    "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membina untuk diri sendiri dan untuk perniagaan lain. Aplikasi kami sendiri sedang dibangunkan: Estro, kedai piring hitam; anana, penjana kad kahwin; Jual Tanah, pasaran tanah; dan PHYLLA, kad jemputan kahwin digital. Heritage.Clo, kedai pakaian dalam talian, ialah yang pertama kami bina untuk orang lain.",
   ),
   primary: "Lihat produk kami",
   secondary: "Hubungi kami",
@@ -85,13 +85,13 @@ export const hero = {
 export const productsSection = {
   title: "Produk Metro's: Estro, anana, Heritage.Clo, Jual Tanah dan PHYLLA",
   description: erpText(
-    "Setiap aplikasi buatan Metro's: Estro, kedai piring hitam dalam talian, dan anana, penjana kad kahwin, kedua-duanya sudah dilancarkan; Heritage.Clo, kedai pakaian dengan ERP sendiri, dibina bersama rakan kongsi; serta Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, kedua-duanya demo yang berfungsi.",
-    "Setiap aplikasi buatan Metro's: Estro, kedai piring hitam dalam talian, dan anana, penjana kad kahwin, kedua-duanya sudah dilancarkan; Heritage.Clo, kedai pakaian, dibina bersama rakan kongsi; serta Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, kedua-duanya demo yang berfungsi.",
+    "Semua yang telah dibina oleh Metro's setakat ini. Empat aplikasi kami sendiri sedang dibangunkan: Estro, kedai piring hitam; anana, penjana kad kahwin; Jual Tanah, pasaran tanah; dan PHYLLA, kad jemputan kahwin digital. Heritage.Clo, kedai pakaian dengan ERP sendiri, dibina bersama rakan kongsi.",
+    "Semua yang telah dibina oleh Metro's setakat ini. Empat aplikasi kami sendiri sedang dibangunkan: Estro, kedai piring hitam; anana, penjana kad kahwin; Jual Tanah, pasaran tanah; dan PHYLLA, kad jemputan kahwin digital. Heritage.Clo, kedai pakaian, dibina bersama rakan kongsi.",
   ),
   h1: "Aplikasi dari Metro's, setiap satu untuk satu masalah",
   lead: erpText(
-    "Estro, kedai piring hitam dalam talian, kini dibuka. anana, penjana kad kahwin, sudah dilancarkan dengan harga dari RM5 untuk sehari. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah projek rakan kongsi pertama kami. Jual Tanah dan PHYLLA, masing-masing dengan ERP sendiri, ialah demo yang berfungsi. Kami boleh membina mana-mana satu untuk perniagaan anda, untuk dibeli atau disewa secara bulanan.",
-    "Estro, kedai piring hitam dalam talian, kini dibuka. anana, penjana kad kahwin, sudah dilancarkan dengan harga dari RM5 untuk sehari. Heritage.Clo, kedai pakaian, ialah projek rakan kongsi pertama kami. Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah demo yang berfungsi. Kami boleh membina mana-mana satu untuk perniagaan anda, untuk dibeli atau disewa secara bulanan.",
+    "Estro, anana, Jual Tanah dan PHYLLA ialah aplikasi kami sendiri, semuanya sedang dibangunkan, dan Jual Tanah serta PHYLLA masing-masing ada ERP sendiri. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah projek rakan kongsi pertama kami. Kami boleh membina yang serupa dengan mana-mana satu untuk perniagaan anda, untuk dibeli atau disewa secara bulanan.",
+    "Estro, kedai piring hitam, anana, penjana kad kahwin, Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin digital, ialah aplikasi kami sendiri, semuanya sedang dibangunkan. Heritage.Clo, kedai pakaian, ialah projek rakan kongsi pertama kami. Kami boleh membina yang serupa dengan mana-mana satu untuk perniagaan anda, untuk dibeli atau disewa secara bulanan.",
   ),
   heads: {
     anana: "anana, penjana kad kahwin",
@@ -107,17 +107,17 @@ export const about = {
   label: "Tentang Metro's",
   // <strong> marks the words that turn to the accent colour as you scroll.
   statement:
-    "Metro's bermula pada 2026. Kami membuat aplikasi dan terus menjaganya selepas dilancarkan, untuk diri sendiri dan <strong>untuk rakan kongsi kami</strong>. anana yang pertama, dan Heritage.Clo pula yang pertama kami bina untuk orang lain.",
+    "Metro's bermula pada 2026. Kami membina aplikasi web, sistem dan laman web untuk diri sendiri dan <strong>untuk perniagaan lain</strong>, dan terus menjaganya selepas dilancarkan. anana ialah aplikasi pertama kami, dan Heritage.Clo pula yang pertama kami bina untuk orang lain.",
   work: [
-    { icon: "apps", title: "Aplikasi kami sendiri", text: "Kami membina aplikasi sendiri, setiap satu untuk satu masalah. anana dan Estro, kedai piring hitam, sudah dilancarkan; Jual Tanah, pasaran tanah, dan PHYLLA, kad jemputan kahwin, menyusul." },
-    { icon: "client", title: "Aplikasi untuk pelanggan", text: erpText("Kami membina laman web dengan ERP sendiri, aplikasi web dan alatan digital untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah yang pertama.", "Kami membina laman web, aplikasi web dan alatan digital untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian, ialah yang pertama.") },
+    { icon: "apps", title: "Aplikasi kami sendiri", text: "Kami membina aplikasi sendiri, setiap satu untuk satu masalah. Estro, anana, Jual Tanah dan PHYLLA semuanya sedang dibangunkan." },
+    { icon: "client", title: "Kerja untuk perniagaan lain", text: erpText("Kami membina laman web, aplikasi web dan sistem, termasuk ERP, untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian dengan ERP sendiri, ialah yang pertama.", "Kami membina laman web, aplikasi web dan sistem untuk pelanggan dan rakan kongsi, untuk dibeli terus atau disewa secara bulanan. Heritage.Clo, kedai pakaian, ialah yang pertama.") },
     { icon: "run", title: "Mengendalikan aplikasi yang kami lancarkan", text: "Selepas dilancarkan, kami menjadi hos aplikasi kami, membaiki apa yang rosak dan terus mengemas kininya." },
   ],
 };
 
 export const offer = {
   label: "Satu seperti ini, untuk perniagaan anda",
-  h2: (name?: string) => (name ? `Suka ${name}? Dapatkan satu seperti itu, untuk dibeli atau disewa` : "Suka apa yang kami bina? Dapatkan satu seperti itu, untuk dibeli atau disewa"),
+  h2: (name?: string) => (name ? `Suka ${name}? Dapatkan satu seperti itu, untuk dibeli atau disewa` : "Dapatkan yang serupa untuk perniagaan anda, untuk dibeli atau disewa"),
   lead: (_name?: string) =>
     "Kami membinanya untuk perniagaan anda, dengan jenama anda dan ciri yang anda perlukan. Kemudian anda beli terus atau sewa secara bulanan.",
   items: [
@@ -159,7 +159,7 @@ export const contact = {
 
 export const closing = {
   h2: "Aplikasi dari Metro's",
-  lede: "Syarikat ICT yang membuat aplikasi untuk diri sendiri dan rakan kongsi kami.",
+  lede: "Syarikat ICT yang membina aplikasi web, sistem dan laman web, untuk diri sendiri dan orang lain.",
   productsTitle: "Produk",
   companyTitle: "Metro's",
   companyLinks: [

@@ -15,7 +15,7 @@ export const page = {
 
 export const hero = {
   pill: "Our own product",
-  pillMuted: "Working demo",
+  pillMuted: "In development",
   h1: erpText("Jual Tanah, a land marketplace with its own ERP", "Jual Tanah, a land marketplace for Malaysia"),
   lead: erpText("Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work. The team runs all of it from a private ERP.", "Jual Tanah is where people in Malaysia buy and sell land. Sellers post their own ads, buyers search, ask and compare, and experts such as surveyors and builders find work."),
   primary: "Build one like this",

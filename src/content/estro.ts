@@ -3,12 +3,12 @@
 // bank transfer now and cards next; change that card when they are switched on.
 
 export const page = {
-  title: "Estro by Metro's: an online vinyl record shop, open now",
-  description: "Estro is Metro's second app: an online shop for new and used vinyl records, based in Malaysia and selling across Southeast Asia. Open now.",
+  title: "Estro by Metro's: an online vinyl record shop, in development",
+  description: "Estro is Metro's second app: an online shop for new and used vinyl records, based in Malaysia and selling across Southeast Asia. In development.",
 };
 
 export const hero = {
-  pill: "Live",
+  pill: "In development",
   pillMuted: "Metro's second app",
   h1: "Estro, an online shop for vinyl records",
   lead: "Estro sells new and used records from Malaysia to customers across Southeast Asia. Every record is bought by hand, from crate digging, collectors and distributors.",

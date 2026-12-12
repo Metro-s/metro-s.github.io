@@ -24,11 +24,11 @@ const altHref = alt ?? homeOf(other);
 const url = site.url + path;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ready = products.filter(isReady);
-const live = products.filter((p) => p.status === "live");
+const live = products.filter((p) => p.status === "live" || p.status === "demo");
 const delivered = products.filter((p) => p.status === "delivered");
 const next = products.filter((p) => !isReady(p));
 const andList = (a: string[]) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + ` ${u.and} ` + a[a.length - 1];
-const demo = products.filter((p) => p.status === "demo");
+const demo: typeof products = []; // demos read "in development" with the live apps above
 const later = products.filter((p) => !isReady(p) && p.status !== "demo");
 // One short sentence per group, so the line never strings three "and"s together.
 const closingParts = [
@@ -199,7 +199,7 @@ const closingLine = closingParts.map((t) => t + ".").join(" ");
           <p class="footer__lede">{closing.lede}</p>
         </div>
         <div class="span-3 footer__col"><h3>{closing.productsTitle}</h3><ul>
-          {products.map((p) => <li><a href={pageOf(p)}>{p.name}{p.status !== "live" && <span class="footer__soon">{statusLabel[p.status]}</span>}</a></li>)}
+          {products.map((p) => <li><a href={pageOf(p)}>{p.name}{p.status !== "live" && p.status !== "demo" && <span class="footer__soon">{statusLabel[p.status]}</span>}</a></li>)}
         </ul></div>
         <div class="span-3 footer__col"><h3>{closing.companyTitle}</h3><ul>
           {closing.companyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}

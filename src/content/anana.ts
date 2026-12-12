@@ -11,8 +11,8 @@ export const page = {
 };
 
 export const hero = {
-  pill: "anana is live",
-  pillMuted: "From RM5 for one day",
+  pill: "In development",
+  pillMuted: "Metro's first app",
   h1: "Wedding invitations that open on your date",
   lead: "anana is Metro's first app. Couples pick one of eight designs, add their names, date, venue and photos, and share one link on WhatsApp or by QR code.",
   primary: "Build one like this",
