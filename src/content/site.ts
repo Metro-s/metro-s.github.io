@@ -111,6 +111,8 @@ export const products: Product[] = SHOW_JUALTANAH ? everyProduct : everyProduct.
 
 // "live" and "demo" both read "In development" for now: none of our own apps is announced as finished.
 export const statusLabel = { live: "In development", delivered: "Partner project", demo: "In development", soon: "Coming soon", idea: "Something new is brewing" };
+// The apps whose label reads "In development", so that they all get the same colour.
+export const inDevelopment = (p: Product) => p.status === "live" || p.status === "demo";
 
 // Products people can see working today: our own live apps and the partner projects we have delivered.
 export const isReady = (p: Product) => p.status === "live" || p.status === "delivered";

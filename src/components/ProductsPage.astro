@@ -5,7 +5,7 @@
 // src/content/flags.ts) keeps its place with a lock instead: no name, logo, picture or link.
 // Used by src/pages/products.astro (/products) and src/pages/ms-products.astro (/ms-products).
 import Base from "../layouts/Base.astro";
-import { pageOf, isReady } from "../content/site";
+import { pageOf, isReady, inDevelopment } from "../content/site";
 import { words, ui, type Lang } from "../content/i18n";
 
 interface Props { lang: Lang }
@@ -51,7 +51,7 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
             <li class="p-band__item">
               <a class="p-band__link" href={`#app-${p.id}`}>
                 <span class="p-band__logo" aria-hidden="true"><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></span>
-                <span class="sr-only">{p.name}, </span><span class:list={["p-band__label", { "is-live": p.status === "live" }]}>{statusLabel[p.status]}</span>
+                <span class="sr-only">{p.name}, </span><span class:list={["p-band__label", { "is-live": inDevelopment(p) }]}>{statusLabel[p.status]}</span>
               </a>
             </li>
           ); })}
@@ -81,7 +81,7 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
               <div class="p-logo" aria-hidden="true">
                 {logos[p.id] && (() => { const l = logos[p.id]; return <><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></>; })()}
               </div>
-              <p class={isReady(p) ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
+              <p class={isReady(p) || inDevelopment(p) ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
               <h2 id={`${p.id}-h`}>{productsSection.heads[p.id]}</h2>
               <p class="muted">{p.text}</p>
               <p><a class="link" href={pageOf(p)}>{p.link}<Fragment set:html={arrow} /></a></p>
