@@ -3,7 +3,11 @@
 // src/components/ProjectPage.astro, the words src/content/jualtanah.ts, the screenshots public/assets/jualtanah.
 // Its website and ERP each have their own page: /jual-tanah-website and /jual-tanah-erp
 // (the ERP page only while SHOW_ERP in src/content/flags.ts is on).
+// Built only while SHOW_JUALTANAH (src/content/flags.ts) is true, hence the [jualtanah] in the file name.
 import ProjectPage from "../components/ProjectPage.astro";
 import * as content from "../content/jualtanah";
+import { SHOW_JUALTANAH } from "../content/flags";
+
+export const getStaticPaths = () => (SHOW_JUALTANAH ? [{ params: { jualtanah: "jual-tanah" } }] : []);
 ---
 <ProjectPage path="jual-tanah" name="Jual Tanah" assets="jualtanah" content={content} />

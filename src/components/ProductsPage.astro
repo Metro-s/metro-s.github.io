@@ -1,7 +1,8 @@
 ---
 // Every Metro's product: their logos on the first screen in one band, each with its status (each jumps to its app),
 // then one screen per app with a picture of its site.
-// A product shows here once it has a picture in `sites` and a logo in `logos`.
+// A product shows here once it has a picture in `sites` and a logo in `logos`. A locked one (SHOW_JUALTANAH in
+// src/content/flags.ts) keeps its place with a lock instead: no name, logo, picture or link.
 // Used by src/pages/products.astro (/products) and src/pages/ms-products.astro (/ms-products).
 import Base from "../layouts/Base.astro";
 import { pageOf, isReady } from "../content/site";
@@ -25,8 +26,8 @@ const logos: Record<string, { ink: string; white: string; w: number; h: number; 
   anana: { ink: "assets/anana-logo-ink.png", white: "assets/anana-logo-white.png", w: 578, h: 102, cls: "p-logo__img--anana" },
   "heritage-clo": { ink: "assets/heritage/logo-ink.png", white: "assets/heritage/logo-white.png", w: 796, h: 215, cls: "p-logo__img--heritage" },
   estro: { ink: "assets/estro-logo-black.png", white: "assets/estro-logo-white.png", w: 225, h: 56, cls: "" },
-  "jual-tanah": { ink: "assets/jualtanah/logo-ink.png", white: "assets/jualtanah/logo-white.png", w: 738, h: 168, cls: "p-logo__img--jualtanah" },
-  phylla: { ink: "assets/phylla/logo-ink.png", white: "assets/phylla/logo-white.png", w: 816, h: 182, cls: "p-logo__img--phylla" },
+  "jual-tanah": { ink: "assets/jualtanah/logo-ink.png", white: "assets/jualtanah/logo-white.png", w: 738, h: 168, cls: "p-logo__img--mark" },
+  phylla: { ink: "assets/phylla/logo-ink.png", white: "assets/phylla/logo-white.png", w: 816, h: 182, cls: "p-logo__img--mark" },
 };
 const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
 ---
@@ -39,7 +40,14 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
           <p class="hero__lead">{productsSection.lead}</p>
         </div>
         <ul class="p-band" aria-label={ui[lang].apps}>
-          {products.filter((p) => logos[p.id]).map((p) => { const l = logos[p.id]; return (
+          {products.filter((p) => logos[p.id] || p.locked).map((p) => { if (p.locked) return (
+            <li class="p-band__item">
+              <div class="p-band__locked">
+                <span class="p-band__logo" aria-hidden="true"><span class="p-logo__soon"><Fragment set:html={lock} /></span><span class="p-band__name">{p.name}</span></span>
+                <span class="sr-only">{p.name}, </span><span class="p-band__label">{statusLabel[p.status]}</span>
+              </div>
+            </li>
+          ); const l = logos[p.id]; return (
             <li class="p-band__item">
               <a class="p-band__link" href={`#app-${p.id}`}>
                 <span class="p-band__logo" aria-hidden="true"><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></span>
@@ -52,7 +60,18 @@ const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
     </div>
   </section>
 
-  {products.filter((p) => sites[p.id]).map((p) => {
+  {products.filter((p) => sites[p.id] || p.locked).map((p) => {
+    if (p.locked) return (
+      <section class="section statement hc-flow" id={`app-${p.id}`} aria-labelledby={`${p.id}-h`}>
+        <div class="wrap">
+          <div>
+            <p class="p-logo p-logo--third" aria-hidden="true"><span class="p-logo__soon"><Fragment set:html={lock} /></span></p>
+            <h2 class="t-label" id={`${p.id}-h`}>{p.name} · {statusLabel[p.status]}</h2>
+            <p class="mo-wh__text">{p.text}</p>
+          </div>
+        </div>
+      </section>
+    );
     const site = sites[p.id];
     return (
       <section class="section p-app" id={`app-${p.id}`} style="--h: 1" aria-labelledby={`${p.id}-h`}>

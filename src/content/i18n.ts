@@ -21,6 +21,7 @@ export const ui = {
     apps: "Metro's apps",
     language: "Language",
     and: "and",
+    lockedName: "A new project", // the locked product, inside a sentence
     live: (n: number) => (n === 1 ? "is in development" : "are in development"),
     delivered: (n: number) => (n === 1 ? "is built with a partner" : "are built with partners"),
     demo: (n: number) => (n === 1 ? "is a working demo" : "are working demos"),
@@ -33,6 +34,7 @@ export const ui = {
     apps: "Aplikasi Metro's",
     language: "Bahasa",
     and: "dan",
+    lockedName: "Projek baharu",
     live: () => "sedang dibangunkan",
     delivered: () => "dibina bersama rakan kongsi",
     demo: () => "ialah demo yang berfungsi",
