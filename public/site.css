@@ -347,14 +347,11 @@ main > section.section.hc-flow + section.section.hc-flow { padding-top: 0; }
 .p-logo__img--heritage { height: 44px; }
 .split-col .p-logo__img--heritage { height: 40px; }
 .p-window .p-logo__img--heritage { height: clamp(44px, 5vw, 72px); }
-/* products page: Jual Tanah's logo is an icon beside its name, so it sits taller to match the others;
-   PHYLLA's is a long, thin wordmark, so it sits lower */
-.p-logo__img--jualtanah { height: 52px; }
-.split-col .p-logo__img--jualtanah { height: 42px; }
-.p-window .p-logo__img--jualtanah { height: clamp(46px, 5.2vw, 76px); }
-.p-logo__img--phylla { height: 26px; }
-.split-col .p-logo__img--phylla { height: 22px; }
-.p-window .p-logo__img--phylla { height: clamp(20px, 2.3vw, 32px); }
+/* products page: Jual Tanah's and PHYLLA's logos are an icon beside the name, so they sit taller to
+   match the others */
+.p-logo__img--jualtanah, .p-logo__img--phylla { height: 52px; }
+.split-col .p-logo__img--jualtanah, .split-col .p-logo__img--phylla { height: 42px; }
+.p-window .p-logo__img--jualtanah, .p-window .p-logo__img--phylla { height: clamp(46px, 5.2vw, 76px); }
 
 /* ---- the footer: as tall as its content, so the big "Metro's" never stands over the links.
    The kit sets the close and the links in one screen; the name, set larger here (above), outgrew its row
@@ -446,8 +443,7 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
 .p-band__link:hover .p-logo__img { transform: translateY(-2px); }
 .p-band__logo .p-logo__img--anana { height: clamp(22px, 2.2vw, 30px); }
 .p-band__logo .p-logo__img--heritage { height: clamp(32px, 3.2vw, 44px); }
-.p-band__logo .p-logo__img--jualtanah { height: clamp(30px, 3vw, 42px); }
-.p-band__logo .p-logo__img--phylla { height: clamp(14px, 1.4vw, 19px); }
+.p-band__logo .p-logo__img--jualtanah, .p-band__logo .p-logo__img--phylla { height: clamp(30px, 3vw, 42px); }
 .p-band__logo .on-dark { display: block; }
 :root[data-theme="light"] .p-band__logo .on-dark { display: none; }
 :root[data-theme="light"] .p-band__logo .on-light { display: block; }
