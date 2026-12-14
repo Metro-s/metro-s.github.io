@@ -1,6 +1,6 @@
 # Metro's website
 
-The landing page for Metro's, live at **https://metro-s.github.io**. Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages.
+The landing page for Metro's, live at **https://metros.my**. Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages.
 
 ## Edit the words
 Metro's own text (the product list, About, Contact, the footer) is in **`src/content/site.ts`**.

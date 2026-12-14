@@ -34,7 +34,7 @@ All confirmed by the owner:
 
 ## Operating Context
 
-- Live at https://metro-s.github.io/ (GitHub Pages, deployed by GitHub Actions on push to main).
+- Live at https://metros.my/ (GitHub Pages with a custom domain, deployed by GitHub Actions on push to main).
 - English home `/` and products `/products`; Malay `/ms` and `/ms-products`, switched with EN | BM. Project pages (`/estro`, `/anana`, `/heritage-clo`, `/jual-tanah`, `/phylla`) are English only.
 - The contact form opens the visitor's email app addressed to metrosworkwithyou@gmail.com (no form service yet: `FORM_ENDPOINT` is empty).
 

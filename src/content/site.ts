@@ -17,7 +17,7 @@ export const site = {
   title: "Metro's: an ICT company that builds web apps, systems and websites, for itself and for others",
   description:
     jualTanahText(erpText("Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Our own apps, such as anana, a wedding card generator, and Jual Tanah, a land marketplace, are in development. Heritage.Clo, an online clothing shop with its own ERP, was our first partner project.", "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Our own apps, such as anana, a wedding card generator, and Jual Tanah, a land marketplace, are in development. Heritage.Clo, an online clothing shop, was our first partner project."), "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Our own apps, such as anana, a wedding card generator, are in development. Heritage.Clo, an online clothing shop, was our first partner project."),
-  url: "https://metro-s.github.io/",
+  url: "https://metros.my/",
 };
 
 // ---- Every product, newest launch first.

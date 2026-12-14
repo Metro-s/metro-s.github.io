@@ -15,7 +15,7 @@ export const site = {
     ),
     "Metro's ialah syarikat ICT yang ditubuhkan pada 2026. Kami membina aplikasi web, sistem dan laman web, untuk kami sendiri dan untuk perniagaan lain. Aplikasi kami sendiri, seperti anana, penjana kad kahwin, sedang dibangunkan. Heritage.Clo, kedai pakaian dalam talian, ialah projek rakan kongsi pertama kami.",
   ),
-  url: "https://metro-s.github.io/",
+  url: "https://metros.my/",
 };
 
 // Only the words change; ids, links, order and status come from the English list.
