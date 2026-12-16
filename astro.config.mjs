@@ -1,4 +1,4 @@
-// Metro's site: a static build for GitHub Pages at https://metro-s.github.io (the root, no base path).
+// Metro's site: a static build for GitHub Pages at https://metros.my (custom domain, the root, no base path).
 import { defineConfig } from "astro/config";
 import { rm } from "node:fs/promises";
 import { SHOW_JUALTANAH } from "./src/content/flags.ts";
@@ -14,7 +14,7 @@ const leaveOutLocked = {
 };
 
 export default defineConfig({
-  site: "https://metro-s.github.io",
+  site: "https://metros.my",
   base: "/",
   output: "static",
   build: { format: "file", inlineStylesheets: "never" },
