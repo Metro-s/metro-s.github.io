@@ -490,3 +490,60 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
   /* in the open phone menu: the language switch on the left, the colour theme on the right, one row */
   .nav.is-open .nav__actions { grid-template-columns: auto auto; justify-content: space-between; align-items: center; }
 }
+
+/* ---- the games card on the home page, and the secret box its button opens (GamesCard.astro) */
+main > section.section.hc-flow.games { padding: var(--s-7) 0; scroll-margin-top: var(--nav, 72px); }
+.games__card { display: flex; align-items: center; gap: var(--s-5); padding: var(--s-5) var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.games__icon { display: block; line-height: 0; color: var(--accent); }
+.games__icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.games__words { flex: 1; display: grid; gap: var(--s-1); }
+.games__words h2 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.games__words p { margin: 0; }
+@media (max-width: 639px) { .games__card { flex-direction: column; gap: var(--s-4); padding: var(--s-5); text-align: center; } }
+/* a popover: hidden until its button is pressed, so `display` belongs to :popover-open only */
+.games__secret { margin: auto; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--s-6) var(--s-5) var(--s-5); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); text-align: center; }
+.games__secret:popover-open { display: grid; justify-items: center; gap: var(--s-3); }
+.games__secret::backdrop { background: rgb(0 0 0 / 0.65); }
+.games__secret h3 { margin: 0; font: 500 26px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.games__secret p { margin: 0 0 var(--s-2); font-size: var(--t-lead); }
+.games__art { width: 100%; max-width: 340px; height: auto; }
+.games__art * { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.games__line { fill: none; }
+.games__skin { fill: var(--bg); }
+.games__hair { fill: var(--muted); }
+.games__dot, .games__mouth { fill: var(--ink); }
+.games__shirt { fill: var(--accent); }
+.games__shirt--two { fill: color-mix(in oklab, var(--accent) 45%, var(--bg)); }
+.games__screen { fill: color-mix(in oklab, var(--ink) 16%, var(--bg)); }
+.games__lock { fill: var(--accent); }
+
+/* ---- the Showcase page (ShowcasePage.astro): a card for each type of website and system; a picture opens bigger */
+.sc-group__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.sc-group__head h2, .sc-group__head p { margin: 0; }
+.sc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+@media (max-width: 1023px) { .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sc-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.sc-card__pic { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: zoom-in; }
+.sc-card__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-card__pic:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.sc-tag { position: absolute; left: var(--s-2); bottom: var(--s-2); padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 500 12px/1.4 var(--font-text); }
+.sc-card__words { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: var(--s-5); }
+.sc-card__words h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.sc-card__words p { flex: 1; margin: 0; }
+.sc-big { margin: auto; width: min(1100px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); }
+.sc-big:popover-open { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s-4); }
+.sc-big::backdrop { background: rgb(0 0 0 / 0.75); }
+.sc-big__view { width: 100%; overflow-x: auto; }
+.sc-big__view img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 132px); margin-inline: auto; border-radius: var(--r-md); }
+/* phones: two cards a row; the bigger picture stays readable and is swiped sideways */
+@media (max-width: 639px) {
+  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .sc-card__words { gap: var(--s-1); padding: var(--s-3); }
+  .sc-card__words h3 { font-size: 15px; }
+  .sc-card__words p, .sc-card__words .link { font-size: 13px; line-height: 1.45; }
+  /* the underline is drawn at the bottom of the 44px touch target: the words sit down there with it */
+  .sc-card__words .link { align-items: flex-end; }
+  .sc-tag { left: 6px; bottom: 6px; padding: 1px 8px; font-size: 11px; }
+  .sc-big { padding: var(--s-3); }
+  .sc-big__view img { width: 230%; max-width: none; max-height: none; }
+}

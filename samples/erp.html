@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: ERP</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #4f7a1f; --soft: #ecf4df; }
+  .chart { padding: 20px 24px; height: 330px; }
+  .bars { display: flex; align-items: flex-end; gap: 14px; height: 244px; padding-top: 18px; }
+  .bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; height: 100%; font-size: 12px; color: var(--muted); }
+  .bars i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: #cfe0b3; }
+  .bars div:last-child i { background: var(--brand); }
+  .lower { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+  .lower td { height: 44px; }
+  .lower .card { height: 252px; }
+</style>
+<body class="app" data-name="Syarikat Contoh" data-menu="Overview,Sales,Stock,Purchasing,Accounts,Staff,Reports" data-on="Overview">
+<main>
+  <div class="head"><div><h1>Overview</h1><p>The whole business, December 2026</p></div><div class="tools"><div class="field">Search anything</div><span class="btn">Month report</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Sales</small><b>RM 186,400</b><span>8% up on November</span></div>
+    <div class="card tile"><small>Costs</small><b>RM 121,900</b><span>Stock, wages and rent</span></div>
+    <div class="card tile"><small>Profit</small><b>RM 64,500</b><span>Before tax</span></div>
+    <div class="card tile"><small>Staff</small><b>23</b><span>3 on leave today</span></div>
+  </div>
+  <div class="cols">
+    <div class="card chart">
+      <h2>Sales by month</h2>
+      <div class="bars">
+        <div><i style="height:46%"></i>Jan</div><div><i style="height:52%"></i>Feb</div><div><i style="height:49%"></i>Mar</div><div><i style="height:61%"></i>Apr</div>
+        <div><i style="height:58%"></i>May</div><div><i style="height:66%"></i>Jun</div><div><i style="height:63%"></i>Jul</div><div><i style="height:72%"></i>Aug</div>
+        <div><i style="height:70%"></i>Sep</div><div><i style="height:81%"></i>Oct</div><div><i style="height:84%"></i>Nov</div><div><i style="height:92%"></i>Dec</div>
+      </div>
+    </div>
+    <div class="card side">
+      <h2>Needs you today</h2>
+      <div class="row-line"><span>Items running low</span><span class="tag amber">6</span></div>
+      <div class="row-line"><span>Invoices overdue</span><span class="tag red">2</span></div>
+      <div class="row-line"><span>Leave requests</span><span class="tag blue">3</span></div>
+      <div class="row-line"><span>Orders to approve</span><span class="tag blue">4</span></div>
+      <div class="row-line"><span>Bills to pay this week</span><span class="tag amber">5</span></div>
+    </div>
+  </div>
+  <div class="lower">
+    <div class="card"><table><tr><th>Best sellers</th><th>Sold</th><th>Sales</th></tr><tr><td>Name cards</td><td>312</td><td>RM 18,720</td></tr><tr><td>Banners</td><td>146</td><td>RM 14,600</td></tr><tr><td>Brochures</td><td>98</td><td>RM 12,740</td></tr><tr><td>Event packages</td><td>9</td><td>RM 27,000</td></tr></table></div>
+    <div class="card"><table><tr><th>Money in and out</th><th>Date</th><th>Amount</th></tr><tr><td>Company E paid INV-0138</td><td>16 Dec</td><td>+ RM 5,900</td></tr><tr><td>Paper supplier</td><td>15 Dec</td><td>– RM 3,250</td></tr><tr><td>Company G paid INV-0136</td><td>14 Dec</td><td>+ RM 3,480</td></tr><tr><td>Shop rent</td><td>1 Dec</td><td>– RM 4,800</td></tr></table></div>
+  </div>
+</main>
+<script src="shell.js"></script>

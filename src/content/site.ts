@@ -122,6 +122,7 @@ export const nav = {
   menuLive: "Our work",
   menuNext: "Also in development",
   links: [
+    { label: "Showcase", href: "/showcase" },
     { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact-form" },
   ],
@@ -144,6 +145,14 @@ export const productsSection = {
   description: jualTanahText(erpText("Everything Metro's has built so far. Four of our own apps are in development: Estro, a vinyl record shop; anana, a wedding card generator; Jual Tanah, a land marketplace; and PHYLLA, digital wedding invitations. Heritage.Clo, a clothing shop with its own ERP, was built with a partner.", "Everything Metro's has built so far. Four of our own apps are in development: Estro, a vinyl record shop; anana, a wedding card generator; Jual Tanah, a land marketplace; and PHYLLA, digital wedding invitations. Heritage.Clo, a clothing shop, was built with a partner."), "Everything Metro's has built so far. Four of our own apps are in development: Estro, a vinyl record shop; anana, a wedding card generator; PHYLLA, digital wedding invitations; and a new project coming soon. Heritage.Clo, a clothing shop, was built with a partner."),
   h1: "Apps from Metro's, one problem each",
   lead: jualTanahText(erpText("Estro, anana, Jual Tanah and PHYLLA are our own apps, all in development, and Jual Tanah and PHYLLA each have their own ERP. Heritage.Clo, a clothing shop with its own ERP, was our first partner project. We can build one like any of them for your business, to buy or to rent by the month.", "Estro, a vinyl record shop, anana, a wedding card generator, Jual Tanah, a land marketplace, and PHYLLA, digital wedding invitations, are our own apps, all in development. Heritage.Clo, a clothing shop, was our first partner project. We can build one like any of them for your business, to buy or to rent by the month."), "Estro, a vinyl record shop, anana, a wedding card generator, and PHYLLA, digital wedding invitations, are our own apps, all in development, and a new project is coming soon. Heritage.Clo, a clothing shop, was our first partner project. We can build one like any of them for your business, to buy or to rent by the month."),
+  // what each app's picture shows, read out by screen readers (the words in quotes are the site's own)
+  pictures: {
+    anana: "anana's home page: Your wedding invitation, beautifully online",
+    "heritage-clo": "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo",
+    estro: "Estro's home page, a record shop selling vinyl across Southeast Asia",
+    "jual-tanah": "Jual Tanah's home page: Platform jual tanah TERBAIK di Malaysia, beside photos of land",
+    phylla: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses",
+  } as Record<string, string>,
   heads: { anana: "anana, the wedding card generator", "heritage-clo": erpText("Heritage.Clo, the clothing shop and ERP", "Heritage.Clo, the clothing shop"), estro: "Estro, the vinyl record shop", "jual-tanah": erpText("Jual Tanah, the land marketplace and ERP", "Jual Tanah, the land marketplace"), phylla: erpText("PHYLLA, the wedding invitations and ERP", "PHYLLA, the wedding invitations") } as Record<string, string>,
   third: { label: "Metro's third app", text: "A third idea is in the works. <strong>We will name it</strong> when there is something to show." },
 };
@@ -187,6 +196,57 @@ export const offer = {
   ctaHref: "/?topic=rent#contact-form",
 };
 
+// The games card on the home page (src/components/GamesCard.astro). It says Metro's makes games and
+// nothing about which one. This repository is public: keep the game's name and pictures out of it.
+export const games = {
+  title: "Games",
+  teaser: "Psst... want to know about our games?",
+  open: "Take a peek",
+  heading: "We make games too.",
+  secret: "But shh... it's a secret 🤫",
+  close: "Okay, I won't tell",
+  art: "A drawing of two people playing a game, one with a finger on their lips. The screen faces away from you, so the game cannot be seen.",
+};
+
+// The Showcase page (/showcase, src/components/ShowcasePage.astro): every type of website and system a client
+// can buy. A type gets a picture once public/assets/samples/<id>.webp exists. The pictures are samples for
+// made-up businesses; never use a screenshot of Metro's own systems here.
+export const samplesPage = {
+  title: "Showcase: websites and systems from Metro's",
+  description: "The types of website and system Metro's can build for your business, to buy or to rent by the month.",
+  label: "Showcase",
+  h1: "Websites and systems we can build",
+  lead: "Every type here can be yours, to buy or to rent by the month. The pictures are samples we made, with made-up businesses.",
+  sample: "Sample",
+  bigger: "See it bigger",
+  close: "Close",
+  cta: "Get one like this",
+  ctaHref: "/?topic=client#contact-form",
+  groups: [
+    { id: "websites", title: "Websites", text: "What your customers see.", items: [
+      { id: "landing", title: "Landing page", text: "One page for one offer or promotion." },
+      { id: "company", title: "Company website", text: "Who you are, your services, your past work and how to reach you." },
+      { id: "portfolio", title: "Portfolio", text: "Your work, shown picture by picture." },
+      { id: "shop", title: "Online shop", text: "Sell your products and take payment online." },
+      { id: "booking", title: "Booking website", text: "Customers pick a date and a time." },
+      { id: "invitation", title: "Invitation website", text: "Weddings and events, with replies from guests." },
+      { id: "marketplace", title: "Marketplace", text: "Many sellers in one place." },
+      { id: "blog", title: "Blog or news", text: "Publish articles, news and updates." },
+    ] },
+    { id: "systems", title: "Systems", text: "Private, for you and your staff.", items: [
+      { id: "pos", title: "Point of sale", text: "Sales at the counter, and receipts." },
+      { id: "orders", title: "Orders", text: "Every order, from received to delivered." },
+      { id: "stock", title: "Stock", text: "What you have and what is running low." },
+      { id: "invoicing", title: "Invoicing", text: "Quotes, invoices and who has not paid." },
+      { id: "customers", title: "Customers (CRM)", text: "Who to follow up, and their history." },
+      { id: "jobs", title: "Job tracking", text: "Each job, its status and its price." },
+      { id: "staff", title: "Staff (HR)", text: "Attendance, leave and pay." },
+      { id: "membership", title: "Membership", text: "Members, points and renewals." },
+      { id: "erp", title: "ERP", text: "Sales, stock, accounts and staff in one system." },
+    ] },
+  ],
+};
+
 export const contact = {
   h2: "Write to Metro's",
   text: "Tell us what you have in mind, whether it's a system to buy or rent, a partnership, a job or a press question. We answer by email.",
@@ -200,6 +260,8 @@ export const contact = {
     message: "Message",
     messageError: "Write a few words so we know how to help.",
   },
+  // starts the message when a visitor comes from a Showcase card
+  interest: "I'm interested in:",
   direct: "Or write to us directly:",
   submit: "Send your message",
   sent: "Your message is on its way. We answer by email.",
@@ -214,6 +276,7 @@ export const closing = {
   companyLinks: [
     { label: "About", href: "/#about" },
     { label: "Products", href: "/products" },
+    { label: "Showcase", href: "/showcase" },
     { label: "Write to us", href: "/#contact-form" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",

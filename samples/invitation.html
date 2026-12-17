@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: invitation website</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #6d7f5f; display: grid; grid-template-columns: 640px 1fr; background: #f8f4ec; color: #3b3a33; }
+  .serif { font-family: "Cormorant Garamond", serif; }
+  .card-in { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 36px; border: 1px solid #cdc5b2; border-radius: 18px; text-align: center; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-size: 112px; font-weight: 500; line-height: 1; margin: 22px 0; }
+  .date { font-size: 30px; font-weight: 600; }
+  .count { display: flex; gap: 14px; margin: 34px 0; }
+  .count div { width: 108px; padding: 16px 0; border-radius: 12px; background: #fff; border: 1px solid #e3dccb; }
+  .count b { display: block; font-size: 34px; }
+  .count span { font-size: 12px; color: var(--muted); }
+  .btn { margin: 0 6px; border-radius: 999px; }
+</style>
+<div class="ph" style="background-image:url(photos/129.jpg)"></div>
+<div class="card-in">
+  <p class="kicker">Walimatulurus</p>
+  <h1 class="serif">Alya &amp; Amir</h1>
+  <p class="date serif">Saturday, 20 February 2027</p>
+  <p class="muted" style="margin-top:8px">11.00 am to 4.00 pm · Dewan Contoh, Jalan Contoh</p>
+  <div class="count"><div><b class="serif">65</b><span>Days</span></div><div><b class="serif">08</b><span>Hours</span></div><div><b class="serif">24</b><span>Minutes</span></div></div>
+  <div><span class="btn">RSVP</span><span class="btn line">Send a wish</span></div>
+  <p class="muted" style="margin-top:34px;font-size:14px">Map · Calendar · Gift list</p>
+</div>

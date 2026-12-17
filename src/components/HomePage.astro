@@ -5,6 +5,7 @@
 // this file is layout only, used by src/pages/index.astro (/) and src/pages/ms.astro (/ms).
 import Base from "../layouts/Base.astro";
 import OfferSection from "./OfferSection.astro";
+import GamesCard from "./GamesCard.astro";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "../content/site";
 import { words, productsOf, type Lang } from "../content/i18n";
 
@@ -57,6 +58,8 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
 
   <OfferSection lang={lang} />
 
+  <GamesCard lang={lang} />
+
   <section class="section" id="contact-form" style="--h: 1" aria-labelledby="write-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -76,18 +79,20 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
             <div class="field field--full"><label for="f-topic">{contact.fields.topic}</label>
               <select id="f-topic" name="topic">{contact.fields.topics.map((t) => <option>{t}</option>)}</select></div>
             <div class="field field--full"><label for="f-msg">{contact.fields.message}</label>
-              <textarea id="f-msg" name="message" rows="3" required aria-describedby="f-msg-err"></textarea>
+              <textarea id="f-msg" name="message" rows="3" required aria-describedby="f-msg-err" data-interest={contact.interest}></textarea>
               <p class="field__error" id="f-msg-err" hidden>{contact.fields.messageError}</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">{contact.submit}</button></div>
             <p class="form__status" role="status" data-form-status></p>
             {!FORM_ENDPOINT && <p class="t-small muted">{contact.note}</p>}
           </form>
-          <!-- a link such as /?topic=rent#contact-form ("Ask us for a price") picks the matching topic -->
+          <!-- a link such as /?topic=rent#contact-form ("Ask us for a price") picks the matching topic;
+               a Showcase link adds &item=<type>, which starts the message -->
           <script is:inline>
           (function () {
-            var t = new URLSearchParams(location.search).get('topic'), sel = document.getElementById('f-topic');
-            if (!t || !sel) return;
-            for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text.toLowerCase().indexOf(t.toLowerCase()) !== -1) { sel.selectedIndex = i; break; }
+            var q = new URLSearchParams(location.search), t = q.get('topic'), item = q.get('item');
+            var sel = document.getElementById('f-topic'), msg = document.getElementById('f-msg');
+            if (t && sel) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text.toLowerCase().indexOf(t.toLowerCase()) !== -1) { sel.selectedIndex = i; break; }
+            if (item && msg && !msg.value) msg.value = msg.getAttribute('data-interest') + ' ' + item.slice(0, 60) + '.\n';
           })();
           </script>
         </div>

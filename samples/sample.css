@@ -1,0 +1,58 @@
+/* What the samples share. Each sample is one 1440x900 screen with made-up businesses and dummy data,
+   photographed for the Showcase page (public/assets/samples/<type>.webp and <type>-s.webp).
+   "Contoh" is Malay for example. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap");
+:root { --brand: #1f6f5c; --brand-ink: #fff; --soft: #e8f1ee; --paper: #f7f6f3; --ink: #1b2330; --muted: #646c79; --line: #e7e4de; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1440px; height: 900px; overflow: hidden; }
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+ul { list-style: none; }
+.top { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; background: #fff; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; white-space: nowrap; }
+.logo i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--brand-ink); font-style: normal; font-size: 18px; }
+nav { display: flex; gap: 34px; font-size: 15px; font-weight: 600; color: var(--muted); }
+nav .on { color: var(--ink); box-shadow: 0 3px 0 var(--brand); padding-bottom: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 700; font-size: 15px; background: var(--brand); color: var(--brand-ink); white-space: nowrap; }
+.btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.small { height: 36px; padding: 0 14px; font-size: 13px; }
+.field { display: flex; align-items: center; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #9aa1ab; font-size: 14px; white-space: nowrap; }
+.ph { background: var(--soft) center / cover no-repeat; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.muted { color: var(--muted); }
+.tag { display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eceef1; color: #4b5563; white-space: nowrap; }
+.tag.blue { background: #e3eefb; color: #20558f; } .tag.amber { background: #fdf0d8; color: #8a5806; }
+.tag.red { background: #fbe4e2; color: #a2322a; } .tag.green { background: #e1f2e8; color: #22633f; }
+.av { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--soft); color: var(--brand); font-weight: 800; font-size: 13px; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who b { display: block; }
+.who small { display: block; color: var(--muted); font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 0 18px; height: 62px; border-bottom: 1px solid #f0ede7; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+h2 { font-size: 17px; font-weight: 800; }
+
+/* the systems: a side menu (shell.js) beside the work */
+body.app { display: grid; grid-template-columns: 232px 1fr; }
+aside { background: #16202e; color: #fff; padding: 26px 16px; }
+aside .logo { font-size: 16px; margin: 0 4px 30px; gap: 10px; }
+aside .logo i { width: 32px; height: 32px; font-size: 15px; }
+aside li { display: flex; align-items: center; height: 44px; padding: 0 14px; margin-bottom: 3px; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: #b6c1d1; }
+aside li.on { background: var(--brand); color: var(--brand-ink); }
+main { padding: 30px 34px; min-width: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.head h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.head p { color: var(--muted); font-size: 14.5px; }
+.tools { display: flex; gap: 12px; }
+.tools .field { width: 280px; height: 44px; }
+.tools .btn { height: 44px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+.tile { padding: 16px 20px; }
+.tile small { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+.tile b { display: block; margin: 2px 0; font-size: 29px; font-weight: 800; letter-spacing: -0.02em; }
+.tile span { font-size: 12.5px; color: var(--muted); }
+.tile.warn b { color: #b93a30; }
+.cols { display: grid; grid-template-columns: 1fr 336px; gap: 18px; }
+.side { padding: 20px 22px; }
+.row-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f0ede7; font-size: 14px; }
+.row-line:last-child { border-bottom: 0; }

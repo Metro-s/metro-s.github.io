@@ -1,0 +1,67 @@
+---
+// The Showcase page: a card for every type of website and system a client can buy, with a picture of a
+// sample. The pictures are public/assets/samples/<id>.webp and <id>-s.webp, photographs of the pages in
+// samples/ (made-up businesses). A type with no picture yet shows its words only.
+// The words are `samplesPage` in src/content/site.ts (Malay in site.ms.ts).
+// Used by src/pages/showcase.astro (/showcase) and src/pages/ms-showcase.astro (/ms-showcase).
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../layouts/Base.astro";
+import { words, type Lang } from "../content/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { samplesPage: s } = words(lang);
+const pictureOf = (id: string) =>
+  existsSync(join(process.cwd(), "public/assets/samples", `${id}.webp`)) ? { full: `assets/samples/${id}.webp`, card: `assets/samples/${id}-s.webp` } : null;
+// the link also says which type was asked about; the home page writes it into the message box
+const askFor = (title: string) => s.ctaHref.replace("#", `&item=${encodeURIComponent(title)}#`);
+---
+<Base title={s.title} description={s.description} lang={lang} path={lang === "ms" ? "ms-showcase" : "showcase"} alt={lang === "ms" ? "/showcase" : "/ms-showcase"}>
+  <section class="section hc-flow pp-head" aria-labelledby="sc-h">
+    <div class="wrap">
+      <p class="t-label muted">{s.label}</p>
+      <h1 id="sc-h">{s.h1}</h1>
+      <p class="t-lead muted pp-head__lead">{s.lead}</p>
+    </div>
+  </section>
+
+  {s.groups.map((g) => (
+    <section class="section hc-flow sc-group" id={g.id} aria-labelledby={`${g.id}-h`}>
+      <div class="wrap">
+        <div class="sc-group__head"><h2 id={`${g.id}-h`}>{g.title}</h2><p class="muted">{g.text}</p></div>
+        <ul class="sc-grid">
+          {g.items.map((it) => { const pic = pictureOf(it.id); return (
+            <li class="sc-card">
+              {pic && (
+                <button class="sc-card__pic" type="button" popovertarget={`big-${it.id}`} aria-label={`${s.bigger}: ${it.title}`}>
+                  <img src={pic.card} alt="" width="720" height="450" loading="lazy">
+                  <span class="sc-tag">{s.sample}</span>
+                </button>
+              )}
+              <div class="sc-card__words">
+                <h3>{it.title}</h3>
+                <p class="muted">{it.text}</p>
+                <a class="link" href={askFor(it.title)}>{s.cta}</a>
+              </div>
+              {pic && (
+                <div class="sc-big" id={`big-${it.id}`} popover role="dialog" aria-label={`${s.sample}: ${it.title}`}>
+                  <div class="sc-big__view"><img data-src={pic.full} alt={`${s.sample}: ${it.title}`} width="1440" height="900"></div>
+                  <button class="btn btn--secondary" type="button" popovertarget={`big-${it.id}`} popovertargetaction="hide" autofocus>{s.close}</button>
+                </div>
+              )}
+            </li>
+          ); })}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <!-- the bigger pictures are large and a browser would fetch them all, so each is asked for when first opened -->
+  <script is:inline>
+    document.addEventListener('beforetoggle', function (e) {
+      var img = e.newState === 'open' && e.target.querySelector('img[data-src]');
+      if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+    }, true);
+  </script>
+</Base>

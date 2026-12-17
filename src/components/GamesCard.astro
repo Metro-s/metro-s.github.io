@@ -1,0 +1,58 @@
+---
+// The games card on the home page: Metro's makes games too, without saying which. The button opens a
+// small "secret" box with a drawing. The words are `games` in src/content/site.ts (Malay in site.ms.ts).
+// This repository is public: keep the real game's name and pictures out of it.
+import { words, type Lang } from "../content/i18n";
+interface Props { lang?: Lang }
+const { lang = "en" } = Astro.props;
+const { games } = words(lang);
+---
+<section class="section hc-flow games" id="games" aria-labelledby="games-h">
+  <div class="wrap">
+    <div class="games__card">
+      <span class="games__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg></span>
+      <div class="games__words">
+        <h2 id="games-h">{games.title}</h2>
+        <p class="muted">{games.teaser}</p>
+      </div>
+      <button class="btn btn--secondary" type="button" popovertarget="games-secret">{games.open}</button>
+    </div>
+
+    <div class="games__secret" id="games-secret" popover role="dialog" aria-labelledby="games-secret-h">
+      <svg class="games__art" viewBox="0 0 320 196" role="img" aria-label={games.art}>
+        <!-- cheering marks -->
+        <path class="games__line" d="M44 42 33 33M52 30l-4-13M38 58l-14-2"/>
+        <!-- first player: laughing -->
+        <path class="games__shirt" d="M34 180c0-44 20-66 48-66s48 22 48 66z"/>
+        <circle class="games__skin" cx="82" cy="74" r="31"/>
+        <path class="games__hair" d="M51 72c0-21 13-33 31-33s31 12 31 33c-11 1-21-5-25-15-7 10-21 16-37 15z"/>
+        <path class="games__line" d="M67 75q6-7 12 0M87 75q6-7 12 0"/>
+        <path class="games__mouth" d="M70 86h24c-1 8-6 12-12 12s-11-4-12-12z"/>
+        <!-- second player: winking, a finger on the lips -->
+        <path class="games__shirt games__shirt--two" d="M190 180c0-44 20-66 48-66s48 22 48 66z"/>
+        <circle class="games__skin" cx="238" cy="74" r="31"/>
+        <path class="games__hair" d="M207 76c-3-23 12-38 31-38s34 15 31 38c-7-6-11-14-11-22-12 9-33 12-51 22z"/>
+        <circle class="games__dot" cx="227" cy="74" r="3.5"/>
+        <path class="games__line" d="M244 75q6-7 12 0M228 90q10 7 20 0"/>
+        <path class="games__skin" d="M233.5 87a4.5 4.5 0 0 1 9 0v27h-9z"/>
+        <circle class="games__skin" cx="240" cy="118" r="10"/>
+        <!-- the screen from behind, locked -->
+        <rect class="games__screen" x="106" y="102" width="108" height="66" rx="10"/>
+        <path class="games__line" d="M150 168v12M170 168v12"/>
+        <path class="games__line" d="M153 132v-5a7 7 0 0 1 14 0v5"/>
+        <rect class="games__lock" x="148" y="132" width="24" height="18" rx="4"/>
+        <!-- their controllers -->
+        <rect class="games__skin" x="40" y="148" width="54" height="28" rx="14"/>
+        <path class="games__line" d="M55 157v10M50 162h10"/>
+        <circle class="games__dot" cx="75" cy="160" r="3"/><circle class="games__dot" cx="82" cy="166" r="3"/>
+        <rect class="games__skin" x="226" y="148" width="54" height="28" rx="14"/>
+        <path class="games__line" d="M241 157v10M236 162h10"/>
+        <circle class="games__dot" cx="261" cy="160" r="3"/><circle class="games__dot" cx="268" cy="166" r="3"/>
+        <path class="games__line" d="M10 180h300"/>
+      </svg>
+      <h3 id="games-secret-h">{games.heading}</h3>
+      <p>{games.secret}</p>
+      <button class="btn btn--primary" type="button" popovertarget="games-secret" popovertargetaction="hide" autofocus>{games.close}</button>
+    </div>
+  </div>
+</section>

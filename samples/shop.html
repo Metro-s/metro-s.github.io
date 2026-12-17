@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: online shop</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #1f6f5c; }
+  .top .field { width: 420px; }
+  .cart { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 15px; }
+  .chips { display: flex; gap: 10px; padding: 20px 64px 16px; font-size: 14px; font-weight: 700; }
+  .chips span { padding: 9px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .chips .on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 0 64px; }
+  .grid .ph { height: 248px; }
+  .info { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
+  .info b { display: block; font-size: 15px; }
+  .info em { display: block; font-style: normal; color: var(--brand); font-weight: 800; margin-top: 2px; }
+</style>
+<header class="top"><div class="logo"><i>M</i>Contoh Mart</div><div class="field">Search products</div><div class="cart"><span>Account</span><span class="btn small">Cart (2)</span></div></header>
+<div class="chips"><span class="on">All</span><span>Kitchen</span><span>Music</span><span>Fashion</span><span>Outdoor</span><span>Fresh</span></div>
+<section class="grid">
+  <div class="card"><div class="ph" style="background-image:url(photos/30.jpg)"></div><div class="info"><div><b>Coffee mug</b><em>RM 25</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/39.jpg)"></div><div class="info"><div><b>Record player</b><em>RM 420</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/26.jpg)"></div><div class="info"><div><b>Travel set</b><em>RM 180</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/21.jpg)"></div><div class="info"><div><b>White heels</b><em>RM 95</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/145.jpg)"></div><div class="info"><div><b>Acoustic guitar</b><em>RM 650</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/157.jpg)"></div><div class="info"><div><b>Skateboard</b><em>RM 210</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/75.jpg)"></div><div class="info"><div><b>Fresh grapes</b><em>RM 15</em></div><span class="btn small">Add</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/76.jpg)"></div><div class="info"><div><b>City bicycle</b><em>RM 480</em></div><span class="btn small">Add</span></div></div>
+</section>

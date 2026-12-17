@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: landing page</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #9a5b34; }
+  .hero { position: relative; height: 636px; color: #fff; }
+  .hero .ph, .hero .shade { position: absolute; inset: 0; }
+  .shade { background: linear-gradient(90deg, rgb(22 13 6 / .86), rgb(22 13 6 / .5) 55%, rgb(22 13 6 / .08)); }
+  .text { position: absolute; left: 64px; top: 118px; width: 660px; }
+  h1 { font-size: 64px; line-height: 1.06; letter-spacing: -.03em; font-weight: 800; margin-bottom: 22px; }
+  .text p { font-size: 20px; line-height: 1.6; color: #f3e9df; max-width: 520px; margin-bottom: 36px; }
+  .text .btn { height: 56px; padding: 0 30px; margin-right: 12px; }
+  .promo { position: absolute; right: 64px; bottom: 40px; width: 300px; padding: 24px 28px; color: var(--ink); }
+  .promo b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 28px 64px; }
+  .feats .card { padding: 24px 28px; height: 124px; }
+  .feats h2 { margin-bottom: 6px; font-size: 19px; }
+</style>
+<header class="top"><div class="logo"><i>C</i>Contoh Café</div><div class="btn" style="background:#2e7d55">Order on WhatsApp</div></header>
+<section class="hero">
+  <div class="ph" style="background-image:url(photos/42.jpg)"></div><div class="shade"></div>
+  <div class="text">
+    <h1>Good coffee and homemade cakes</h1>
+    <p>Five minutes from the town centre. Sit with us, or order ahead and pick it up on your way.</p>
+    <span class="btn">See the menu</span><span class="btn line">Get directions</span>
+  </div>
+  <div class="promo card"><span class="muted">Opening week</span><b>20% off all drinks</b><span class="muted">Until Sunday</span></div>
+</section>
+<section class="feats">
+  <div class="card"><h2>Roasted weekly</h2><p class="muted">Fresh beans every Monday.</p></div>
+  <div class="card"><h2>Baked every morning</h2><p class="muted">Cakes and pastries made in our kitchen.</p></div>
+  <div class="card"><h2>Open daily</h2><p class="muted">8.00 am to 10.00 pm.</p></div>
+</section>

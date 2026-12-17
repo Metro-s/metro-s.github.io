@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: customer system (CRM)</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #7c5e10; --soft: #f6efd9; }
+  .cols { grid-template-columns: 1fr 380px; }
+  td { height: 70px; }
+  tr.sel td { background: #fbf7ea; }
+  .profile { padding: 22px 24px; height: 750px; }
+  .profile .av { width: 56px; height: 56px; font-size: 18px; }
+  .step { position: relative; padding: 0 0 20px 22px; border-left: 2px solid var(--line); margin-left: 6px; font-size: 14px; }
+  .step::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); }
+  .step small { display: block; color: var(--muted); }
+</style>
+<body class="app" data-name="Syarikat Contoh" data-menu="Customers,Follow-ups,Deals,Messages,Reports" data-on="Customers">
+<main>
+  <div class="head"><div><h1>Customers</h1><p>246 people, 8 to follow up today</p></div><div class="tools"><div class="field">Search a name or company</div><span class="btn">+ Add customer</span></div></div>
+  <div class="cols">
+    <div class="card">
+      <table>
+        <tr><th>Customer</th><th>Last contact</th><th>Next step</th><th>Stage</th></tr>
+        <tr class="sel"><td><div class="who"><span class="av">AI</span><div><b>Aina</b><small>Company A</small></div></div></td><td>Today</td><td>Send the quote</td><td><span class="tag amber">Quote</span></td></tr>
+        <tr><td><div class="who"><span class="av">BA</span><div><b>Badrul</b><small>Company B</small></div></div></td><td>Yesterday</td><td>Call on Friday</td><td><span class="tag blue">New lead</span></td></tr>
+        <tr><td><div class="who"><span class="av">CH</span><div><b>Chong</b><small>Company C</small></div></div></td><td>15 Dec</td><td>Meeting at 3 pm</td><td><span class="tag blue">Talking</span></td></tr>
+        <tr><td><div class="who"><span class="av">DE</span><div><b>Devi</b><small>Company D</small></div></div></td><td>14 Dec</td><td>Confirm the date</td><td><span class="tag amber">Quote</span></td></tr>
+        <tr><td><div class="who"><span class="av">FA</span><div><b>Farid</b><small>Company E</small></div></div></td><td>11 Dec</td><td>Start the work</td><td><span class="tag green">Won</span></td></tr>
+        <tr><td><div class="who"><span class="av">HA</span><div><b>Hana</b><small>Company F</small></div></div></td><td>10 Dec</td><td>Ask for feedback</td><td><span class="tag green">Won</span></td></tr>
+        <tr><td><div class="who"><span class="av">LI</span><div><b>Lim</b><small>Company G</small></div></div></td><td>8 Dec</td><td>Send samples</td><td><span class="tag blue">Talking</span></td></tr>
+        <tr><td><div class="who"><span class="av">RA</span><div><b>Ravi</b><small>Company H</small></div></div></td><td>2 Dec</td><td>Check again in January</td><td><span class="tag">Later</span></td></tr>
+      </table>
+    </div>
+    <div class="card profile">
+      <div class="who" style="margin-bottom:18px"><span class="av">AI</span><div><b style="font-size:20px">Aina</b><small>Company A · 012-000 0000</small></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:24px"><span class="btn small">WhatsApp</span><span class="btn small line" style="color:var(--brand)">Add note</span></div>
+      <h2 style="margin-bottom:16px">History</h2>
+      <div class="step"><b>Asked for a quote</b><br>2,000 brochures and 3 banners<small>Today, 9.40 am</small></div>
+      <div class="step"><b>Phone call</b><br>Wants delivery before 5 January<small>15 December</small></div>
+      <div class="step"><b>Met at the office</b><br>Showed two design ideas<small>9 December</small></div>
+      <div class="step"><b>First message</b><br>Came from the website form<small>4 December</small></div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

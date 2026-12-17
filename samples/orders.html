@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: orders system</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .col { background: #eeece6; border-radius: 14px; padding: 14px; height: 640px; }
+  .col h2 { display: flex; justify-content: space-between; font-size: 15px; margin: 2px 4px 14px; }
+  .col h2 span { color: var(--muted); }
+  .order { padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; }
+  .order b { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
+  .order .tag { margin-top: 8px; }
+</style>
+<body class="app" data-name="Contoh Mart" data-menu="Orders,Products,Customers,Delivery,Reports" data-on="Orders">
+<main>
+  <div class="head"><div><h1>Orders</h1><p>Thursday, 17 December</p></div><div class="tools"><div class="field">Search order or customer</div><span class="btn">+ New order</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Today's orders</small><b>24</b><span>6 more than yesterday</span></div>
+    <div class="card tile"><small>Today's sales</small><b>RM 2,860</b><span>Online and counter</span></div>
+    <div class="card tile"><small>Waiting to pack</small><b>5</b><span>Oldest: 35 minutes</span></div>
+    <div class="card tile"><small>Delivered</small><b>14</b><span>On time today</span></div>
+  </div>
+  <div class="board">
+    <div class="col"><h2>New <span>3</span></h2>
+      <div class="card order"><b><span>#1052</span><span>RM 95</span></b>Customer A · White heels<br><span class="tag blue">Paid online</span></div>
+      <div class="card order"><b><span>#1051</span><span>RM 50</span></b>Customer B · 2 coffee mugs<br><span class="tag amber">Pay on delivery</span></div>
+      <div class="card order"><b><span>#1050</span><span>RM 210</span></b>Customer C · Skateboard<br><span class="tag blue">Paid online</span></div>
+    </div>
+    <div class="col"><h2>Packing <span>2</span></h2>
+      <div class="card order"><b><span>#1049</span><span>RM 420</span></b>Customer D · Record player<br><span class="tag blue">Paid online</span></div>
+      <div class="card order"><b><span>#1048</span><span>RM 45</span></b>Customer E · 3 boxes of grapes<br><span class="tag blue">Paid online</span></div>
+    </div>
+    <div class="col"><h2>On the way <span>2</span></h2>
+      <div class="card order"><b><span>#1047</span><span>RM 180</span></b>Customer F · Travel set<br><span class="tag amber">Out since 10.20</span></div>
+      <div class="card order"><b><span>#1046</span><span>RM 650</span></b>Customer G · Guitar<br><span class="tag amber">Out since 9.45</span></div>
+    </div>
+    <div class="col"><h2>Delivered <span>14</span></h2>
+      <div class="card order"><b><span>#1045</span><span>RM 480</span></b>Customer H · City bicycle<br><span class="tag green">Delivered 9.30</span></div>
+      <div class="card order"><b><span>#1044</span><span>RM 25</span></b>Customer I · Coffee mug<br><span class="tag green">Delivered 9.10</span></div>
+      <div class="card order"><b><span>#1043</span><span>RM 190</span></b>Customer J · 2 white heels<br><span class="tag green">Delivered yesterday</span></div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: booking website</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #0f766e; }
+  .hero { position: relative; height: 400px; color: #fff; }
+  .hero .ph, .hero .shade { position: absolute; inset: 0; }
+  .shade { background: linear-gradient(180deg, rgb(4 30 34 / .55), rgb(4 30 34 / .2)); }
+  h1 { position: absolute; left: 64px; top: 70px; font-size: 60px; font-weight: 800; letter-spacing: -.03em; }
+  .hero p { position: absolute; left: 64px; top: 152px; font-size: 20px; }
+  .bar { position: absolute; left: 64px; right: 64px; bottom: -48px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end; padding: 20px 24px; color: var(--ink); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .35); overflow: visible; }
+  .bar small { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+  .bar .field { color: var(--ink); }
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 80px 64px 0; }
+  .rooms .ph { height: 228px; }
+  .info { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+  .info b { display: block; font-size: 17px; }
+</style>
+<header class="top"><div class="logo"><i>H</i>Contoh Homestay</div><nav><span class="on">Rooms</span><span>Facilities</span><span>Gallery</span><span>Location</span></nav><div class="btn small">Book now</div></header>
+<section class="hero">
+  <div class="ph" style="background-image:url(photos/77.jpg)"></div><div class="shade"></div>
+  <h1>Wake up by the sea</h1><p>Six quiet rooms, a few steps from the beach.</p>
+  <div class="bar card">
+    <div><small>Check-in</small><div class="field">Fri, 12 Feb</div></div>
+    <div><small>Check-out</small><div class="field">Sun, 14 Feb</div></div>
+    <div><small>Guests</small><div class="field">2 adults, 1 child</div></div>
+    <div class="btn">Check dates</div>
+  </div>
+</section>
+<section class="rooms">
+  <div class="card"><div class="ph" style="background-image:url(photos/49.jpg)"></div><div class="info"><div><b>Sea view room</b><span class="muted">RM 220 a night</span></div><span class="btn small">Book</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/57.jpg)"></div><div class="info"><div><b>Town room</b><span class="muted">RM 160 a night</span></div><span class="btn small">Book</span></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/28.jpg)"></div><div class="info"><div><b>Garden room</b><span class="muted">RM 140 a night</span></div><span class="btn small">Book</span></div></div>
+</section>

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: blog or news</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #b91c1c; background: #fff; }
+  .lead { display: grid; grid-template-columns: 860px 1fr; gap: 28px; padding: 28px 64px 0; }
+  .big { position: relative; height: 468px; border-radius: 16px; }
+  .big div { position: absolute; left: 0; right: 0; bottom: 0; padding: 90px 32px 26px; border-radius: 0 0 16px 16px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .85)); }
+  .big h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin-top: 10px; max-width: 640px; }
+  .story { display: grid; grid-template-columns: 148px 1fr; gap: 18px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .story .ph { height: 121px; border-radius: 10px; }
+  .story h2 { line-height: 1.35; margin: 6px 0; }
+  .story small, .more small { color: var(--muted); font-size: 12.5px; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 26px 64px; }
+  .more .ph { height: 170px; border-radius: 12px; }
+  .more h2 { margin: 12px 0 4px; line-height: 1.35; }
+  .tag { background: #fde8e8; color: var(--brand); }
+</style>
+<header class="top"><div class="logo"><i>N</i>Contoh News</div><nav><span class="on">Latest</span><span>Community</span><span>Business</span><span>Events</span><span>Sport</span></nav><div class="btn small">Subscribe</div></header>
+<section class="lead">
+  <div class="big ph" style="background-image:url(photos/158.jpg)"><div><span class="tag">Events</span><h1>Thousands join the year-end night festival</h1></div></div>
+  <div>
+    <article class="story"><div class="ph" style="background-image:url(photos/24.jpg)"></div><div><span class="tag">Community</span><h2>Library opens a new reading corner</h2><small>2 hours ago</small></div></article>
+    <article class="story"><div class="ph" style="background-image:url(photos/17.jpg)"></div><div><span class="tag">Community</span><h2>A new walking trail opens at the park</h2><small>5 hours ago</small></div></article>
+    <article class="story" style="border:0"><div class="ph" style="background-image:url(photos/42.jpg)"></div><div><span class="tag">Business</span><h2>Corner café wins a small business award</h2><small>Yesterday</small></div></article>
+  </div>
+</section>
+<section class="more">
+  <article><div class="ph" style="background-image:url(photos/20.jpg)"></div><h2>Free classes for young designers</h2><small>Community · 2 days ago</small></article>
+  <article><div class="ph" style="background-image:url(photos/75.jpg)"></div><h2>Local farmers bring in a record harvest</h2><small>Business · 3 days ago</small></article>
+  <article><div class="ph" style="background-image:url(photos/43.jpg)"></div><h2>City lights up for the new year</h2><small>Events · 4 days ago</small></article>
+</section>

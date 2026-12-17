@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: marketplace</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #c2410c; --soft: #fbeade; }
+  .top .field { width: 560px; }
+  .wrap { display: grid; grid-template-columns: 232px 1fr; gap: 24px; padding: 24px 64px; }
+  .cats { padding: 18px 12px; height: 760px; }
+  .cats h2 { padding: 0 10px 12px; }
+  .cats li { display: flex; justify-content: space-between; padding: 12px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .cats li span { color: var(--muted); font-weight: 500; }
+  .cats .on { background: var(--soft); color: var(--brand); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid .ph { height: 262px; }
+  .info { padding: 14px 14px 16px; }
+  .info b { display: block; font-size: 18px; }
+  .info p { font-size: 14px; font-weight: 600; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info small { color: var(--muted); font-size: 12px; }
+</style>
+<header class="top"><div class="logo"><i>P</i>Contoh Pasar</div><div class="field">Search for anything near you</div><div class="btn small">Sell something</div></header>
+<div class="wrap">
+  <ul class="cats card">
+    <h2>Categories</h2>
+    <li class="on">Everything <span>1,240</span></li><li>Cars <span>182</span></li><li>Bikes <span>96</span></li><li>Phones <span>310</span></li><li>Computers <span>154</span></li><li>Music <span>88</span></li><li>Kids <span>203</span></li><li>Home <span>207</span></li>
+  </ul>
+  <section class="grid">
+    <div class="card"><div class="ph" style="background-image:url(photos/133.jpg)"></div><div class="info"><b>RM 48,000</b><p>Two classic sedans</p><small>Seller A · Shah Alam</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/76.jpg)"></div><div class="info"><b>RM 320</b><p>Old green bicycle</p><small>Seller B · Ipoh</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/146.jpg)"></div><div class="info"><b>RM 80</b><p>Kids' tricycle</p><small>Seller C · Kajang</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/160.jpg)"></div><div class="info"><b>RM 900</b><p>Phone, good condition</p><small>Seller D · Melaka</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/119.jpg)"></div><div class="info"><b>RM 1,400</b><p>Laptop with mouse</p><small>Seller E · Johor Bahru</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/145.jpg)"></div><div class="info"><b>RM 500</b><p>Guitar, barely used</p><small>Seller F · Seremban</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/39.jpg)"></div><div class="info"><b>RM 350</b><p>Turntable</p><small>Seller G · Kuantan</small></div></div>
+    <div class="card"><div class="ph" style="background-image:url(photos/157.jpg)"></div><div class="info"><b>RM 90</b><p>Skateboard</p><small>Seller H · Alor Setar</small></div></div>
+  </section>
+</div>

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: stock system</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  .item { display: flex; align-items: center; gap: 14px; }
+  .item .ph { width: 46px; height: 46px; border-radius: 9px; }
+  td { height: 66px; }
+</style>
+<body class="app" data-name="Contoh Mart" data-menu="Stock,Products,Purchases,Suppliers,Reports" data-on="Stock">
+<main>
+  <div class="head"><div><h1>Stock</h1><p>What is on the shelf today</p></div><div class="tools"><div class="field">Search item or code</div><span class="btn">+ Add stock</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Items</small><b>128</b><span>In 6 categories</span></div>
+    <div class="card tile"><small>Stock value</small><b>RM 42,300</b><span>At cost price</span></div>
+    <div class="card tile warn"><small>Running low</small><b>6</b><span>Order this week</span></div>
+    <div class="card tile warn"><small>Out of stock</small><b>2</b><span>Hidden from the shop</span></div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>Item</th><th>Code</th><th>Supplier</th><th>In stock</th><th>Reorder at</th><th>Status</th></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/30.jpg)"></div><b>Coffee mug</b></div></td><td>KT-001</td><td>Supplier A</td><td>84</td><td>20</td><td><span class="tag green">In stock</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/39.jpg)"></div><b>Record player</b></div></td><td>MU-014</td><td>Supplier B</td><td>3</td><td>5</td><td><span class="tag amber">Low</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/26.jpg)"></div><b>Travel set</b></div></td><td>FS-007</td><td>Supplier C</td><td>22</td><td>10</td><td><span class="tag green">In stock</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/21.jpg)"></div><b>White heels</b></div></td><td>FS-019</td><td>Supplier C</td><td>0</td><td>8</td><td><span class="tag red">Out of stock</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/145.jpg)"></div><b>Acoustic guitar</b></div></td><td>MU-002</td><td>Supplier B</td><td>9</td><td>4</td><td><span class="tag green">In stock</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/157.jpg)"></div><b>Skateboard</b></div></td><td>OD-011</td><td>Supplier D</td><td>2</td><td>5</td><td><span class="tag amber">Low</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/75.jpg)"></div><b>Fresh grapes</b></div></td><td>FR-003</td><td>Supplier E</td><td>40</td><td>15</td><td><span class="tag green">In stock</span></td></tr>
+      <tr><td><div class="item"><div class="ph" style="background-image:url(photos/76.jpg)"></div><b>City bicycle</b></div></td><td>OD-004</td><td>Supplier D</td><td>6</td><td>3</td><td><span class="tag green">In stock</span></td></tr>
+    </table>
+  </div>
+</main>
+<script src="shell.js"></script>
