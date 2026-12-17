@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: point of sale</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #9a5b34; --soft: #f4e9e0; }
+  .cats { display: flex; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 700; }
+  .cats span { padding: 10px 20px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .cats .on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cols { grid-template-columns: 1fr 372px; }
+  .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start; }
+  .items .ph { height: 188px; }
+  .items p { padding: 12px 14px; font-weight: 700; font-size: 14.5px; }
+  .items p span { display: block; color: var(--brand); font-weight: 800; }
+  .order { padding: 22px; height: 750px; display: flex; flex-direction: column; }
+  .total { margin-top: auto; border-top: 2px solid var(--line); padding-top: 16px; }
+  .total div { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+  .total .sum { font-size: 28px; font-weight: 800; }
+  .total .pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .pay span { display: grid; place-items: center; height: 46px; border-radius: 10px; border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+  .pay .on { border-color: var(--brand); background: var(--soft); color: var(--brand); }
+  .charge { width: 100%; height: 58px; font-size: 17px; }
+</style>
+<body class="app" data-name="Contoh Café" data-menu="Sales,Menu,Stock,Reports,Staff" data-on="Sales">
+<main>
+  <div class="head"><div><h1>New sale</h1><p>Counter 1 · Order #0148</p></div><div class="tools"><div class="field">Search the menu</div></div></div>
+  <div class="cols">
+    <div>
+      <div class="cats"><span class="on">All</span><span>Coffee</span><span>Tea</span><span>Food</span><span>Take home</span></div>
+      <div class="items">
+        <div class="card"><div class="ph" style="background-image:url(photos/30.jpg)"></div><p>Black coffee<span>RM 4.50</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/431.jpg)"></div><p>Hot latte<span>RM 9.00</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/326.jpg)"></div><p>Lemon tea<span>RM 3.50</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/225.jpg)"></div><p>Tea pot for two<span>RM 11.00</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/493.jpg)"></div><p>Strawberry yoghurt<span>RM 12.00</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/429.jpg)"></div><p>Raspberry cup<span>RM 8.00</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/488.jpg)"></div><p>Garden salad<span>RM 10.00</span></p></div>
+        <div class="card"><div class="ph" style="background-image:url(photos/312.jpg)"></div><p>Honey jar<span>RM 18.00</span></p></div>
+      </div>
+    </div>
+    <div class="card order">
+      <h2>Current order</h2>
+      <div class="row-line"><div><b>Hot latte</b><br><span class="muted">2 × RM 9.00</span></div><b>RM 18.00</b></div>
+      <div class="row-line"><div><b>Strawberry yoghurt</b><br><span class="muted">1 × RM 12.00</span></div><b>RM 12.00</b></div>
+      <div class="row-line"><div><b>Lemon tea</b><br><span class="muted">2 × RM 3.50</span></div><b>RM 7.00</b></div>
+      <div class="total">
+        <div><span class="muted">Items</span><span>5</span></div>
+        <div><span class="muted">Discount</span><span>– RM 0.00</span></div>
+        <div class="sum"><span>Total</span><span>RM 37.00</span></div>
+        <div class="pay"><span>Cash</span><span class="on">QR pay</span><span>Card</span></div>
+        <span class="btn charge">Charge RM 37.00</span>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

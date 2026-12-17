@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: job tracking system</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #0369a1; --soft: #e0f0f9; }
+  td { height: 70px; }
+  td b { display: block; font-size: 15px; }
+  td small { color: var(--muted); font-size: 12.5px; }
+</style>
+<body class="app" data-name="Contoh Servis" data-menu="Jobs,Quotations,Schedule,Customers,Payments,Technicians" data-on="Jobs">
+<main>
+  <div class="head"><div><h1>Jobs</h1><p>What is being done, and what is waiting for you</p></div><div class="tools"><div class="field">Search a job or a customer</div><span class="btn">+ New job</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>New requests</small><b>4</b><span>2 came in today</span></div>
+    <div class="card tile"><small>Waiting for reply</small><b>3</b><span>Quotes sent</span></div>
+    <div class="card tile"><small>In progress</small><b>5</b><span>Technicians out now</span></div>
+    <div class="card tile warn"><small>Not paid yet</small><b>2</b><span>RM 730 to collect</span></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <table>
+        <tr><th>Job</th><th>Status</th><th>Date</th><th>Price</th></tr>
+        <tr><td><b>Air-cond service, 3 units</b><small>Customer A</small></td><td><span class="tag blue">In progress</span></td><td>17 Dec</td><td>RM 270</td></tr>
+        <tr><td><b>Washing machine repair</b><small>Customer B</small></td><td><span class="tag amber">Quote sent</span></td><td>18 Dec</td><td>RM 180</td></tr>
+        <tr><td><b>CCTV, 4 cameras</b><small>Customer C</small></td><td><span class="tag blue">In progress</span></td><td>16 Dec</td><td>RM 2,400</td></tr>
+        <tr><td><b>Water heater install</b><small>Customer D</small></td><td><span class="tag red">Not paid</span></td><td>10 Dec</td><td>RM 350</td></tr>
+        <tr><td><b>Autogate repair</b><small>Customer E</small></td><td><span class="tag">New request</span></td><td>–</td><td>–</td></tr>
+        <tr><td><b>Fridge gas top-up</b><small>Customer F</small></td><td><span class="tag green">Done</span></td><td>12 Dec</td><td>RM 160</td></tr>
+        <tr><td><b>Ceiling fan install</b><small>Customer G</small></td><td><span class="tag amber">Quote sent</span></td><td>21 Dec</td><td>RM 120</td></tr>
+      </table>
+    </div>
+    <div class="card side">
+      <h2>This week</h2>
+      <div class="row-line"><div><b>Site visit</b><br><span class="muted">Customer E · Mon 9.00</span></div><span class="av">T1</span></div>
+      <div class="row-line"><div><b>CCTV install</b><br><span class="muted">Customer C · Tue 10.00</span></div><span class="av">T2</span></div>
+      <div class="row-line"><div><b>Air-cond service</b><br><span class="muted">Customer A · Wed 2.00</span></div><span class="av">T1</span></div>
+      <div class="row-line"><div><b>Washer repair</b><br><span class="muted">Customer B · Thu 11.00</span></div><span class="av">T3</span></div>
+      <div class="row-line"><div><b>Fan install</b><br><span class="muted">Customer G · Fri 3.00</span></div><span class="av">T2</span></div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

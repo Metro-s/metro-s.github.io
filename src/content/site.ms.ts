@@ -72,10 +72,57 @@ export const nav = {
   menuLive: "Hasil kerja kami",
   menuNext: "Juga sedang dibangunkan",
   links: [
+    { label: "Contoh", href: "/ms-showcase" },
     { label: "Tentang kami", href: "/ms#about" },
     { label: "Hubungi", href: "/ms#contact-form" },
   ],
   theme: { label: "Tema warna", system: "Ikut peranti", light: "Cerah", dark: "Gelap" },
+};
+
+export const games = {
+  title: "Permainan",
+  teaser: "Psst... nak tahu tentang permainan kami?",
+  open: "Intai sikit",
+  heading: "Kami juga membina permainan.",
+  secret: "Tapi shh... ini rahsia 🤫",
+  close: "Okey, saya diam",
+  art: "Lukisan dua orang sedang bermain permainan, seorang dengan jari di bibir. Skrin menghadap ke arah lain, jadi permainannya tidak kelihatan.",
+};
+
+export const samplesPage = {
+  title: "Contoh: laman web dan sistem daripada Metro's",
+  description: "Jenis laman web dan sistem yang boleh Metro's bina untuk perniagaan anda, untuk dibeli atau disewa bulanan.",
+  label: "Contoh",
+  h1: "Laman web dan sistem yang boleh kami bina",
+  lead: "Semua jenis di sini boleh jadi milik anda, sama ada dibeli atau disewa bulanan. Gambar yang ada ialah contoh buatan kami, dengan perniagaan rekaan.",
+  sample: "Contoh",
+  bigger: "Lihat lebih besar",
+  close: "Tutup",
+  cta: "Dapatkan yang seperti ini",
+  ctaHref: "/ms?topic=pelanggan#contact-form",
+  groups: [
+    { id: "websites", title: "Laman web", text: "Apa yang pelanggan anda lihat.", items: [
+      { id: "landing", title: "Laman pendaratan", text: "Satu halaman untuk satu tawaran atau promosi." },
+      { id: "company", title: "Laman web syarikat", text: "Siapa anda, perkhidmatan, kerja lepas dan cara menghubungi anda." },
+      { id: "portfolio", title: "Portfolio", text: "Hasil kerja anda, gambar demi gambar." },
+      { id: "shop", title: "Kedai dalam talian", text: "Jual produk anda dan terima bayaran dalam talian." },
+      { id: "booking", title: "Laman tempahan", text: "Pelanggan memilih tarikh dan masa." },
+      { id: "invitation", title: "Laman jemputan", text: "Majlis kahwin dan acara, dengan jawapan daripada tetamu." },
+      { id: "marketplace", title: "Pasaran (marketplace)", text: "Ramai penjual di satu tempat." },
+      { id: "blog", title: "Blog atau berita", text: "Terbitkan artikel, berita dan kemas kini." },
+    ] },
+    { id: "systems", title: "Sistem", text: "Peribadi, untuk anda dan kakitangan anda.", items: [
+      { id: "pos", title: "Sistem jualan (POS)", text: "Jualan di kaunter dan resit." },
+      { id: "orders", title: "Pesanan", text: "Setiap pesanan, daripada diterima hingga dihantar." },
+      { id: "stock", title: "Stok", text: "Apa yang ada dan apa yang hampir habis." },
+      { id: "invoicing", title: "Invois", text: "Sebut harga, invois dan siapa yang belum bayar." },
+      { id: "customers", title: "Pelanggan (CRM)", text: "Siapa yang perlu dihubungi semula, serta rekod mereka." },
+      { id: "jobs", title: "Penjejakan kerja", text: "Setiap kerja, status dan harganya." },
+      { id: "staff", title: "Kakitangan (HR)", text: "Kehadiran, cuti dan gaji." },
+      { id: "membership", title: "Keahlian", text: "Ahli, mata ganjaran dan pembaharuan." },
+      { id: "erp", title: "ERP", text: "Jualan, stok, akaun dan kakitangan dalam satu sistem." },
+    ] },
+  ],
 };
 
 export const hero = {
@@ -111,6 +158,13 @@ export const productsSection = {
     ),
     "Estro, kedai piring hitam, anana, penjana kad kahwin, dan PHYLLA, kad jemputan kahwin digital, ialah aplikasi kami sendiri, semuanya sedang dibangunkan, dan satu projek baharu akan datang. Heritage.Clo, kedai pakaian, ialah projek rakan kongsi pertama kami. Kami boleh membina yang serupa dengan mana-mana satu untuk perniagaan anda, untuk dibeli atau disewa secara bulanan.",
   ),
+  pictures: {
+    anana: "Halaman utama anana: Your wedding invitation, beautifully online",
+    "heritage-clo": "Halaman utama Heritage.Clo: Shirts, and shirts made to your design, di atas foto sepenuh skrin",
+    estro: "Halaman utama Estro, kedai piring hitam yang menjual ke seluruh Asia Tenggara",
+    "jual-tanah": "Halaman utama Jual Tanah: Platform jual tanah TERBAIK di Malaysia, di sebelah gambar tanah",
+    phylla: "Halaman utama PHYLLA: Jemputan yang seistimewa hari bahagia anda, dengan setangkai bunga ros",
+  } as Record<string, string>,
   heads: {
     anana: "anana, penjana kad kahwin",
     "heritage-clo": erpText("Heritage.Clo, kedai pakaian dan ERP", "Heritage.Clo, kedai pakaian"),
@@ -169,6 +223,7 @@ export const contact = {
     message: "Mesej",
     messageError: "Tulis beberapa patah perkataan supaya kami tahu cara membantu.",
   },
+  interest: "Saya berminat dengan:",
   direct: "Atau tulis terus kepada kami:",
   submit: "Hantar mesej anda",
   sent: "Mesej anda sedang dihantar. Kami akan membalas melalui e-mel.",
@@ -183,6 +238,7 @@ export const closing = {
   companyLinks: [
     { label: "Tentang kami", href: "/ms#about" },
     { label: "Produk", href: "/ms-products" },
+    { label: "Contoh", href: "/ms-showcase" },
     { label: "Tulis kepada kami", href: "/ms#contact-form" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",

@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: portfolio</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #e8d3a8; --brand-ink: #141414; background: #141414; color: #f4f1ea; }
+  .top { background: transparent; border-color: #2a2a2a; }
+  nav .on { color: #fff; }
+  .title { display: flex; align-items: flex-end; justify-content: space-between; padding: 38px 64px 26px; }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: 58px; font-weight: 600; line-height: 1; }
+  .title p { color: #a7a39a; margin-top: 10px; font-size: 16px; }
+  .chips span { display: inline-block; margin-left: 8px; padding: 9px 18px; border-radius: 999px; border: 1px solid #3a3a3a; font-size: 13px; font-weight: 600; color: #c9c5bc; }
+  .chips .on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 312px; gap: 14px; padding: 0 64px; }
+  .grid .ph { border-radius: 8px; position: relative; }
+  .grid span { position: absolute; left: 14px; bottom: 12px; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .8); }
+</style>
+<header class="top"><div class="logo"><i>S</i>Contoh Studio</div><nav><span class="on">Work</span><span>Packages</span><span>About</span><span>Contact</span></nav><div class="btn small">Book a session</div></header>
+<section class="title">
+  <div><h1>Moments, kept well</h1><p>Photography for weddings, places and events.</p></div>
+  <div class="chips"><span class="on">All</span><span>Places</span><span>Nature</span><span>Events</span></div>
+</section>
+<section class="grid">
+  <div class="ph" style="background-image:url(photos/43.jpg)"><span>City lights</span></div>
+  <div class="ph" style="background-image:url(photos/49.jpg)"><span>White town</span></div>
+  <div class="ph" style="background-image:url(photos/29.jpg)"><span>High country</span></div>
+  <div class="ph" style="background-image:url(photos/91.jpg)"><span>Behind the lens</span></div>
+  <div class="ph" style="background-image:url(photos/82.jpg)"><span>In bloom</span></div>
+  <div class="ph" style="background-image:url(photos/117.jpg)"><span>Opening night</span></div>
+  <div class="ph" style="background-image:url(photos/57.jpg)"><span>Old street</span></div>
+  <div class="ph" style="background-image:url(photos/28.jpg)"><span>River walk</span></div>
+</section>

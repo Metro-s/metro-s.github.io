@@ -35,7 +35,7 @@ All confirmed by the owner:
 ## Operating Context
 
 - Live at https://metros.my/ (GitHub Pages with a custom domain, deployed by GitHub Actions on push to main).
-- English home `/` and products `/products`; Malay `/ms` and `/ms-products`, switched with EN | BM. Project pages (`/estro`, `/anana`, `/heritage-clo`, `/jual-tanah`, `/phylla`) are English only.
+- English home `/`, products `/products` and Showcase `/showcase`; Malay `/ms`, `/ms-products` and `/ms-showcase`, switched with EN | BM. Project pages (`/estro`, `/anana`, `/heritage-clo`, `/jual-tanah`, `/phylla`) are English only.
 - The contact form opens the visitor's email app addressed to metrosworkwithyou@gmail.com (no form service yet: `FORM_ENDPOINT` is empty).
 
 ## Capabilities and Constraints
@@ -45,6 +45,7 @@ All confirmed by the owner:
 - Product statuses: `live` (Estro, anana), `delivered` partner project (Heritage.Clo), `demo` working demo (Jual Tanah, PHYLLA). A third, unnamed idea is "in the works".
 - No prices on the site for client systems: each is priced per client. anana's own public price ("from RM5 for one day") may be stated.
 - Light, dark and system colour themes.
+- The Showcase has a card for each type of website and system a client can buy, with a picture of a sample made for a made-up business with dummy data (pages in `samples/`, pictures in `public/assets/samples/`, retaken with `node samples/photograph.mjs`). Never use screenshots of Metro's own systems there.
 - Never list or link Metro's private code repositories on the site.
 
 ## Brand Commitments

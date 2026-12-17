@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: staff system (HR)</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #0f766e; --soft: #e0f1ef; }
+  .cols { grid-template-columns: 1fr 370px; }
+  td { height: 66px; }
+  .req { padding: 14px 0; border-bottom: 1px solid #f0ede7; font-size: 14px; }
+  .req:last-child { border: 0; }
+  .req .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .req .btn.line { color: var(--muted); }
+</style>
+<body class="app" data-name="Syarikat Contoh" data-menu="Attendance,Leave,Payroll,Staff,Reports" data-on="Attendance">
+<main>
+  <div class="head"><div><h1>Attendance</h1><p>Thursday, 17 December 2026</p></div><div class="tools"><div class="field">Search a name</div><span class="btn">Export report</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Present</small><b>18</b><span>of 23 staff</span></div>
+    <div class="card tile warn"><small>Late</small><b>2</b><span>After 9.15 am</span></div>
+    <div class="card tile"><small>On leave</small><b>3</b><span>1 medical</span></div>
+    <div class="card tile"><small>Payroll this month</small><b>RM 54,200</b><span>Pay day 28 Dec</span></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <table>
+        <tr><th>Staff</th><th>Clock in</th><th>Clock out</th><th>Status</th></tr>
+        <tr><td><div class="who"><span class="av">AZ</span><div><b>Azlan</b><small>Designer</small></div></div></td><td>8.52 am</td><td>–</td><td><span class="tag green">Present</span></td></tr>
+        <tr><td><div class="who"><span class="av">MI</span><div><b>Mira</b><small>Sales</small></div></div></td><td>8.58 am</td><td>–</td><td><span class="tag green">Present</span></td></tr>
+        <tr><td><div class="who"><span class="av">KU</span><div><b>Kumar</b><small>Printing</small></div></div></td><td>9.24 am</td><td>–</td><td><span class="tag amber">Late</span></td></tr>
+        <tr><td><div class="who"><span class="av">SI</span><div><b>Siti</b><small>Accounts</small></div></div></td><td>8.45 am</td><td>–</td><td><span class="tag green">Present</span></td></tr>
+        <tr><td><div class="who"><span class="av">WE</span><div><b>Wei</b><small>Delivery</small></div></div></td><td>–</td><td>–</td><td><span class="tag blue">On leave</span></td></tr>
+        <tr><td><div class="who"><span class="av">NO</span><div><b>Nora</b><small>Events</small></div></div></td><td>9.31 am</td><td>–</td><td><span class="tag amber">Late</span></td></tr>
+        <tr><td><div class="who"><span class="av">IZ</span><div><b>Izzat</b><small>Printing</small></div></div></td><td>8.39 am</td><td>–</td><td><span class="tag green">Present</span></td></tr>
+      </table>
+    </div>
+    <div class="card side">
+      <h2 style="margin-bottom:6px">Leave requests</h2>
+      <div class="req"><b>Mira</b> · Annual leave<br><span class="muted">28 to 30 December, 3 days</span><div class="acts"><span class="btn small">Approve</span><span class="btn small line">Reject</span></div></div>
+      <div class="req"><b>Izzat</b> · Emergency leave<br><span class="muted">18 December, 1 day</span><div class="acts"><span class="btn small">Approve</span><span class="btn small line">Reject</span></div></div>
+      <div class="req"><b>Siti</b> · Annual leave<br><span class="muted">4 to 5 January, 2 days</span><div class="acts"><span class="btn small">Approve</span><span class="btn small line">Reject</span></div></div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

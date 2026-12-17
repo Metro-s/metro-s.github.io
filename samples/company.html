@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: company website</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #1d4ed8; --soft: #e6ecfb; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; height: 500px; background: #fff; }
+  .text { padding: 92px 40px 0 64px; }
+  h1 { font-size: 54px; line-height: 1.08; letter-spacing: -.03em; font-weight: 800; margin-bottom: 20px; }
+  .text p { font-size: 18px; line-height: 1.65; color: var(--muted); max-width: 500px; margin-bottom: 32px; }
+  .text .btn { margin-right: 12px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 30px 64px; }
+  .services .ph { height: 170px; }
+  .services .card { height: 256px; }
+  .services div div { padding: 16px 22px; }
+  .services h2 { margin-bottom: 4px; }
+</style>
+<header class="top"><div class="logo"><i>C</i>Syarikat Contoh</div><nav><span class="on">Home</span><span>Services</span><span>Our work</span><span>About us</span><span>Contact</span></nav><div class="btn small">Get a quote</div></header>
+<section class="hero">
+  <div class="text">
+    <h1>Printing, design and events, done properly</h1>
+    <p>We help small businesses look their best, from name cards to opening day. One team, one price list, on time.</p>
+    <span class="btn">Get a quote</span><span class="btn line">See our work</span>
+  </div>
+  <div class="ph" style="background-image:url(photos/7.jpg)"></div>
+</section>
+<section class="services">
+  <div class="card"><div class="ph" style="background-image:url(photos/20.jpg)"></div><div><h2>Printing</h2><p class="muted">Cards, flyers, menus and banners.</p></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/119.jpg)"></div><div><h2>Design</h2><p class="muted">Logos and branding that stay consistent.</p></div></div>
+  <div class="card"><div class="ph" style="background-image:url(photos/117.jpg)"></div><div><h2>Events</h2><p class="muted">Stage, sound and backdrop for your day.</p></div></div>
+</section>

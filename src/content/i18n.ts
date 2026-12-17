@@ -1,6 +1,6 @@
 // The site in two languages: English (site.ts) and Bahasa Melayu (site.ms.ts).
 // `words(lang)` gives a page the right set; `ui` holds the few small labels that live in the layout.
-// Pages with a Malay twin: / ↔ /ms and /products ↔ /ms-products. The project pages are English only, and
+// Pages with a Malay twin: / ↔ /ms, /products ↔ /ms-products and /showcase ↔ /ms-showcase. The project pages are English only, and
 // their language switch leads to the Malay home page.
 
 import * as en from "./site";

@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: membership system</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #9d174d; --soft: #fbe7ef; }
+  .cols { grid-template-columns: 1fr 380px; }
+  td { height: 66px; }
+  .pass { height: 226px; padding: 24px 26px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #9d174d, #4a0d27); display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 18px; }
+  .pass div { display: flex; justify-content: space-between; align-items: center; }
+  .pass b { font-size: 24px; }
+  .pass small { opacity: .75; }
+</style>
+<body class="app" data-name="Contoh Club" data-menu="Members,Points,Rewards,Renewals,Reports" data-on="Members">
+<main>
+  <div class="head"><div><h1>Members</h1><p>Points, rewards and renewals in one place</p></div><div class="tools"><div class="field">Search a member</div><span class="btn">+ New member</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Members</small><b>842</b><span>Active now</span></div>
+    <div class="card tile"><small>New this month</small><b>37</b><span>12 from friends</span></div>
+    <div class="card tile warn"><small>Renewals due</small><b>24</b><span>In the next 14 days</span></div>
+    <div class="card tile"><small>Points used</small><b>12,400</b><span>This month</span></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <table>
+        <tr><th>Member</th><th>Level</th><th>Points</th><th>Renews</th></tr>
+        <tr><td><div class="who"><span class="av">AL</span><div><b>Alia</b><small>M-00218</small></div></div></td><td><span class="tag amber">Gold</span></td><td>2,450</td><td>14 Mar</td></tr>
+        <tr><td><div class="who"><span class="av">BE</span><div><b>Ben</b><small>M-00217</small></div></div></td><td><span class="tag">Silver</span></td><td>980</td><td>2 Jan</td></tr>
+        <tr><td><div class="who"><span class="av">CI</span><div><b>Cik Ros</b><small>M-00216</small></div></div></td><td><span class="tag amber">Gold</span></td><td>3,120</td><td>9 May</td></tr>
+        <tr><td><div class="who"><span class="av">DA</span><div><b>Daniel</b><small>M-00215</small></div></div></td><td><span class="tag blue">New</span></td><td>120</td><td>17 Dec</td></tr>
+        <tr><td><div class="who"><span class="av">EL</span><div><b>Ella</b><small>M-00214</small></div></div></td><td><span class="tag">Silver</span></td><td>760</td><td>28 Dec</td></tr>
+        <tr><td><div class="who"><span class="av">HI</span><div><b>Hilmi</b><small>M-00213</small></div></div></td><td><span class="tag">Silver</span></td><td>1,340</td><td>6 Feb</td></tr>
+        <tr><td><div class="who"><span class="av">JU</span><div><b>Julie</b><small>M-00212</small></div></div></td><td><span class="tag amber">Gold</span></td><td>4,010</td><td>30 Jun</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="pass"><div><b>Contoh Club</b><span class="tag amber">Gold</span></div><div><small>Member</small><small>M-00218</small></div><div><b>Alia</b><b>2,450 pts</b></div></div>
+      <div class="card side">
+        <h2>Rewards</h2>
+        <div class="row-line"><span>Free drink</span><span class="tag">300 pts</span></div>
+        <div class="row-line"><span>20% off one visit</span><span class="tag">800 pts</span></div>
+        <div class="row-line"><span>Birthday gift box</span><span class="tag">1,500 pts</span></div>
+        <div class="row-line"><span>One month free</span><span class="tag">3,000 pts</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>

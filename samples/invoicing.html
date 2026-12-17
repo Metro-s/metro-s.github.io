@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sample: invoicing system</title>
+<link rel="stylesheet" href="sample.css">
+<style>
+  body { --brand: #1d4ed8; --soft: #e6ecfb; }
+  .cols { grid-template-columns: 1fr 400px; }
+  td { height: 68px; }
+  tr.sel td { background: #f1f5fe; }
+  .bill { padding: 26px; font-size: 13.5px; height: 600px; display: flex; flex-direction: column; }
+  .bill header { display: flex; justify-content: space-between; margin-bottom: 22px; }
+  .bill .sum { display: flex; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 14px; font-size: 22px; font-weight: 800; }
+  .bill .actions { display: flex; gap: 10px; margin-top: auto; }
+  .bill .actions .btn { flex: 1; }
+</style>
+<body class="app" data-name="Syarikat Contoh" data-menu="Invoices,Quotes,Customers,Payments,Reports" data-on="Invoices">
+<main>
+  <div class="head"><div><h1>Invoices</h1><p>December 2026</p></div><div class="tools"><div class="field">Search invoice or customer</div><span class="btn">+ New invoice</span></div></div>
+  <div class="tiles">
+    <div class="card tile"><small>Paid this month</small><b>RM 28,950</b><span>21 invoices</span></div>
+    <div class="card tile"><small>Waiting for payment</small><b>RM 12,480</b><span>7 invoices</span></div>
+    <div class="card tile warn"><small>Overdue</small><b>RM 3,200</b><span>2 invoices</span></div>
+    <div class="card tile"><small>Quotes open</small><b>5</b><span>RM 9,700 in total</span></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <table>
+        <tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Amount</th><th>Status</th></tr>
+        <tr class="sel"><td><b>INV-0142</b></td><td>Company A</td><td>24 Dec</td><td>RM 4,350</td><td><span class="tag amber">Sent</span></td></tr>
+        <tr><td><b>INV-0141</b></td><td>Company B</td><td>22 Dec</td><td>RM 1,280</td><td><span class="tag amber">Sent</span></td></tr>
+        <tr><td><b>INV-0140</b></td><td>Company C</td><td>15 Dec</td><td>RM 760</td><td><span class="tag green">Paid</span></td></tr>
+        <tr><td><b>INV-0139</b></td><td>Company D</td><td>8 Dec</td><td>RM 2,100</td><td><span class="tag red">Overdue</span></td></tr>
+        <tr><td><b>INV-0138</b></td><td>Company E</td><td>7 Dec</td><td>RM 5,900</td><td><span class="tag green">Paid</span></td></tr>
+        <tr><td><b>INV-0137</b></td><td>Company F</td><td>3 Dec</td><td>RM 1,100</td><td><span class="tag red">Overdue</span></td></tr>
+        <tr><td><b>INV-0136</b></td><td>Company G</td><td>1 Dec</td><td>RM 3,480</td><td><span class="tag green">Paid</span></td></tr>
+      </table>
+    </div>
+    <div class="card bill">
+      <header><div><h2>INV-0142</h2><span class="muted">Issued 10 Dec 2026</span></div><span class="tag amber">Sent</span></header>
+      <p class="muted">Bill to</p><p style="margin-bottom:18px"><b>Company A</b><br>Jalan Contoh, 40000 Shah Alam</p>
+      <div class="row-line"><span>Brochure design</span><b>RM 1,200</b></div>
+      <div class="row-line"><span>Printing, 2,000 copies</span><b>RM 2,400</b></div>
+      <div class="row-line"><span>Roll-up banners × 3</span><b>RM 750</b></div>
+      <div class="row-line" style="border:0"><span class="muted">Delivery</span><b>RM 0</b></div>
+      <div class="sum"><span>Total</span><span>RM 4,350</span></div>
+      <div class="actions"><span class="btn line" style="color:var(--brand)">Download PDF</span><span class="btn">Send reminder</span></div>
+    </div>
+  </div>
+</main>
+<script src="shell.js"></script>
