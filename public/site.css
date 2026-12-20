@@ -489,6 +489,9 @@ main > section.section.hc-flow.pp-list { padding-top: 0; }
 @media (max-width: 1023px) {
   /* in the open phone menu: the language switch on the left, the colour theme on the right, one row */
   .nav.is-open .nav__actions { grid-template-columns: auto auto; justify-content: space-between; align-items: center; }
+  /* no group headings over the products in the phone menu (issue 3): one plain list */
+  .nav.is-open .menu-col > .t-label { display: none; }
+  .nav.is-open .nav__menu .grid { row-gap: var(--s-2); }
 }
 
 /* ---- the games card on the home page, and the secret box its button opens (GamesCard.astro) */
