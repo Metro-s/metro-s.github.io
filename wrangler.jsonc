@@ -23,6 +23,8 @@
 		{ "binding": "DB", "database_name": "metros-erp", "database_id": "7a89bc50-d249-4f13-a20d-9d6d14b99560", "migrations_dir": "migrations" }
 	],
 	"ratelimits": [{ "name": "LOGIN_LIMITER", "namespace_id": "4301", "simple": { "limit": 8, "period": 60 } }],
+	// The "Forgot password?" email. The domain must be onboarded for sending first (README).
+	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@metros.my"] }],
 	// Collects from the apps once a day (03:17 in Malaysia), and again when an owner opens the system.
 	"triggers": { "crons": ["17 19 * * *"] },
 	"observability": { "enabled": true },

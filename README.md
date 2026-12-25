@@ -58,11 +58,14 @@ For the two owners: the money the apps receive, the bills, the profit, and the i
 per-project ERP hidden by `SHOW_ERP` above.
 
 ```bash
-cp .dev.vars.example .dev.vars   # then choose a SETUP_KEY
+cp .dev.vars.example .dev.vars   # then choose a SETUP_KEY, and add OWNER_EMAILS="a@example.com,b@example.com"
 npm run erp                      # http://localhost:4321/erp/setup?key=<SETUP_KEY> makes the two accounts
 npm test                         # the sums, signing in and collecting from the apps
 ```
 
+- **Who may have an account:** only the addresses in the secret `OWNER_EMAILS` (comma separated), so they are never in
+  this repository. With it unset, nobody can make an account or get a reset link. Set it once:
+  `npx wrangler secret put OWNER_EMAILS`.
 - **Money from an app** is collected from `<NAME>_FEED_URL` with the secret `<NAME>_FEED_KEY` (`worker/erp/apps.ts`
   says what the app must answer). Only anana has this so far; Jual Tanah, PHYLLA and Estro need the same small route.
   - **Our own income only.** Money held or passed on for someone else is not sent: just Metro's fee.
@@ -75,12 +78,29 @@ npm test                         # the sums, signing in and collecting from the 
   announcement: check them once the law is passed.**
 - **The setup key** stops working for good once both accounts exist. Then remove it:
   `npx wrangler secret delete SETUP_KEY`.
-- **Forgot a password:** first set a **new** key (`npx wrangler secret put SETUP_KEY`; a used one is refused), then
+- **Forgot a password:** press **Forgot password?** on the log-in page. The link in the email works once, for 30
+  minutes, and saving signs every device out. At most one email per owner in 5 minutes. On a local copy no email is
+  sent: `wrangler dev` prints the path of a file holding it.
+- **If the email does not arrive** (and Sending email below is done): first set a **new** key
+  (`npx wrangler secret put SETUP_KEY`; a used one is refused), then
   empty that account's password with the command below (the email in small letters). Open
   `/erp/setup?key=<the new key>` and sign up with the same email. The share and tax details are kept.
   ```bash
   npx wrangler d1 execute metros-erp --remote --command "UPDATE partners SET verifier = '' WHERE email = 'you@example.com'; DELETE FROM sessions WHERE partner_id = (SELECT id FROM partners WHERE email = 'you@example.com');"
   ```
+
+### Sending email (once, for Forgot password)
+Free: Cloudflare sends to **verified** addresses at no charge, on the free plan too. In the Cloudflare dashboard, with
+the account that has `metros.my`:
+
+1. Compute → Email Service → Email Sending → **Onboard Domain** → `metros.my`. It adds records for bounces (on
+   `cf-bounce.metros.my`), for signing, and `_dmarc.metros.my` = `p=reject`. `p=reject` means mail from `@metros.my`
+   sent by anything else is refused: change that record first if another service ever sends for the domain.
+2. Compute → Email Service → Email Routing → **Destination Addresses**: add both owners' addresses. Each owner
+   presses **Verify email address** in the message they get. Email Routing itself does not need turning on.
+3. `npx wrangler secret put OWNER_EMAILS`, with the same two addresses.
+
+The email comes from `noreply@metros.my`, which receives nothing.
 
 ## Deploy
 Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes it: to Cloudflare if the repository has
@@ -107,7 +127,8 @@ Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`
      `concat("https://metros.my", http.request.uri.path)`, status 301, keep the query string (the `www` redirect).
 
    Check in a private window that both `https://metros.my/erp` and `https://metros.my/erp/bills` ask for the emailed
-   code. Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both owners sign up at
+   code. Set `OWNER_EMAILS` (above). Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both
+   owners sign up at
    `https://metros.my/erp/setup?key=<SETUP_KEY>` (send the other owner the link privately); then delete the key:
    `npx wrangler secret delete SETUP_KEY`.
 6. In GitHub, under the repository's Settings:

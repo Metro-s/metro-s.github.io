@@ -13,13 +13,13 @@ function canonical(request: Request, url: URL): Response | null {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     const moved = canonical(request, url);
     if (moved) return moved;
     if (url.pathname === "/erp" || url.pathname.startsWith("/erp/")) {
       try {
-        return await handleErp(request, env);
+        return await handleErp(request, env, new Date(), ctx && ((work) => ctx.waitUntil(work)));
       } catch (error) {
         console.error(error);
         return new Response("Something went wrong. Please try again.", { status: 500 });

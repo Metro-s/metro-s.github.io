@@ -63,4 +63,6 @@ export async function changePassword(db: D1Database, ownerId: number, proof: str
   await db.prepare("UPDATE partners SET verifier = ? WHERE id = ?").bind(await sha256(proof), ownerId).run();
   const token = tokenOf(request);
   await db.prepare("DELETE FROM sessions WHERE partner_id = ? AND token_hash != ?").bind(ownerId, token ? await sha256(token) : "").run();
+  // A reset link still in the mailbox stops working too.
+  await db.prepare("DELETE FROM password_resets WHERE partner_id = ?").bind(ownerId).run();
 }

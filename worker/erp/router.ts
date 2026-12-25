@@ -1,4 +1,4 @@
-// Every request under /erp. All but signing in and the first setup need a signed-in owner.
+// Every request under /erp. All but signing in, a forgotten password and the first setup need a signed-in owner.
 import type { Env } from "../env.ts";
 import { APPS, appStatuses, collect, collectIfStale, feedOf } from "./apps.ts";
 import { changePassword, isProof, passwordMatches, sameText, sha256, signedIn, signedOutCookie, signIn, signOut } from "./auth.ts";
@@ -9,8 +9,9 @@ import {
 import type { Bill } from "./data.ts";
 import { isDate, malaysiaToday, parseAmount } from "./format.ts";
 import type { Html } from "./html.ts";
+import { isOwnerEmail, resetOwner, sendResetLink, useReset } from "./reset.ts";
 import { ownerTax, taxRules } from "./tax.ts";
-import { billsPage, loginPage, mePage, message, moneyPage, overviewPage, setupPage } from "./views.ts";
+import { billsPage, deadLinkPage, forgotPage, loginPage, mePage, message, moneyPage, overviewPage, resetPage, setupPage } from "./views.ts";
 
 const FIRST_YEAR = 2026;
 
@@ -53,6 +54,32 @@ async function logIn(env: Env, request: Request, field: Field, now: Date): Promi
   return redirect("/erp", await signIn(env.DB, owner.id, now));
 }
 
+type Wait = (work: Promise<unknown>) => void;
+
+/** The same answer for any address. The work is done after answering, so the time taken says nothing either. */
+async function forgot(env: Env, request: Request, url: URL, field: Field, now: Date, wait?: Wait): Promise<Response> {
+  const email = field("email").toLowerCase();
+  if (await tooMany(env, request, email)) return respond(forgotPage({ error: "Too many tries. Wait a minute, then try again." }), 429);
+  const work = sendResetLink(env, email, url.origin, now);
+  if (wait) wait(work);
+  else await work;
+  return respond(forgotPage({ sent: true }));
+}
+
+/** The page the emailed link opens. */
+async function reset(env: Env, request: Request, url: URL, field: Field, now: Date): Promise<Response> {
+  const post = request.method === "POST";
+  const token = post ? field("token") : (url.searchParams.get("token") ?? "");
+  if (await tooMany(env, request, `reset:${await sha256(token)}`)) return respond(message("Too many tries", "Wait a minute, then try again."), 429);
+  const dead = () => respond(deadLinkPage(), 404);
+  const owner = await resetOwner(env, token, now);
+  if (!owner) return dead();
+  if (!post) return respond(resetPage(token, owner.email));
+  if (!isProof(field("proof"))) return respond(resetPage(token, owner.email, "Type the new password in both boxes."), 400);
+  if (!(await useReset(env.DB, token, field("proof"), now))) return dead();
+  return redirect("/erp/login?reset=1", signedOutCookie);
+}
+
 /** Makes the two accounts, and sets a new password on one that was reset (its verifier emptied, see README). */
 async function setUp(env: Env, request: Request, url: URL, field: Field, now: Date): Promise<Response> {
   const post = request.method === "POST";
@@ -73,6 +100,8 @@ async function setUp(env: Env, request: Request, url: URL, field: Field, now: Da
   if (!values.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email) || !isProof(field("proof"))) return again("Fill in every box.");
   const verifier = await sha256(field("proof"));
 
+  if (!isOwnerEmail(env, values.email)) return again("That email is not one of the owners'.");
+
   // A reset account keeps its row, so its share and tax details stay.
   let made = await env.DB.prepare("UPDATE partners SET name = ?, verifier = ? WHERE email = ? AND verifier = '' RETURNING id")
     .bind(values.name, verifier, values.email).first<{ id: number }>();
@@ -89,7 +118,7 @@ async function setUp(env: Env, request: Request, url: URL, field: Field, now: Da
   return redirect("/erp", await signIn(env.DB, made.id, now));
 }
 
-export async function handleErp(request: Request, env: Env, now = new Date()): Promise<Response> {
+export async function handleErp(request: Request, env: Env, now = new Date(), wait?: Wait): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
   const post = request.method === "POST";
@@ -100,7 +129,11 @@ export async function handleErp(request: Request, env: Env, now = new Date()): P
   const form = post ? await request.formData().catch(() => new FormData()) : new FormData();
   const field: Field = (name) => String(form.get(name) ?? "").trim();
 
-  if (path === "/erp/login") return post ? logIn(env, request, field, now) : respond(loginPage());
+  if (path === "/erp/login") {
+    return post ? logIn(env, request, field, now) : respond(loginPage(undefined, "", url.searchParams.has("reset") ? "Password changed. Log in with the new one." : undefined));
+  }
+  if (path === "/erp/forgot") return post ? forgot(env, request, url, field, now, wait) : respond(forgotPage());
+  if (path === "/erp/reset") return reset(env, request, url, field, now);
   if (path === "/erp/setup") return setUp(env, request, url, field, now);
 
   const owner = await signedIn(env.DB, request, now);

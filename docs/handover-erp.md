@@ -23,7 +23,8 @@ at the keyboard:
 Take care with:
 - **Step 5 changes where metros.my points.** Run from Claude Code, wrangler replaces the DNS records without asking,
   so get a yes from the person first. How to go back is under the steps.
-- **Do not create test accounts on the deployed system.** Only two accounts can ever exist, one for each owner.
+- **Do not create test accounts on the deployed system.** Only two accounts can ever exist, one for each owner, and
+  only for the addresses in the secret `OWNER_EMAILS`. "Forgot password?" needs the email setup in the README.
 - **Keep the repository public until the move is finished.** On GitHub's free plan, making it private switches
   Pages off.
 - Keys and passwords go in `wrangler secret put` or GitHub secrets, never in a committed file.
