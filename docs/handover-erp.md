@@ -31,10 +31,10 @@ Take care with:
 ## Check after the move
 - `https://metros.my/`, `/anana`, `/products` and `/ms` load as before.
 - `http://metros.my` and `https://www.metros.my` both end at `https://metros.my`.
-- `https://metros.my/erp` asks for an emailed code (Cloudflare Access), then for the password.
+- `https://metros.my/erp` and `https://metros.my/erp/bills` ask for an emailed code (Cloudflare Access), then for the
+  password.
 - A wrong address such as `https://metros.my/nothing` shows "Page not found".
-- `https://metros.my/erp/setup?key=<SETUP_KEY>` shows the account form. Send that link to the other owner
-  privately: each owner makes one account with it, and it stops working after two. Then delete the key.
+- The `workers.dev` address no longer answers.
 
 ## Later, when payments are live
 - anana needs `GET /api/metros/income` and one key on both sides (`METROS_FEED_KEY` there, `ANANA_FEED_KEY` here).

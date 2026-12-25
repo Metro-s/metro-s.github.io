@@ -92,8 +92,8 @@ Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`
 1. `npx wrangler login`, with the Cloudflare account that has the `metros.my` domain.
 2. `npx wrangler d1 create metros-erp` (if it offers to edit `wrangler.jsonc` for you, say no). Put its `database_id`
    in the entry already in `wrangler.jsonc`, and add `"account_id"` there.
-3. `npm run deploy`, then `npx wrangler secret put SETUP_KEY` (a long random text). Check the `workers.dev` address
-   it prints, and `<that address>/erp/setup?key=<SETUP_KEY>`.
+3. `npm run deploy`, **without** a `SETUP_KEY`, so nobody can make an account yet. Check the `workers.dev` address it
+   prints.
 4. Before the domain points here, put **Cloudflare Access** in front of the books: Zero Trust → Access →
    Applications → Add → Self-hosted, domain `metros.my`, path `erp`; one policy that allows only the two owners'
    email addresses; sign-in method **One-time PIN** (Cloudflare emails a code). `/erp` still asks for its own
@@ -106,16 +106,21 @@ Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`
    - Rules → Redirect Rules → **Redirect from WWW to root** template: hostname `www.metros.my`, to
      `concat("https://metros.my", http.request.uri.path)`, status 301, keep the query string (the `www` redirect).
 
-   Check in a private window that `https://metros.my/erp` asks for an emailed code, then open
-   `https://metros.my/erp/setup?key=<SETUP_KEY>`.
+   Check in a private window that both `https://metros.my/erp` and `https://metros.my/erp/bills` ask for the emailed
+   code. Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both owners sign up at
+   `https://metros.my/erp/setup?key=<SETUP_KEY>` (send the other owner the link privately); then delete the key:
+   `npx wrangler secret delete SETUP_KEY`.
 6. In GitHub, under the repository's Settings:
    - Environments → New environment `production`; deployment branches: **Selected branches**, only `main`. Add the
      environment secret `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens: "Edit Cloudflare Workers",
      plus D1 edit). Do not also keep it as a repository secret.
-   - Secrets and variables → Actions → Variables: `CLOUDFLARE_DEPLOY` = `true`.
    - Pages: remove the custom domain.
-7. Commit the change to `wrangler.jsonc` and get it into `main`: from then on every push to `main` deploys to Cloudflare.
-8. Only now can the repository be private: on GitHub's free plan that switches GitHub Pages off. A private repository
+7. Commit the `routes` change to `wrangler.jsonc` and merge it into `main` (`metro-review`, then `metro-ship`),
+   **before** the next step.
+8. Last, in GitHub: Secrets and variables → Actions → Variables: `CLOUDFLARE_DEPLOY` = `true`. From then on every push
+   to `main` deploys to Cloudflare. Run the **Deploy** workflow once (Actions → Deploy → Run workflow, on `main`), then
+   check that the `workers.dev` address no longer answers.
+9. Only now can the repository be private: on GitHub's free plan that switches GitHub Pages off. A private repository
    on the free plan also has no environments: then keep the token as a repository secret instead (the workflow still
    deploys only from `main`, but a changed workflow on another branch could read it).
 
