@@ -280,4 +280,5 @@ export const closing = {
     { label: "Write to us", href: "/#contact-form" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",
+  login: "Log in",
 };

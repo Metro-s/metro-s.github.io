@@ -242,4 +242,5 @@ export const closing = {
     { label: "Tulis kepada kami", href: "/ms#contact-form" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",
+  login: "Log masuk",
 };

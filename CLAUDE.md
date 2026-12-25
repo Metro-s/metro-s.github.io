@@ -1,3 +1,9 @@
+## Work in progress: Cloudflare move and /erp
+
+metros.my is moving from GitHub Pages to Cloudflare, with the owners' company books at `/erp`. Read
+`docs/handover-erp.md` before touching the deploy, `worker/`, `wrangler.jsonc` or DNS. Delete this section once the
+move is finished.
+
 ## Agent skills
 
 ### Issue tracker

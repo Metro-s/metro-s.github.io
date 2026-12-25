@@ -6,9 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "erp": "astro build && wrangler d1 migrations apply metros-erp --local && wrangler dev --port 4321",
+    "test": "node --test \"worker/**/*.test.ts\"",
+    "deploy": "astro build && wrangler d1 migrations apply metros-erp --remote && wrangler deploy"
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
