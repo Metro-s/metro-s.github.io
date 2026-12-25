@@ -4,6 +4,7 @@ import { billCost, type YearTotals } from "./books.ts";
 import type { Bill, Money, Owner, TaxDetails } from "./data.ts";
 import { niceDate, niceTime, rm } from "./format.ts";
 import { html, type Html } from "./html.ts";
+import { RESET_MINUTES } from "./reset.ts";
 import type { OwnerTax, TaxRules } from "./tax.ts";
 
 const NAV = [["/erp", "Overview"], ["/erp/bills", "Bills"], ["/erp/money", "Money in"], ["/erp/me", "My details"]];
@@ -43,7 +44,7 @@ export const message = (title: string, text: string, owner?: Owner) =>
 const yearLinks = (path: string, years: number[], year: number) =>
   years.length > 1 && html`<p class="years">${years.map((y) => html`<a href="${path}?year=${y}"${y === year ? html` aria-current="true"` : ""}>${y}</a>`)}</p>`;
 
-export function loginPage(error?: string, email = ""): Html {
+export function loginPage(error?: string, email = "", notice?: string): Html {
   return page("Log in", html`<section class="card narrow">
   <h1>Log in</h1>
   <p class="muted">For Metro's owners.</p>
@@ -53,9 +54,42 @@ export function loginPage(error?: string, email = ""): Html {
     <input type="hidden" name="proof">
     <button>Log in</button>
   </form>
+  <p><a href="/erp/forgot">Forgot password?</a></p>
   <noscript><p class="flash flash--bad">Turn on JavaScript to log in.</p></noscript>
+</section>`, { error, notice });
+}
+
+export function forgotPage({ sent = false, error = "" } = {}): Html {
+  return page("Forgot password", html`<section class="card narrow">
+  <h1>Forgot password</h1>
+  ${sent
+    ? html`<p role="status">If that email has an account, a link to set a new password is on its way. It works once, for ${RESET_MINUTES} minutes. Check the spam folder too.</p>`
+    : html`<p class="muted">We email you a link to set a new one.</p>
+  <form class="stack" method="post" action="/erp/forgot">
+    <label>Email <input type="email" name="email" autocomplete="username" required></label>
+    <button>Email me a link</button>
+  </form>`}
+  <p><a href="/erp/login">Back to log in</a></p>
 </section>`, { error });
 }
+
+export function resetPage(token: string, email: string, error?: string): Html {
+  return page("Set a new password", html`<section class="card narrow">
+  <h1>Set a new password</h1>
+  <p class="muted">Every device is signed out when you save.</p>
+  <form class="stack" method="post" action="/erp/reset" data-proof data-email="${email}">
+    <label>Email <input type="email" value="${email}" autocomplete="username" readonly></label>
+    <label>New password (at least 10 characters) <input type="password" data-secret="proof" minlength="10" autocomplete="new-password" required></label>
+    <label>The new password again <input type="password" data-repeat="proof" autocomplete="new-password" required></label>
+    <input type="hidden" name="proof"><input type="hidden" name="token" value="${token}">
+    <button>Save password</button>
+  </form>
+  <noscript><p class="flash flash--bad">Turn on JavaScript to set a password.</p></noscript>
+</section>`, { error });
+}
+
+export const deadLinkPage = () =>
+  page("This link does not work", html`<section class="card narrow"><h1>This link does not work</h1><p>It has been used, is too old, or a newer one was sent.</p><p><a href="/erp/forgot">Ask for a new link</a></p></section>`);
 
 export function setupPage(key: string, existing: Owner[], reset: boolean, error?: string, values = { name: "", email: "" }): Html {
   const title = reset ? "Set a new password" : "Create your account";

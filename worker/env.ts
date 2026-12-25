@@ -5,6 +5,10 @@ export interface Env {
   LOGIN_LIMITER?: RateLimit;
   /** Lets the two owners create their accounts at /erp/setup?key=…, once: a used-up key never works again. */
   SETUP_KEY?: string;
+  /** The only addresses that may have an account, comma separated. A secret, so they stay out of the repo. */
+  OWNER_EMAILS?: string;
+  /** Cloudflare's send_email binding, for the reset link. */
+  EMAIL?: SendEmail;
   // One address and one key per app. An app without both is "not connected".
   ANANA_FEED_URL?: string;
   ANANA_FEED_KEY?: string;

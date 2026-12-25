@@ -10,7 +10,16 @@ const PROOF = "a".repeat(64);
 const OTHER_PROOF = "b".repeat(64);
 
 function system() {
-  const env = { DB: testD1(), SETUP_KEY: "setup-key" } as Env;
+  const mail: { to: string; from: string; text: string }[] = [];
+  const env = {
+    DB: testD1(),
+    SETUP_KEY: "setup-key",
+    OWNER_EMAILS: "ali@example.com, Abu@example.com",
+    EMAIL: { send: async (email: (typeof mail)[number]) => { mail.push(email); return { messageId: "1" }; } },
+  } as unknown as Env;
+  let now = NOW;
+  /** Moves the clock on. */
+  const later = (minutes: number) => { now = new Date(now.getTime() + minutes * 60_000); };
   async function call(method: "GET" | "POST", path: string, options: { form?: Record<string, string>; cookie?: string; origin?: string } = {}) {
     const headers: Record<string, string> = {};
     if (options.cookie) headers.Cookie = options.cookie;
@@ -19,11 +28,11 @@ function system() {
       headers["Content-Type"] = "application/x-www-form-urlencoded";
     }
     const body = method === "POST" ? new URLSearchParams(options.form ?? {}).toString() : undefined;
-    const reply = await handleErp(new Request(`https://metros.my${path}`, { method, headers, body }), env, NOW);
+    const reply = await handleErp(new Request(`https://metros.my${path}`, { method, headers, body }), env, now);
     return { status: reply.status, location: reply.headers.get("Location"), cookie: reply.headers.get("Set-Cookie")?.split(";")[0], body: await reply.text() };
   }
   const create = (name: string, email: string, key = "setup-key") => call("POST", "/erp/setup", { form: { key, name, email, proof: PROOF } });
-  return { env, call, create };
+  return { env, call, create, mail, later };
 }
 
 test("someone not signed in is sent to log in, from every page", async () => {
@@ -149,7 +158,7 @@ test("a reset with the README's command and a new key keeps the share and tax de
   env.SETUP_KEY = "new-key";
   assert.match((await call("GET", "/erp/setup?key=new-key")).body, /Set a new password/);
   const stranger = await call("POST", "/erp/setup", { form: { key: "new-key", name: "X", email: "x@example.com", proof: OTHER_PROOF } });
-  assert.match(stranger.body, /Use the email you signed up with/);
+  assert.match(stranger.body, /not one of the owners/);
   const back = await call("POST", "/erp/setup", { form: { key: "new-key", name: "Ali", email: "ali@example.com", proof: OTHER_PROOF } });
   assert.equal(back.status, 303);
   const me = (await call("GET", "/erp/me", { cookie: back.cookie })).body;
@@ -179,4 +188,118 @@ test("a bill cannot be deleted, only left out of the sums", async () => {
   assert.doesNotMatch((await call("GET", "/erp", { cookie })).body, /RM 50\.00/);
   await call("POST", "/erp/bills/count", { cookie, form: { id: "1" } });
   assert.match((await call("GET", "/erp", { cookie })).body, /RM 50\.00/);
+});
+
+test("an email that is not an owner's cannot have an account", async () => {
+  const { env, call, create } = system();
+  await create("Ali", "ali@example.com");
+  const third = await create("Third", "third@example.com");
+  assert.equal(third.status, 400);
+  assert.match(third.body, /not one of the owners/);
+  // With the secret missing, nobody can.
+  delete env.OWNER_EMAILS;
+  assert.equal((await create("Abu", "abu@example.com")).status, 400);
+  assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM partners").first<{ n: number }>())!.n, 1);
+  assert.equal((await call("GET", "/erp/login")).status, 200);
+});
+
+/** Ali with an account, and the way to ask for a link and read its token from the email. */
+async function forgetful() {
+  const base = system();
+  const { cookie } = await base.create("Ali", "ali@example.com");
+  const ask = (email = "ali@example.com") => base.call("POST", "/erp/forgot", { form: { email } });
+  const token = () => base.mail.at(-1)!.text.match(/https:\/\/metros\.my\/erp\/reset\?token=([0-9a-f]{64})/)![1];
+  const save = (t: string) => base.call("POST", "/erp/reset", { form: { token: t, proof: OTHER_PROOF } });
+  const logIn = (proof: string) => base.call("POST", "/erp/login", { form: { email: "ali@example.com", proof } });
+  return { ...base, cookie, ask, token, save, logIn };
+}
+
+test("a reset link sets a new password once and signs every device out", async () => {
+  const { env, call, mail, cookie, ask, token, save, logIn } = await forgetful();
+  assert.match((await call("GET", "/erp/login")).body, /href="\/erp\/forgot"/);
+  await ask("Ali@Example.com");
+  assert.deepEqual([mail.length, mail[0].to, mail[0].from], [1, "ali@example.com", "noreply@metros.my"]);
+  const link = token();
+  const stored = await env.DB.prepare("SELECT token_hash FROM password_resets").first<{ token_hash: string }>();
+  assert.notEqual(stored!.token_hash, link);
+  // Opening the link does not use it up.
+  for (let i = 0; i < 2; i++) assert.match((await call("GET", `/erp/reset?token=${link}`)).body, /data-email="ali@example.com"/);
+
+  const done = await save(link);
+  assert.deepEqual([done.status, done.location], [303, "/erp/login?reset=1"]);
+  assert.equal((await call("GET", "/erp", { cookie })).status, 303);
+  assert.equal((await logIn(PROOF)).status, 401);
+  assert.equal((await logIn(OTHER_PROOF)).status, 303);
+  // Used.
+  assert.equal((await save(link)).status, 404);
+  assert.equal((await call("GET", `/erp/reset?token=${link}`)).status, 404);
+});
+
+test("a reset link stops working after 30 minutes, or when a newer one is sent", async () => {
+  const { call, ask, token, save, later, logIn } = await forgetful();
+  await ask();
+  const first = token();
+  later(6);
+  await ask();
+  const second = token();
+  assert.equal((await save(first)).status, 404);
+  later(30);
+  assert.equal((await call("GET", `/erp/reset?token=${second}`)).status, 404);
+  assert.equal((await save(second)).status, 404);
+  assert.equal((await logIn(PROOF)).status, 303);
+});
+
+test("changing the password while signed in ends a link already sent", async () => {
+  const { call, cookie, ask, token, save } = await forgetful();
+  await ask();
+  await call("POST", "/erp/me/password", { cookie, form: { proof: PROOF, newProof: OTHER_PROOF } });
+  assert.equal((await save(token())).status, 404);
+});
+
+test("a new password set with the setup key ends a link already sent", async () => {
+  const { env, call, create, ask, token, save } = await forgetful();
+  await ask();
+  await env.DB.prepare("UPDATE partners SET verifier = ''").run();
+  env.SETUP_KEY = "new-key";
+  assert.equal((await create("Ali", "ali@example.com", "new-key")).status, 303);
+  assert.equal((await save(token())).status, 404);
+  assert.equal((await call("GET", `/erp/reset?token=${token()}`)).status, 404);
+});
+
+test("asking for a link answers the same for any address, and emails only an owner with an account", async () => {
+  const { env, mail, ask } = await forgetful();
+  const known = await ask();
+  const unknown = await ask("nobody@example.com");
+  const noAccountYet = await ask("abu@example.com");
+  assert.match(known.body, /If that email has an account/);
+  for (const reply of [unknown, noAccountYet]) assert.deepEqual([reply.status, reply.body], [known.status, known.body]);
+  // Even a row that got in another way is sent nothing.
+  await env.DB.prepare("INSERT INTO partners (name, email, verifier) VALUES ('X', 'third@example.com', 'x')").run();
+  assert.equal((await ask("third@example.com")).body, known.body);
+  assert.equal(mail.length, 1);
+});
+
+test("asking is limited: one email in 5 minutes, and too many tries are refused", async () => {
+  const { env, mail, ask, later } = await forgetful();
+  await ask();
+  later(4);
+  await ask();
+  assert.equal(mail.length, 1);
+  later(1);
+  await ask();
+  assert.equal(mail.length, 2);
+  env.LOGIN_LIMITER = { limit: async () => ({ success: false }) } as RateLimit;
+  later(10);
+  assert.equal((await ask()).status, 429);
+  assert.equal(mail.length, 2);
+});
+
+test("an email that fails to send gives the same answer and can be asked for again at once", async () => {
+  const { env, mail, ask } = await forgetful();
+  const working = env.EMAIL;
+  env.EMAIL = { send: async () => { throw new Error("down"); } } as unknown as SendEmail;
+  assert.match((await ask()).body, /If that email has an account/);
+  env.EMAIL = working;
+  await ask();
+  assert.equal(mail.length, 1);
 });
