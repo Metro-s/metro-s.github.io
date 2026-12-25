@@ -94,8 +94,9 @@ Free: Cloudflare sends to **verified** addresses at no charge, on the free plan 
 the account that has `metros.my`:
 
 1. Compute → Email Service → Email Sending → **Onboard Domain** → `metros.my`. It adds records for bounces (on
-   `cf-bounce.metros.my`), for signing, and `_dmarc.metros.my` = `p=reject`. `p=reject` means mail from `@metros.my`
-   sent by anything else is refused: change that record first if another service ever sends for the domain.
+   `cf-bounce.metros.my`), for signing, and `_dmarc.metros.my` = `p=reject`. `p=reject` means mail from `@metros.my`, or from
+   any subdomain of it, sent by anything else is refused: change that record first if another service ever sends for
+   the domain or a subdomain.
 2. Compute → Email Service → Email Routing → **Destination Addresses**: add both owners' addresses. Each owner
    presses **Verify email address** in the message they get. Email Routing itself does not need turning on.
 3. `npx wrangler secret put OWNER_EMAILS`, with the same two addresses.
@@ -127,7 +128,8 @@ Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`
      `concat("https://metros.my", http.request.uri.path)`, status 301, keep the query string (the `www` redirect).
 
    Check in a private window that both `https://metros.my/erp` and `https://metros.my/erp/bills` ask for the emailed
-   code. Set `OWNER_EMAILS` (above). Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both
+   code. Set `OWNER_EMAILS` (above), and have both owners turn on Google **2-Step Verification**
+   before they sign up: whoever can read an owner's email can reset that password. Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both
    owners sign up at
    `https://metros.my/erp/setup?key=<SETUP_KEY>` (send the other owner the link privately); then delete the key:
    `npx wrangler secret delete SETUP_KEY`.
@@ -144,6 +146,7 @@ Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`
 9. Only now can the repository be private: on GitHub's free plan that switches GitHub Pages off. A private repository
    on the free plan also has no environments: then keep the token as a repository secret instead (the workflow still
    deploys only from `main`, but a changed workflow on another branch could read it).
+10. Each owner uses **Forgot password?** once, to check that the email arrives (look in spam too).
 
 To go back: remove both custom domains from the `metros` Worker. In Cloudflare DNS add `metros.my` A records
 `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and `www` CNAME `metro-s.github.io`, all

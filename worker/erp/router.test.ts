@@ -256,6 +256,16 @@ test("changing the password while signed in ends a link already sent", async () 
   assert.equal((await save(token())).status, 404);
 });
 
+test("a new password set with the setup key ends a link already sent", async () => {
+  const { env, call, create, ask, token, save } = await forgetful();
+  await ask();
+  await env.DB.prepare("UPDATE partners SET verifier = ''").run();
+  env.SETUP_KEY = "new-key";
+  assert.equal((await create("Ali", "ali@example.com", "new-key")).status, 303);
+  assert.equal((await save(token())).status, 404);
+  assert.equal((await call("GET", `/erp/reset?token=${token()}`)).status, 404);
+});
+
 test("asking for a link answers the same for any address, and emails only an owner with an account", async () => {
   const { env, mail, ask } = await forgetful();
   const known = await ask();

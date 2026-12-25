@@ -19,7 +19,7 @@ const SECURITY = {
   "Cache-Control": "no-store",
   "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   // "no-referrer" would make browsers send "Origin: null" with our own forms.
-  "Referrer-Policy": "same-origin",
+  "Referrer-Policy": "strict-origin",
   "X-Content-Type-Options": "nosniff",
   "X-Robots-Tag": "noindex, nofollow",
 };
@@ -113,6 +113,8 @@ async function setUp(env: Env, request: Request, url: URL, field: Field, now: Da
     ).bind(values.name, values.email, verifier).first<{ id: number }>();
   }
   if (!made) return again("Use the email you signed up with.");
+  // A link emailed before this stops working.
+  await env.DB.prepare("DELETE FROM password_resets WHERE partner_id = ?").bind(made.id).run();
   await env.DB.prepare("INSERT OR IGNORE INTO spent_setup_keys (key_hash) SELECT ? WHERE (SELECT COUNT(*) FROM partners WHERE verifier != '') >= 2")
     .bind(keyHash).run();
   return redirect("/erp", await signIn(env.DB, made.id, now));
