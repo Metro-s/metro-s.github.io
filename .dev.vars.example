@@ -1,0 +1,4 @@
+# Secrets for running the system on your own computer. Copy to .dev.vars (never committed).
+SETUP_KEY=choose-a-long-random-text
+# The same key the app was given (METROS_FEED_KEY):
+# ANANA_FEED_KEY=

@@ -5,3 +5,5 @@ dist
 .taste-skill/cc.txt
 .taste-skill/gate/
 .taste-skill/shots/
+.wrangler
+.dev.vars

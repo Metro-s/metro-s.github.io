@@ -1,6 +1,7 @@
 # Metro's website
 
-The landing page for Metro's, live at **https://metros.my**. Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages.
+The landing page for Metro's, live at **https://metros.my**. Built with [Astro](https://astro.build) as a static site.
+A small Cloudflare Worker (`worker/`) adds the owners' company books at **/erp**.
 
 ## Edit the words
 Metro's own text (the product list, About, Contact, the footer) is in **`src/content/site.ts`**.
@@ -52,8 +53,81 @@ npm run build      # writes the finished site to dist/
 npm run preview    # serves dist/ to check the build
 ```
 
+## Company books (/erp)
+For the two owners: the money the apps receive, the bills, the profit, and the income tax to set aside. It is not the
+per-project ERP hidden by `SHOW_ERP` above.
+
+```bash
+cp .dev.vars.example .dev.vars   # then choose a SETUP_KEY
+npm run erp                      # http://localhost:4321/erp/setup?key=<SETUP_KEY> makes the two accounts
+npm test                         # the sums, signing in and collecting from the apps
+```
+
+- **Money from an app** is collected from `<NAME>_FEED_URL` with the secret `<NAME>_FEED_KEY` (`worker/erp/apps.ts`
+  says what the app must answer). Only anana has this so far; Jual Tanah, PHYLLA and Estro need the same small route.
+  - **Our own income only.** Money held or passed on for someone else is not sent: just Metro's fee.
+  - **Refunds.** After a part refund the app sends the same payment with the amount kept. After a full refund an owner
+    presses **Don't count** on the Money in page: what was already collected is never removed by itself.
+- **Bills** and money no app knows about (client work) are typed in. A bill is never deleted: **Don't count** leaves a
+  wrong one out of the sums.
+- **Tax** is in `worker/erp/tax.ts`: each owner's share on top of their other income. It is an estimate: every bill
+  counts as a cost, and a loss is not set against other income. **The 2027 rates are from the Budget 2027
+  announcement: check them once the law is passed.**
+- **The setup key** stops working for good once both accounts exist. Then remove it:
+  `npx wrangler secret delete SETUP_KEY`.
+- **Forgot a password:** first set a **new** key (`npx wrangler secret put SETUP_KEY`; a used one is refused), then
+  empty that account's password with the command below (the email in small letters). Open
+  `/erp/setup?key=<the new key>` and sign up with the same email. The share and tax details are kept.
+  ```bash
+  npx wrangler d1 execute metros-erp --remote --command "UPDATE partners SET verifier = '' WHERE email = 'you@example.com'; DELETE FROM sessions WHERE partner_id = (SELECT id FROM partners WHERE email = 'you@example.com');"
+  ```
+
 ## Deploy
-Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes `dist/` (Settings → Pages → Source: GitHub Actions).
+Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes it: to Cloudflare if the repository has
+the variable `CLOUDFLARE_DEPLOY` = `true` (only from `main`), otherwise to GitHub Pages.
+
+### Moving from GitHub Pages to Cloudflare (once)
+Needs Node 22.19 or newer. Start from an up-to-date `main` and run `npm install`.
+
+1. `npx wrangler login`, with the Cloudflare account that has the `metros.my` domain.
+2. `npx wrangler d1 create metros-erp` (if it offers to edit `wrangler.jsonc` for you, say no). Put its `database_id`
+   in the entry already in `wrangler.jsonc`, and add `"account_id"` there.
+3. `npm run deploy`, **without** a `SETUP_KEY`, so nobody can make an account yet. Check the `workers.dev` address it
+   prints.
+4. Before the domain points here, put **Cloudflare Access** in front of the books: Zero Trust → Access →
+   Applications → Add → Self-hosted, domain `metros.my`, path `erp`; one policy that allows only the two owners'
+   email addresses; sign-in method **One-time PIN** (Cloudflare emails a code). `/erp` still asks for its own
+   password after that.
+5. Add to `wrangler.jsonc` and `npm run deploy` again. This replaces the domain's records that point to GitHub:
+   `"routes": [{ "pattern": "metros.my", "custom_domain": true }, { "pattern": "www.metros.my", "custom_domain": true }],`
+   `"workers_dev": false, "preview_urls": false` (the other addresses would get around Access).
+   Then, for the `metros.my` domain in Cloudflare:
+   - SSL/TLS → Edge Certificates → **Always Use HTTPS**: on (the `http` redirect).
+   - Rules → Redirect Rules → **Redirect from WWW to root** template: hostname `www.metros.my`, to
+     `concat("https://metros.my", http.request.uri.path)`, status 301, keep the query string (the `www` redirect).
+
+   Check in a private window that both `https://metros.my/erp` and `https://metros.my/erp/bills` ask for the emailed
+   code. Only then run `npx wrangler secret put SETUP_KEY` (a long random text); both owners sign up at
+   `https://metros.my/erp/setup?key=<SETUP_KEY>` (send the other owner the link privately); then delete the key:
+   `npx wrangler secret delete SETUP_KEY`.
+6. In GitHub, under the repository's Settings:
+   - Environments → New environment `production`; deployment branches: **Selected branches**, only `main`. Add the
+     environment secret `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens: "Edit Cloudflare Workers",
+     plus D1 edit). Do not also keep it as a repository secret.
+   - Pages: remove the custom domain.
+7. Commit the `routes` change to `wrangler.jsonc` and merge it into `main` (`metro-review`, then `metro-ship`),
+   **before** the next step.
+8. Last, in GitHub: Secrets and variables → Actions → Variables: `CLOUDFLARE_DEPLOY` = `true`. From then on every push
+   to `main` deploys to Cloudflare. Run the **Deploy** workflow once (Actions → Deploy → Run workflow, on `main`), then
+   check that the `workers.dev` address no longer answers.
+9. Only now can the repository be private: on GitHub's free plan that switches GitHub Pages off. A private repository
+   on the free plan also has no environments: then keep the token as a repository secret instead (the workflow still
+   deploys only from `main`, but a changed workflow on another branch could read it).
+
+To go back: remove both custom domains from the `metros` Worker. In Cloudflare DNS add `metros.my` A records
+`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and `www` CNAME `metro-s.github.io`, all
+"DNS only". Put `metros.my` back under Settings → Pages, delete the `CLOUDFLARE_DEPLOY` variable, turn off the
+redirect rule, and run the deploy workflow again.
 
 ## Still to supply
 | What | Where |
@@ -75,6 +149,10 @@ src/showcase/index.ts  picks the newest live product to show
 src/pages/index.astro  the page
 public/site.css        page styles (theme switch, the anana mock-ups)
 public/theme.js        System / Light / Dark switch, saved on the device
+public/erp-app.*       the /erp pages' styles and password script
+worker/                the Cloudflare Worker, run only for /erp (worker/erp/)
+migrations/            the /erp database tables
+wrangler.jsonc         Cloudflare settings
 brand/                 the logo: brand/metros-logo-2026-11 is the current hand-drawn logo; the rest is the earlier tile kit
 public/logo-light.png  the logo in the nav (logo-dark.png on the dark theme); favicons and app icons sit beside it
 public/assets/         the design system (styles, motion, UI pieces, icons)

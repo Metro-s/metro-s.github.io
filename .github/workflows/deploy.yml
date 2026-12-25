@@ -1,6 +1,8 @@
-# Builds the Astro site and publishes dist/ to GitHub Pages on every push to main.
-# Repo settings: Settings -> Pages -> Source: GitHub Actions.
-name: Deploy to GitHub Pages
+# Publishes the site on every push to main. With the repository variable CLOUDFLARE_DEPLOY = true it goes to
+# Cloudflare (the site and /erp, see wrangler.jsonc), only from main and in the "production" environment, which
+# holds the secret CLOUDFLARE_API_TOKEN (README). Without it, to GitHub Pages as before
+# (Settings -> Pages -> Source: GitHub Actions).
+name: Deploy
 
 on:
   push:
@@ -17,7 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cloudflare:
+    if: vars.CLOUDFLARE_DEPLOY == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
   build:
+    if: vars.CLOUDFLARE_DEPLOY != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
