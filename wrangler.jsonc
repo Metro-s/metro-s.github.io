@@ -2,6 +2,9 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "metros",
+	"routes": [{ "pattern": "metros.my", "custom_domain": true }, { "pattern": "www.metros.my", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": false,
 	"account_id": "d9dade1b92f539a8918811aa6e176c43",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-01",
