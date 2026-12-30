@@ -550,3 +550,7 @@ main > section.section.hc-flow.games { padding: var(--s-7) 0; scroll-margin-top:
   .sc-big { padding: var(--s-3); }
   .sc-big__view img { width: 230%; max-width: none; max-height: none; }
 }
+
+/* a live app's button to its real website, beside the link to its page here */
+.p-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.pp-visit { margin-top: var(--s-5, 24px); }

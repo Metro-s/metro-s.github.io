@@ -13,7 +13,7 @@ export const page = {
 };
 
 export const hero = {
-  pill: "Partner project",
+  pill: "Live now",
   pillMuted: "Built with Heritage.Clo",
   h1: erpText("Heritage.Clo, an online shop with its own ERP", "Heritage.Clo, an online shop with its own shirt designer"),
   lead: erpText("We built Heritage.Clo together with the clothing brand of the same name. Customers shop and design their own shirts on the website, and the team runs orders, stock and the website itself from a private back office.", "We built Heritage.Clo together with the clothing brand of the same name. Customers shop, design their own shirts and follow their orders, on a laptop or a phone."),

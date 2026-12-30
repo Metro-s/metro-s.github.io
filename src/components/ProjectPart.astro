@@ -8,6 +8,7 @@ import Base from "../layouts/Base.astro";
 import type { ProjectContent, PartKey } from "./project";
 import { partPath } from "./project";
 import { SHOW_ERP } from "../content/flags";
+import { products, siteOf } from "../content/site";
 
 interface Props {
   path: string; // the project's overview, e.g. "jual-tanah"
@@ -27,6 +28,8 @@ const tabs: { key: PartKey | "overview"; label: string; href: string }[] = [
 ].filter((t) => t.key !== "erp" || (SHOW_ERP && content.erp));
 const showOther = SHOW_ERP && !!other; // the door to the other part
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+const out = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M3 9l6-6"/><path class="m-arrow__head" d="M4 3h5v5"/></svg>`;
+const visit = siteOf(products.find((p) => p.page === `/${path}`));
 const n = (i: number) => String(i + 1).padStart(2, "0");
 const title = `${name}: ${part === "website" ? "the website" : "the ERP"}, feature by feature · Metro's`;
 const otherShot = otherKey === "website" ? "home" : other?.features[0].shot;
@@ -40,6 +43,7 @@ const otherShot = otherKey === "website" ? "home" : other?.features[0].shot;
       <p class="t-label muted">{name} · {here.label}</p>
       <h1 id="part-h">{here.h2}</h1>
       <p class="t-lead muted pp-head__lead">{here.lead}</p>
+      {visit && <p class="pp-visit"><a class="btn btn--primary" href={visit.href} target="_blank" rel="noopener">{visit.label}<Fragment set:html={out} /></a></p>}
       <ol class="pp-index">
         {here.features.map((f, i) => <li><a href={`#f${i + 1}`}><span class="pp-index__n">{n(i)}</span>{f.title}</a></li>)}
       </ol>
