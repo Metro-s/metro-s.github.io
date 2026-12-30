@@ -20,14 +20,14 @@ Metro's site speaks to four groups, all confirmed by the owner (2026-12-11):
 The site is Metro's company website: it says what Metro's is, shows the apps it has made, and turns interest into contact. Success means a visitor does any of these (all confirmed as goals):
 
 - sends a message (contact form or email);
-- tries a live app (Estro or anana);
+- tries a live app (anana, PHYLLA or Heritage.Clo);
 - leaves trusting that Metro's is a real company that ships working apps.
 
 ## Positioning
 
 All confirmed by the owner:
 
-- **We run our own apps.** Estro and anana are live and Metro's own, so visitors see working products, not only a portfolio.
+- **We run our own apps.** anana and PHYLLA are live and Metro's own, and Heritage.Clo, built with a partner, is live too, so visitors see working products, not only a portfolio. Estro is still in development.
 - **Rent by the month.** A client can rent a system monthly instead of paying a lot up front, or buy it outright.
 - **We look after it.** Metro's hosts, fixes and updates apps after launch.
 - **Malay and English.** The apps and the site work in Bahasa Melayu and English.
@@ -42,7 +42,7 @@ All confirmed by the owner:
 
 - Astro static site, `build.format: "file"`, relative asset paths.
 - All words live in `src/content/site.ts` (English) and `src/content/site.ms.ts` (Malay); layouts should not hard-code copy.
-- Product statuses: `live` (Estro, anana), `delivered` partner project (Heritage.Clo), `demo` working demo (Jual Tanah, PHYLLA). A third, unnamed idea is "in the works".
+- Product statuses: `live` (anana, PHYLLA), `delivered` partner project (Heritage.Clo, labelled Live too), `demo` in development (Estro, Jual Tanah). A live or delivered product with a `url` gets a button to its real website. A third, unnamed idea is "in the works".
 - No prices on the site for client systems: each is priced per client. anana's own public price ("from RM5 for one day") may be stated.
 - Light, dark and system colour themes.
 - The Showcase has a card for each type of website and system a client can buy, with a picture of a sample made for a made-up business with dummy data (pages in `samples/`, pictures in `public/assets/samples/`, retaken with `node samples/photograph.mjs`). Never use screenshots of Metro's own systems there.
@@ -59,7 +59,7 @@ All confirmed by the owner:
 ## Evidence on Hand
 
 - Real screenshots of every product in `public/assets/` (estro-home.webp, `jualtanah/`, `phylla/`, `heritage/`, `anana/`) and product logos (ink and white).
-- Live products: Estro (https://estro.tailbfda78.ts.net/) and anana (https://anana.wedding-card-generator.workers.dev/).
+- Live products: anana (https://anana.metros.my/), PHYLLA (https://phylla.metros.my/) and Heritage.Clo (https://heritageclo.my/).
 - No testimonials, client counts, press coverage or case-study numbers exist. Do not make them up.
 
 ## Product Principles

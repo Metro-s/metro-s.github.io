@@ -22,9 +22,8 @@ export const ui = {
     language: "Language",
     and: "and",
     lockedName: "A new project", // the locked product, inside a sentence
-    live: (n: number) => (n === 1 ? "is in development" : "are in development"),
-    delivered: (n: number) => (n === 1 ? "is built with a partner" : "are built with partners"),
-    demo: (n: number) => (n === 1 ? "is a working demo" : "are working demos"),
+    live: (n: number) => (n === 1 ? "is live" : "are live"),
+    demo: (n: number) => (n === 1 ? "is in development" : "are in development"),
     later: (n: number) => (n === 1 ? "is on the way" : "are on the way"),
   },
   ms: {
@@ -35,9 +34,8 @@ export const ui = {
     language: "Bahasa",
     and: "dan",
     lockedName: "Projek baharu",
-    live: () => "sedang dibangunkan",
-    delivered: () => "dibina bersama rakan kongsi",
-    demo: () => "ialah demo yang berfungsi",
+    live: () => "sudah dilancarkan",
+    demo: () => "sedang dibangunkan",
     later: () => "akan datang",
   },
 };

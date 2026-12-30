@@ -14,8 +14,8 @@ export const page = {
 };
 
 export const hero = {
-  pill: "Our own product",
-  pillMuted: "In development",
+  pill: "Live now",
+  pillMuted: "Our own product",
   h1: erpText("PHYLLA, digital wedding cards with their own ERP", "PHYLLA, premium digital wedding cards"),
   lead: erpText("PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes. The team and its designers run everything from a private ERP.", "PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes."),
   primary: "Build one like this",

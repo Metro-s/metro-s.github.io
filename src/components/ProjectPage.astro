@@ -10,6 +10,7 @@ import OfferSection from "./OfferSection.astro";
 import type { ProjectContent } from "./project";
 import { partPath } from "./project";
 import { SHOW_ERP } from "../content/flags";
+import { products, siteOf } from "../content/site";
 
 interface Props {
   path: string;
@@ -21,6 +22,9 @@ interface Props {
 const { path, name, assets, heroPosition = "top", content } = Astro.props;
 const { page, hero, pack, website, erp, roles, statement } = content;
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+const out = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M3 9l6-6"/><path class="m-arrow__head" d="M4 3h5v5"/></svg>`;
+// Once the project is live, its page opens the real website (src/content/site.ts).
+const visit = siteOf(products.find((p) => p.page === `/${path}`));
 const icons: Record<string, string> = {
   shop: '<path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',
   erp: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M12.5 9h5M12.5 13h5M12.5 17h3"/>',
@@ -47,8 +51,9 @@ const packItems = pack.items.filter((w) => (SHOW_ERP ? !w.noErp : !w.erp));
         <h1 id="hero-h">{hero.h1}</h1>
         <p class="hero__lead">{hero.lead}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href={hero.primaryHref ?? "/#contact-form"}>{hero.primary}<Fragment set:html={arrow} /></a>
-          <a class="btn btn--secondary" href="#parts">{hero.secondary}</a>
+          {visit && <a class="btn btn--primary" href={visit.href} target="_blank" rel="noopener">{visit.label}<Fragment set:html={out} /></a>}
+          <a class={visit ? "btn btn--secondary" : "btn btn--primary"} href={hero.primaryHref ?? "/#contact-form"}>{hero.primary}{!visit && <Fragment set:html={arrow} />}</a>
+          {!visit && <a class="btn btn--secondary" href="#parts">{hero.secondary}</a>}
         </div>
       </div>
       <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label={hero.windowLabel}>
