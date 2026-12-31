@@ -1,4 +1,4 @@
-// Every database query except signing in (auth.ts) and collecting from the apps (apps.ts).
+// Every database query except signing in (auth.ts), collecting from the apps (apps.ts) and clients' documents (charges.ts).
 
 export interface Owner { id: number; name: string; email: string; share_percent: number }
 export interface Money { id: number; source: string; ref: string | null; received_on: string; amount_sen: number; note: string | null; counted: number }
@@ -9,9 +9,15 @@ export async function owners(db: D1Database): Promise<Owner[]> {
   return (await db.prepare("SELECT id, name, email, share_percent FROM partners ORDER BY id").all<Owner>()).results;
 }
 
+/** Money received: from the apps and typed in (money_in), and every receipt that is not cancelled, whose source is 'client'. */
 export async function moneyInYear(db: D1Database, year: number): Promise<Money[]> {
-  return (await db.prepare("SELECT id, source, ref, received_on, amount_sen, note, counted FROM money_in WHERE received_on BETWEEN ? AND ? ORDER BY received_on DESC, id DESC")
-    .bind(`${year}-01-01`, `${year}-12-31`).all<Money>()).results;
+  const [first, last] = [`${year}-01-01`, `${year}-12-31`];
+  return (await db.prepare(
+    `SELECT id, source, ref, received_on, amount_sen, note, counted FROM money_in WHERE received_on BETWEEN ? AND ?
+     UNION ALL
+     SELECT id, 'client', receipt_no, paid_on, total_sen, client_name, 1 FROM charges WHERE paid_on BETWEEN ? AND ? AND cancelled_on IS NULL
+     ORDER BY received_on DESC, id DESC`,
+  ).bind(first, last, first, last).all<Money>()).results;
 }
 
 export async function allBills(db: D1Database): Promise<Bill[]> {

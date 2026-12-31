@@ -22,6 +22,7 @@ export type AppId = (typeof APPS)[number]["id"];
 
 export function sourceName(id: string): string {
   if (id === "metros") return "Metro's (general)";
+  if (id === "client") return "Client receipts";
   if (id === "other") return "Other work";
   return APPS.find((app) => app.id === id)?.name ?? id;
 }
