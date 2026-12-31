@@ -27,7 +27,7 @@ The site is Metro's company website: it says what Metro's is, shows the apps it 
 
 All confirmed by the owner:
 
-- **We run our own apps.** anana and PHYLLA are live and Metro's own, and Heritage.Clo, built with a partner, is live too, so visitors see working products, not only a portfolio. Estro is still in development.
+- **We run our own apps.** anana, PHYLLA and Estro are live and Metro's own, and Heritage.Clo, built with a partner, is live too, so visitors see working products, not only a portfolio.
 - **Rent by the month.** A client can rent a system monthly instead of paying a lot up front, or buy it outright.
 - **We look after it.** Metro's hosts, fixes and updates apps after launch.
 - **Malay and English.** The apps and the site work in Bahasa Melayu and English.
@@ -42,7 +42,7 @@ All confirmed by the owner:
 
 - Astro static site, `build.format: "file"`, relative asset paths.
 - All words live in `src/content/site.ts` (English) and `src/content/site.ms.ts` (Malay); layouts should not hard-code copy.
-- Product statuses: `live` (anana, PHYLLA), `delivered` partner project (Heritage.Clo, labelled Live too), `demo` in development (Estro, Jual Tanah). A live or delivered product with a `url` gets a button to its real website. A third, unnamed idea is "in the works".
+- Product statuses: `live` (anana, PHYLLA, Estro), `delivered` partner project (Heritage.Clo, labelled Live too), `demo` in development (Jual Tanah). A live or delivered product with a `url` gets a button to its real website. A third, unnamed idea is "in the works".
 - No prices on the site for client systems: each is priced per client. anana's own public price ("from RM5 for one day") may be stated.
 - Light, dark and system colour themes.
 - The Showcase has a card for each type of website and system a client can buy, with a picture of a sample made for a made-up business with dummy data (pages in `samples/`, pictures in `public/assets/samples/`, retaken with `node samples/photograph.mjs`). Never use screenshots of Metro's own systems there.

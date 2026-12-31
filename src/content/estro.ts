@@ -1,5 +1,5 @@
 // Estro's page (src/pages/estro.astro), laid out like the other projects' (src/components/ProjectPage.astro),
-// with every feature on /estro-website. Estro is Metro's own vinyl record shop, in development. The
+// with every feature on /estro-website. Estro is Metro's own vinyl record shop, live at estro.metros.my. The
 // screenshots are of the shop itself (its sample records and sample sellers), in public/assets/estro.
 // Estro has an admin behind the shop, but like the other ERPs it stays off the site for now, so there is
 // no erp part here.
@@ -7,16 +7,16 @@
 import type { Feature } from "../components/project";
 
 export const page = {
-  title: "Estro by Metro's: an online vinyl record shop, in development",
+  title: "Estro by Metro's: an online vinyl record shop",
   description:
-    "Estro is Metro's online shop for new and used vinyl records, based in Malaysia, for buyers across Southeast Asia. Members can sell their own records on it too, and Estron, a chat helper, answers questions on every page.",
+    "Estro is Metro's online shop for new and used vinyl records, based in Malaysia, for buyers across Southeast Asia. Members can sell their own records on it too.",
 };
 
 export const hero = {
-  pill: "Our own product",
-  pillMuted: "In development",
+  pill: "Live now",
+  pillMuted: "Our own product",
   h1: "Estro, an online shop for vinyl records",
-  lead: "Estro sells new and used vinyl records from Malaysia to buyers across Southeast Asia. Members can sell their own records on it too, and Estron, a chat helper, answers questions on every page.",
+  lead: "Estro sells new and used vinyl records from Malaysia to buyers across Southeast Asia. Members can sell their own records on it too, and every paid order earns points towards the next one.",
   primary: "Build one like this",
   secondary: "See what's inside",
   windowLabel: "Estro's home page: Sheila Majid's Legenda on red vinyl, at RM 219",
@@ -25,11 +25,11 @@ export const hero = {
 // The three things a business gets, at a glance.
 export const pack = {
   label: "What you get",
-  h2: "A record shop, a market for members, and a helper on every page",
+  h2: "A record shop, a market for members, and points that bring buyers back",
   items: [
-    { icon: "shop", title: "A shop made for records", text: "Records by format and artist, two grades on every used copy, prices in seven currencies and points on every order." },
+    { icon: "shop", title: "A shop made for records", text: "Records by format and artist, two grades on every used copy and prices in seven currencies." },
     { icon: "pin", title: "A market for members", text: "Members apply to sell, list their records once approved, and meet buyers to be paid in cash. The team checks every listing first." },
-    { icon: "chat", title: "Estron, a helper on every page", text: "A chat that answers about the records in stock, shipping, returns, grading, points and selling, from the shop's own facts." },
+    { icon: "heart", title: "Points that bring buyers back", text: "One point for every RM 1 spent, bonus points for signing up and for a friend's first order, and three tiers that earn faster." },
   ],
 };
 
@@ -70,13 +70,13 @@ export const website = {
     },
     {
       title: "Estro Points on every record",
-      text: "One point for every RM 1 spent, added once the order is paid and the return window has closed, and 100 points take RM 5 off. There are bonus points for signing up, a first order and a friend's first order, and three tiers by what a member spends in 12 months.",
+      text: "One point for every RM 1 spent, added once the order is paid and the return window has closed, and 100 points take RM 2 off. There are bonus points for signing up, a first order and a friend's first order, and three tiers by what a member spends in 12 months.",
       gain: "Customers have a reason to come back, and to bring their friends.",
       shot: "points", alt: "Estro Points: bonus points for an account, a first order and a friend's order, and the Listener, Collector and Crate Digger tiers",
     },
     {
       title: "Prices in seven currencies, paid by bank transfer",
-      text: "Each price is set by hand in the buyer's own currency: MYR, SGD, THB, IDR, PHP, VND or BND, never converted at checkout. Buyers pay by bank transfer within 3 days, and an unpaid order cancels itself so the records go back on sale.",
+      text: "Each price is set by hand in the buyer's own currency: MYR, SGD, THB, IDR, PHP, VND or BND, never converted at checkout. Buyers pay by bank transfer within 3 days, and an unpaid order cancels itself so the records go back on sale. Ordering on Estro itself opens soon.",
       gain: "Buyers see a sensible price in their own money, and no record is held by an order nobody pays.",
       shot: "faq", alt: "Questions about buying from Estro: how to pay, bank transfer within 3 days, and which currency",
     },
@@ -99,16 +99,10 @@ export const website = {
       shot: "sell", alt: "Sell your records on Estro: apply, get approved, add a record, and the team checks the listing",
     },
     {
-      title: "Estron, the shop's chat helper",
-      text: "An Ask Estron button on every page opens a chat about the records in stock, shipping, returns, grading, points and selling. It answers only from the shop's own records and policies, shows records as cards with their cover, grade and price, and doesn't keep the chat.",
-      gain: "Customers get answers at any hour. Estron runs on the shop's own computer, so there are no fees.",
-      shot: "estron", alt: "Estron on a phone, answering Any jazz records? with three records: Kind of Blue, Waltz for Debby and Head Hunters", phone: true,
-    },
-    {
       title: "Artists in the crates",
       text: "Every artist with a record in stock, from A to Z, each one linking to their records.",
       gain: "Fans go straight to the artists they follow.",
-      shot: "artists", alt: "Artists in the crates: Fleetwood Mac, Tatsuro Yamashita, Miles Davis, Herbie Hancock, Bill Evans Trio, Sade and Sheila Majid",
+      shot: "artists", alt: "Artists in the crates: Miles Davis, Herbie Hancock, Bill Evans Trio, Sade, Fleetwood Mac, Sheila Majid and Tatsuro Yamashita",
     },
   ] as Feature[],
 };
@@ -116,6 +110,6 @@ export const website = {
 // The closing statement: <strong> marks the words that turn to the accent colour as you scroll.
 export const statement = {
   label: "Why it works",
-  text: "Estro sells its own records and its members' records from one shop. <strong>Every used copy is graded twice</strong>, every member's listing is checked, and Estron answers buyers' questions at any hour.",
+  text: "Estro sells its own records and its members' records from one shop. <strong>Every used copy is graded twice</strong>, every member's listing is checked, and every paid order earns points.",
   cta: "Build one like this",
 };
