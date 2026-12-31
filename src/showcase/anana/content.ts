@@ -56,10 +56,10 @@ export const designs = [
   { name: "Minimalist", sub: "Clean type, neutral colours", tone: 1 },
   { name: "Floral", sub: "Soft pastel flowers", tone: 5 },
   { name: "Luxury", sub: "Dark card, gold accents", tone: 2 },
-  { name: "Traditional", sub: "Malay songket details", tone: 3 },
-  { name: "Traditional Royal", sub: "Royal yellow, bronze songket", tone: 4 },
-  { name: "Traditional Cream", sub: "Cream card, gold songket", tone: 1 },
-  { name: "Modern", sub: "Editorial layout", tone: 3 },
+  { name: "Traditional", sub: "Maroon velvet and a tanjak", tone: 3 },
+  { name: "Eternal Rings", sub: "Two rings of flowers on lilac", tone: 4 },
+  { name: "Love Wreath", sub: "A heart of roses on cream", tone: 1 },
+  { name: "Modern", sub: "Rising sun and pampas grass", tone: 3 },
   { name: "Botanical", sub: "Greenery, earthy colours", tone: 4 },
 ];
 
@@ -83,10 +83,10 @@ export const shots = {
   home: { src: "assets/anana/home.webp", w: 1760, h: 1100, alt: "anana's home page: Your wedding invitation, beautifully online, with three sample cards" },
   editor: { src: "assets/anana/editor.webp", w: 1760, h: 1442, alt: "anana's editor, step 1 Couple and design, with the eight designs and a live preview of the card" },
   details: { src: "assets/anana/details.webp", w: 780, h: 900, alt: "The opened invitation: date, time, venue and the Get Directions button" },
-  designs: { src: "assets/anana/designs.webp", w: 900, h: 767, alt: "The eight designs in anana's editor: Floral, Minimalist, Luxury, Traditional, Traditional Royal, Traditional Cream, Modern and Botanical" },
+  designs: { src: "assets/anana/designs.webp", w: 900, h: 767, alt: "The eight designs in anana's editor: Floral, Minimalist, Luxury, Traditional, Eternal Rings, Love Wreath, Modern and Botanical" },
   cards: [
     { src: "assets/anana/card-en.webp", alt: "The Floral card in English: Wedding Reception, Open invitation" },
-    { src: "assets/anana/card-ms.webp", alt: "The Floral card in Malay: Majlis Perkahwinan, Buka jemputan" },
+    { src: "assets/anana/card-ms.webp", alt: "The Traditional card in Malay: Majlis Perkahwinan, Buka jemputan" },
     { src: "assets/anana/card-id.webp", alt: "The Floral card in Indonesian: Resepsi Pernikahan, Buka undangan" },
   ],
   pricing: { src: "assets/anana/pricing.webp", w: 1100, h: 440, alt: "anana's prices: RM5.00 for 1 day, RM15.00 for 30 days, up to 90 days" },
@@ -99,7 +99,7 @@ export const features = {
   cards: [
     {
       title: "Eight designs for your invitation",
-      text: "Minimalist, Floral, Luxury, three Traditional colours, Modern or Botanical. Each carries your names, date, venue and photos.",
+      text: "Minimalist, Floral, Luxury, Traditional, Eternal Rings, Love Wreath, Modern or Botanical. Each carries your names, date, venue and photos.",
     },
     {
       title: "3 languages: English, Malay and Indonesian",
@@ -118,8 +118,8 @@ export const features = {
     { name: "Minimalist", sub: "Neutral colours, clean type", on: false },
     { name: "Floral", sub: "Soft pastel flowers", on: true },
     { name: "Luxury", sub: "Dark and gold accents", on: false },
-    { name: "Traditional", sub: "Three colours of songket", on: false },
-    { name: "Modern", sub: "Editorial layout", on: false },
+    { name: "Traditional", sub: "Maroon velvet and a tanjak", on: false },
+    { name: "Modern", sub: "Rising sun and pampas grass", on: false },
   ],
   languages: [
     { code: "EN", title: "Wedding Reception" },

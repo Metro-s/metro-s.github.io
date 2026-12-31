@@ -49,7 +49,7 @@ export const website: { label: string; h2: string; lead: string; features: Featu
     },
     {
       title: "Eight designs to choose from",
-      text: "Floral, Minimalist, Luxury, three Traditional colours, Modern and Botanical, each with a short description and its own sample.",
+      text: "Floral, Minimalist, Luxury, Traditional, Eternal Rings, Love Wreath, Modern and Botanical, each with a short description and its own sample.",
       gain: "Every couple finds a style that feels like theirs.",
       shot: "designs-page", alt: "The designs page: Find the style that feels like you, with the Floral, Minimalist and Luxury cards",
     },
