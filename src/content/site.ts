@@ -7,7 +7,7 @@ import { erpText, jualTanahText, SHOW_JUALTANAH } from "./flags";
 export const ANANA_URL = "https://anana.metros.my/";
 export const PHYLLA_URL = "https://phylla.metros.my/";
 export const HERITAGE_URL = "https://heritageclo.my/";
-export const ESTRO_URL = "https://estro.tailbfda78.ts.net/";
+export const ESTRO_URL = "https://estro.metros.my/";
 
 // The form opens the visitor's email app with this address.
 // When you have a Formspree form, put its address in FORM_ENDPOINT (e.g. "https://formspree.io/f/abcd1234").
@@ -18,7 +18,7 @@ export const site = {
   name: "Metro's",
   title: "Metro's: an ICT company that builds web apps, systems and websites, for itself and for others",
   description:
-    jualTanahText(erpText("Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop with its own ERP and our first partner project. Jual Tanah, a land marketplace, is in development.", "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop and our first partner project. Jual Tanah, a land marketplace, is in development."), "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop and our first partner project."),
+    jualTanahText(erpText("Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop with its own ERP and our first partner project. Jual Tanah, a land marketplace, is in development.", "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop and our first partner project. Jual Tanah, a land marketplace, is in development."), "Metro's is an ICT company founded in 2026. We build web apps, systems and websites, our own and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop and our first partner project."),
   url: "https://metros.my/",
 };
 
@@ -85,11 +85,11 @@ const everyProduct: Product[] = [
   {
     id: "estro",
     name: "Estro",
-    status: "demo",
+    status: "live",
     line: "Vinyl record shop",
     text: "An online shop for new and used vinyl records, based in Malaysia, for buyers across Southeast Asia.",
     url: ESTRO_URL,
-    action: "Visit Estro",
+    action: "Visit estro.metros.my",
     link: "See Estro",
     page: "/estro",
   },
@@ -142,7 +142,7 @@ export const hero = {
   pill: "Founded in 2026",
   pillMuted: "An ICT company",
   h1: "We build web apps, systems and websites",
-  lead: jualTanahText(erpText("Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop with its own ERP, the first one we built for someone else. Estro, a vinyl record shop, and Jual Tanah, a land marketplace, are in development.", "Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop, the first one we built for someone else. Estro, a vinyl record shop, and Jual Tanah, a land marketplace, are in development."), "Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Two of our own apps are live: anana, a wedding card generator, and PHYLLA, digital wedding invitations. So is Heritage.Clo, an online clothing shop, the first one we built for someone else. Estro, a vinyl record shop, is in development, and a new project is coming soon."),
+  lead: jualTanahText(erpText("Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop with its own ERP, the first one we built for someone else. Jual Tanah, a land marketplace, is in development.", "Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop, the first one we built for someone else. Jual Tanah, a land marketplace, is in development."), "Metro's is an ICT company founded in 2026. We build for ourselves and for other businesses. Three of our own apps are live: anana, a wedding card generator, PHYLLA, digital wedding invitations, and Estro, a vinyl record shop. So is Heritage.Clo, an online clothing shop, the first one we built for someone else. A new project is coming soon."),
   primary: "See our products",
   secondary: "Get in touch",
   windowLabel: "The Metro's logo, drawn by hand, on a painted green landscape",
@@ -150,9 +150,9 @@ export const hero = {
 
 export const productsSection = {
   title: jualTanahText("Products from Metro's: anana, PHYLLA, Heritage.Clo, Estro and Jual Tanah", "Products from Metro's: anana, PHYLLA, Heritage.Clo, Estro and a new project"),
-  description: jualTanahText(erpText("Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, and Heritage.Clo, a clothing shop with its own ERP built with a partner, are live. Estro, a vinyl record shop, and Jual Tanah, a land marketplace, are in development.", "Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, and Heritage.Clo, a clothing shop built with a partner, are live. Estro, a vinyl record shop, and Jual Tanah, a land marketplace, are in development."), "Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, and Heritage.Clo, a clothing shop built with a partner, are live. Estro, a vinyl record shop, is in development, and a new project is coming soon."),
+  description: jualTanahText(erpText("Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop with its own ERP built with a partner, are live. Jual Tanah, a land marketplace, is in development.", "Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop built with a partner, are live. Jual Tanah, a land marketplace, is in development."), "Everything Metro's has built so far. anana, a wedding card generator, PHYLLA, digital wedding invitations, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop built with a partner, are live. A new project is coming soon."),
   h1: "Apps from Metro's, one problem each",
-  lead: jualTanahText(erpText("anana, a wedding card generator, PHYLLA, digital wedding invitations with their own ERP, and Heritage.Clo, a clothing shop with its own ERP that we built with a partner, are live. Estro, a vinyl record shop, and Jual Tanah, a land marketplace with its own ERP, are in development. We can build one like any of them for your business, to buy or to rent by the month.", "anana, a wedding card generator, PHYLLA, digital wedding invitations, and Heritage.Clo, a clothing shop we built with a partner, are live. Estro, a vinyl record shop, and Jual Tanah, a land marketplace, are in development. We can build one like any of them for your business, to buy or to rent by the month."), "anana, a wedding card generator, PHYLLA, digital wedding invitations, and Heritage.Clo, a clothing shop we built with a partner, are live. Estro, a vinyl record shop, is in development, and a new project is coming soon. We can build one like any of them for your business, to buy or to rent by the month."),
+  lead: jualTanahText(erpText("anana, a wedding card generator, PHYLLA, digital wedding invitations with their own ERP, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop with its own ERP that we built with a partner, are live. Jual Tanah, a land marketplace with its own ERP, is in development. We can build one like any of them for your business, to buy or to rent by the month.", "anana, a wedding card generator, PHYLLA, digital wedding invitations, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop we built with a partner, are live. Jual Tanah, a land marketplace, is in development. We can build one like any of them for your business, to buy or to rent by the month."), "anana, a wedding card generator, PHYLLA, digital wedding invitations, Estro, a vinyl record shop, and Heritage.Clo, a clothing shop we built with a partner, are live. A new project is coming soon. We can build one like any of them for your business, to buy or to rent by the month."),
   // what each app's picture shows, read out by screen readers (the words in quotes are the site's own)
   pictures: {
     anana: "anana's home page: Your wedding invitation, beautifully online",
@@ -171,7 +171,7 @@ export const about = {
   statement:
     "Metro's started in 2026. We build web apps, systems and websites for ourselves and <strong>for other businesses</strong>, and we keep them running after launch. anana was our first app, and Heritage.Clo was the first one we built for someone else.",
   work: [
-    { icon: "apps", title: "Our own apps", text: jualTanahText("We build our own apps, each one for a single problem. anana and PHYLLA are live, and Estro and Jual Tanah are in development.", "We build our own apps, each one for a single problem. anana and PHYLLA are live, Estro is in development, and a new project is coming soon.") },
+    { icon: "apps", title: "Our own apps", text: jualTanahText("We build our own apps, each one for a single problem. anana, PHYLLA and Estro are live, and Jual Tanah is in development.", "We build our own apps, each one for a single problem. anana, PHYLLA and Estro are live, and a new project is coming soon.") },
     { icon: "client", title: "Work for other businesses", text: erpText("We build websites, web apps and systems, ERPs included, for clients and partners, to buy outright or rent by the month. Heritage.Clo, a clothing shop with its own ERP, was the first.", "We build websites, web apps and systems for clients and partners, to buy outright or rent by the month. Heritage.Clo, a clothing shop, was the first.") },
     { icon: "run", title: "Running the apps we launch", text: "After launch we host our apps, fix what breaks and keep them up to date." },
   ],
