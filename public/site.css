@@ -201,7 +201,7 @@ footer.footer--statement { padding-top: var(--s-8); }
 .work__item h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
 .work__item p { margin: 0; max-width: 36ch; }
 .footer__soon { color: var(--muted); }
-@media (min-width: 640px) and (max-width: 1023px) { .work__item { grid-column: auto / span 4; } .work__item h3 { font-size: 18px; } }
+@media (min-width: 640px) and (max-width: 1023px) { .work__item { grid-column: auto / span 4; } .work__item--four { grid-column: auto / span 6; } .work__item h3 { font-size: 18px; } }
 @media (max-width: 639px) {
   #about > .wrap.about { gap: var(--s-7); }
   .work { row-gap: var(--s-5); }
