@@ -56,10 +56,10 @@ const words: Record<string, Pick<Product, "line" | "text"> & Partial<Pick<Produc
     link: "Lihat isinya",
   },
   phylla: {
-    line: erpText("Kad jemputan kahwin dan ERP", "Kad jemputan kahwin"),
+    line: erpText("Kad jemputan kahwin dan ERP", "Kad kahwin dan buku tetamu"),
     text: erpText(
-      "Kad jemputan kahwin digital premium: pasangan memilih reka bentuk dan berkongsi satu pautan, tetamu RSVP dan meninggalkan ucapan, dan ERP menguruskan reka bentuk, pereka dan pesanan.",
-      "Kad jemputan kahwin digital premium: pasangan memilih reka bentuk dan berkongsi satu pautan, dan tetamu RSVP serta meninggalkan ucapan.",
+      "Kad jemputan kahwin digital dan buku tetamu langsung: pasangan memilih reka bentuk dan berkongsi satu pautan, tetamu RSVP dan meninggalkan ucapan, dan ERP menguruskan reka bentuk, pereka dan pesanan.",
+      "Kad jemputan kahwin digital dan buku tetamu langsung: pasangan memilih reka bentuk dan berkongsi satu pautan, tetamu RSVP dan meninggalkan ucapan, dan gambar mereka muncul pada skrin majlis.",
     ),
     action: "Lawati phylla.metros.my",
     link: "Lihat isinya",

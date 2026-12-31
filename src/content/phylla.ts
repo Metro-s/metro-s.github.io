@@ -8,28 +8,29 @@ import type { Feature } from "../components/project";
 import { erpText } from "./flags";
 
 export const page = {
-  title: erpText("PHYLLA by Metro's: premium digital wedding invitations, with their own ERP", "PHYLLA by Metro's: premium digital wedding invitations"),
+  title: erpText("PHYLLA by Metro's: digital wedding invitations and live guestbooks, with their own ERP", "PHYLLA by Metro's: digital wedding invitations and live guestbooks"),
   description:
-    erpText("PHYLLA is Metro's platform for premium digital wedding invitations: couples pick a design, fill in their day and share one link, guests RSVP and leave wishes, and the team runs designs, orders, designers and royalties from a private ERP.", "PHYLLA is Metro's platform for premium digital wedding invitations: couples pick a design, fill in their day and share one link, and guests open it, RSVP and leave their wishes."),
+    erpText("PHYLLA is Metro's platform for digital wedding invitations and live guestbooks: couples pick a design and share one link, guests RSVP and leave wishes, and the team runs designs, orders, designers and royalties from a private ERP.", "PHYLLA is Metro's platform for digital wedding invitations and live guestbooks: couples pick a design and share one link, guests RSVP and leave wishes, and on the day their photos appear on the venue screen."),
 };
 
 export const hero = {
   pill: "Live now",
   pillMuted: "Our own product",
-  h1: erpText("PHYLLA, digital wedding cards with their own ERP", "PHYLLA, premium digital wedding cards"),
-  lead: erpText("PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes. The team and its designers run everything from a private ERP.", "PHYLLA sells premium digital wedding invitations. Couples pick a design, fill in their day and send one link, and guests open it, RSVP and leave their wishes."),
+  h1: erpText("PHYLLA, wedding cards and guestbooks with their own ERP", "PHYLLA, wedding cards and a live guestbook"),
+  lead: erpText("PHYLLA sells digital wedding invitations and live guestbooks. Couples pick a design and send one link, and on the day guests add photos and wishes that appear on the venue screen. The team and its designers run everything from a private ERP.", "PHYLLA sells digital wedding invitations and live guestbooks. Couples pick a design and send one link, and on the day guests add photos and wishes from their phones that appear on the venue screen."),
   primary: "Build one like this",
   secondary: "See what's inside",
-  windowLabel: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses",
+  windowLabel: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with three card designs",
 };
 
 // The three things a business gets, at a glance.
 export const pack = {
   label: "What you get",
-  h2: erpText("A shop, the invitations, and an ERP behind both", "A shop, and invitations guests remember"),
+  h2: erpText("A shop, the invitations, and an ERP behind both", "A shop, invitations and a guestbook for the day"),
   items: [
     { icon: "shop", title: "A website couples buy from", text: "Designs to browse, live samples, packages and checkout, then an editor for their own invitation. In Malay and English." },
     { icon: "heart", title: "Invitations guests remember", text: "A cover that opens, the couple, the events, a countdown, RSVP and wishes, on one link made for phones." },
+    { icon: "camera", title: "A live guestbook", text: "Guests scan a QR code, add a photo and a wish from their phone, and watch it appear on the venue screen." },
     { erp: true, icon: "erp", title: "An ERP your team runs it from", text: "Designs, invitations, orders, prices, designers and their royalties, the website's colours and every setting, behind one login." },
     { noErp: true, icon: "pen", title: "An editor for the couple", text: "Couples fill in their names, events, story and gallery, choose their address, and share a link with each guest's name." },
   ],
@@ -38,31 +39,31 @@ export const pack = {
 export const website = {
   label: "For couples and their guests",
   h2: "The website couples and guests see",
-  lead: "Where couples choose and make their invitation, and where their guests open it, RSVP and leave their wishes.",
+  lead: "Where couples choose and make their invitation and guestbook, and where their guests open the card, RSVP and share their photos and wishes.",
   features: [
     {
       title: "A home page with its own style",
-      text: "An editorial home page with roses drawn in the site's own colours, three simple steps, and a switch between Malay and English that remembers the visitor's choice.",
+      text: "An editorial home page with real designs fanned beside the headline, three simple steps, and a switch between Malay and English that remembers the visitor's choice.",
       gain: "Couples see a premium product from the first screen, and buy in the language they're comfortable in.",
-      shot: "home", alt: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with a branch of roses",
+      shot: "home", alt: "PHYLLA's home page: Jemputan yang seistimewa hari bahagia anda, with three card designs",
     },
     {
       title: "A catalogue of designs",
-      text: "Every design with its own preview, filtered by category and style: floral, botanical, elegant, minimal, romantic and more.",
+      text: "Thirty designs about the wedding itself, from flowers and birds to love and manifesting, each shown as it really looks, with search and filters.",
       gain: "Couples find a design that feels like them in a minute.",
-      shot: "themes", alt: "Pick your design: category and style filters above design previews",
+      shot: "themes", alt: "Pick your design: a search and filter bar above four of the thirty designs",
     },
     {
       title: "Designs, packages and add-ons",
       text: "Each design shows its price, the packages for how long the invitation stays online, and add-ons such as background music and help filling it in.",
       gain: "Couples choose what they need, and the extras add to every order.",
-      shot: "theme", alt: "The Seri Bayu design at RM 129, with packages for three, six and twelve months online",
+      shot: "theme", alt: "The Orkid design at RM 129, with packages for three, six and twelve months online",
     },
     {
       title: "A live sample of every design",
       text: "Couples open any design as a working invitation before they pay, moving flowers and all.",
       gain: "Couples know exactly what they're buying, so they buy with confidence.",
-      shot: "sample", alt: "The Seri Bayu sample on a phone: roses and leaves around a gold arch with Hana & Irfan", phone: true,
+      shot: "sample", alt: "The Orkid sample on a phone: white orchids beside a gold frame with Hana & Irfan", phone: true,
     },
     {
       title: "A cover with each guest's name",
@@ -74,7 +75,7 @@ export const website = {
       title: "The day, the place and a countdown",
       text: "Each event with its date, time and place, a link to the map, and a countdown to the day. Couples choose which sections to show.",
       gain: "Guests know where to go and when, and the couple answers fewer questions.",
-      shot: "events", alt: "The events and countdown on a phone: Akad Nikah on 20 March 2027 at the mosque, and the days left", phone: true,
+      shot: "events", alt: "The events and countdown on a phone: the reception on 20 March 2027 at Dewan Seri Kenanga, and the days left", phone: true,
     },
     {
       title: "RSVP in one tap",
@@ -89,10 +90,40 @@ export const website = {
       shot: "wishes", alt: "Wishes from guests on a phone, under a form to write one", phone: true,
     },
     {
+      title: "A live guestbook on every phone",
+      text: "Guests scan a QR code, with no app and no account, then add a photo, write a wish and sign it.",
+      gain: "The couple keeps every guest's photo and words, not only what fits in a paper book.",
+      shot: "gb-guest", alt: "The guestbook on a guest's phone: Aisyah & Hakim's welcome page with buttons to add a card and see all cards", phone: true,
+    },
+    {
+      title: "Their cards on the venue screen",
+      text: "Each new card appears on the screen at the venue, beside a QR code for the next guest. The couple can approve cards first.",
+      gain: "The reception has something everyone watches, and more guests join in.",
+      shot: "gb-wall", alt: "The venue screen: a guest's photo card with a congratulation, Aisyah & Hakim's names and a QR code to add one",
+    },
+    {
+      title: "Voice wishes and a memory book",
+      text: "Guests can record a voice message too. Afterwards the couple flips through a memory book, saves it as a PDF or downloads everything.",
+      gain: "The day can be seen and heard again, and shared with family.",
+      shot: "gb-book", alt: "The memory book on a phone: two photo cards on a page, one with a voice message to play", phone: true,
+    },
+    {
+      title: "A guestbook in their own design",
+      text: "38 ready-made designs. Couples change the words, colours and pictures with a live preview, and print QR cards for the tables.",
+      gain: "The guestbook matches the wedding, with no designer needed.",
+      shot: "gb-design", alt: "Designing the guestbook: a choice of designs beside a live preview of the welcome page",
+    },
+    {
+      title: "Videos for the venue screen",
+      text: "Couples turn their names, initials and date into a short moving video, and record it up to 4K in the browser.",
+      gain: "A personal opening for the big screen, without hiring a video editor.",
+      shot: "gb-video", alt: "The screen video maker: Aisyah & Hakim's initials, names and date over falling petals, with recording options",
+    },
+    {
       title: "An editor for the couple",
       text: "Couples fill in their names, events, story, gallery and gift details, choose the address and publish. They share links with each guest's name, by copying them or straight to WhatsApp.",
       gain: "Couples do it themselves in an evening, and your team doesn't have to.",
-      shot: "editor", alt: "The couple's editor: a share box for a guest's name with Copy and WhatsApp, and the sections to show",
+      shot: "editor", alt: "The couple's editor: a share box with the guest's name, the WhatsApp message and the link, above the live guestbook",
     },
     {
       title: "Music and the guest list",
