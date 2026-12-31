@@ -7,7 +7,7 @@ export interface Env {
   SETUP_KEY?: string;
   /** The only addresses that may have an account, comma separated. A secret, so they stay out of the repo. */
   OWNER_EMAILS?: string;
-  /** Cloudflare's send_email binding, for the reset link. */
+  /** Cloudflare's send_email binding, for the reset link and for invoices and receipts. */
   EMAIL?: SendEmail;
   // One address and one key per app. An app without both is "not connected".
   ANANA_FEED_URL?: string;

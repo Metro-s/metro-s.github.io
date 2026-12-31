@@ -3,38 +3,20 @@ import type { Env } from "../env.ts";
 import { APPS, appStatuses, collect, collectIfStale, feedOf } from "./apps.ts";
 import { changePassword, isProof, passwordMatches, sameText, sha256, signedIn, signedOutCookie, signIn, signOut } from "./auth.ts";
 import { yearTotals } from "./books.ts";
+import { waitingCharges } from "./charges.ts";
 import {
   addBill, addOtherMoney, allBills, deleteOtherMoney, moneyInYear, owners, saveTaxDetails, stopBill, taxDetails, toggleBillCounted, toggleCounted,
 } from "./data.ts";
 import type { Bill } from "./data.ts";
 import { isDate, malaysiaToday, parseAmount } from "./format.ts";
-import type { Html } from "./html.ts";
+import { redirect, respond } from "./http.ts";
+import type { Field } from "./http.ts";
 import { isOwnerEmail, resetOwner, sendResetLink, useReset } from "./reset.ts";
+import { handleSales } from "./sales.ts";
 import { ownerTax, taxRules } from "./tax.ts";
 import { billsPage, deadLinkPage, forgotPage, loginPage, mePage, message, moneyPage, overviewPage, resetPage, setupPage } from "./views.ts";
 
 const FIRST_YEAR = 2026;
-
-const SECURITY = {
-  "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
-  // "no-referrer" would make browsers send "Origin: null" with our own forms.
-  "Referrer-Policy": "strict-origin",
-  "X-Content-Type-Options": "nosniff",
-  "X-Robots-Tag": "noindex, nofollow",
-};
-
-function respond(body: Html, status = 200): Response {
-  return new Response(body.text, { status, headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
-}
-
-function redirect(location: string, setCookie?: string): Response {
-  const headers = new Headers({ ...SECURITY, Location: location });
-  if (setCookie) headers.set("Set-Cookie", setCookie);
-  return new Response(null, { status: 303, headers });
-}
-
-type Field = (name: string) => string;
 
 /** Slows down guessing: by address and by email. */
 async function tooMany(env: Env, request: Request, email: string): Promise<boolean> {
@@ -147,10 +129,15 @@ export async function handleErp(request: Request, env: Env, now = new Date(), wa
   const year = years.includes(asked) ? asked : years[years.length - 1];
   const id = Number(field("id"));
 
+  const sales = await handleSales({ env, url, now, today, owner, post, path, field, form });
+  if (sales) return sales;
+
   switch (`${post ? "POST" : "GET"} ${path}`) {
     case "GET /erp": {
       await collectIfStale(env, now);
-      const [everyone, money, bills, statuses] = await Promise.all([owners(env.DB), moneyInYear(env.DB, year), allBills(env.DB), appStatuses(env.DB)]);
+      const [everyone, money, bills, statuses, waiting] = await Promise.all([
+        owners(env.DB), moneyInYear(env.DB, year), allBills(env.DB), appStatuses(env.DB), waitingCharges(env.DB),
+      ]);
       const totals = yearTotals(money, bills, year, today);
       const rules = taxRules(year);
       const rows = await Promise.all(everyone.map(async (person) => {
@@ -159,7 +146,7 @@ export async function handleErp(request: Request, env: Env, now = new Date(), wa
         return { id: person.id, name: person.name, sharePercent: person.share_percent, tax: ownerTax(totals.profit, figures, rules), hasDetails: !!details };
       }));
       const connected = new Set<string>(APPS.filter((app) => feedOf(env, app.id)).map((app) => app.id));
-      return respond(overviewPage({ owner, year, years, today, totals, rules, rows, statuses, connected }));
+      return respond(overviewPage({ owner, year, years, today, totals, rules, rows, statuses, connected, waiting }));
     }
 
     case "POST /erp/refresh":

@@ -54,13 +54,13 @@ npm run preview    # serves dist/ to check the build
 ```
 
 ## Company books (/erp)
-For the two owners: the money the apps receive, the bills, the profit, and the income tax to set aside. It is not the
-per-project ERP hidden by `SHOW_ERP` above.
+For the two owners: clients and their invoices and receipts, the money the apps receive, the bills, the profit, and the
+income tax to set aside. It is not the per-project ERP hidden by `SHOW_ERP` above.
 
 ```bash
 cp .dev.vars.example .dev.vars   # then choose a SETUP_KEY, and add OWNER_EMAILS="a@example.com,b@example.com"
 npm run erp                      # http://localhost:4321/erp/setup?key=<SETUP_KEY> makes the two accounts
-npm test                         # the sums, signing in and collecting from the apps
+npm test                         # the sums, signing in, invoices and receipts, collecting from the apps
 ```
 
 - **Who may have an account:** only the addresses in the secret `OWNER_EMAILS` (comma separated), so they are never in
@@ -71,8 +71,15 @@ npm test                         # the sums, signing in and collecting from the 
   - **Our own income only.** Money held or passed on for someone else is not sent: just Metro's fee.
   - **Refunds.** After a part refund the app sends the same payment with the amount kept. After a full refund an owner
     presses **Don't count** on the Money in page: what was already collected is never removed by itself.
-- **Bills** and money no app knows about (client work) are typed in. A bill is never deleted: **Don't count** leaves a
-  wrong one out of the sums.
+- **Clients** (`worker/erp/charges.ts`): **Generate invoice** asks a client to pay; **Mark paid** turns it into a
+  receipt. **Generate receipt** is for money already paid. Each can be downloaded as a PDF (`worker/erp/pdf.ts`) or
+  emailed to the client. A receipt counts as money in by itself, so don't type it in as well.
+  - Nothing issued is edited or deleted: **Cancel** keeps it on record and takes a receipt's money out of the sums.
+  - Put the bank account and address under **Company details**: invoices say where to pay from there.
+  - **Emailing clients needs the Workers Paid plan** (US$5 a month). On the free plan Cloudflare only sends to verified
+    addresses, and the page says so; downloading the PDF still works.
+- **Bills** and money that neither an app nor a receipt knows about are typed in. A bill is never deleted:
+  **Don't count** leaves a wrong one out of the sums.
 - **Tax** is in `worker/erp/tax.ts`: each owner's share on top of their other income. It is an estimate: every bill
   counts as a cost, and a loss is not set against other income. **The 2027 rates are from the Budget 2027
   announcement: check them once the law is passed.**
@@ -89,8 +96,9 @@ npm test                         # the sums, signing in and collecting from the 
   npx wrangler d1 execute metros-erp --remote --command "UPDATE partners SET verifier = '' WHERE email = 'you@example.com'; DELETE FROM sessions WHERE partner_id = (SELECT id FROM partners WHERE email = 'you@example.com');"
   ```
 
-### Sending email (once, for Forgot password)
-Free: Cloudflare sends to **verified** addresses at no charge, on the free plan too. In the Cloudflare dashboard, with
+### Sending email (once, for Forgot password, invoices and receipts)
+Free for the owners: Cloudflare sends to **verified** addresses at no charge, on the free plan too. Sending to anyone
+else (clients) needs the Workers Paid plan. In the Cloudflare dashboard, with
 the account that has `metros.my`:
 
 1. Compute → Email Service → Email Sending → **Onboard Domain** → `metros.my`. It adds records for bounces (on
