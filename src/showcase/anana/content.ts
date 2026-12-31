@@ -25,8 +25,8 @@ export const hero = {
 export const sample = {
   couple: "Adam & Hawa",
   event: "Wedding Reception",
-  dateLong: "Saturday, 12 December 2026",
-  dateShort: "12 · 12 · 2026",
+  dateLong: "Sunday, 12 December 2027",
+  dateShort: "12 · 12 · 2027",
   time: "11:00 to 16:00",
   venue: "Dewan Seri Kenanga",
   town: "Kuala Lumpur",
@@ -37,7 +37,7 @@ export const sample = {
 // The editor's six steps, as anana names them, in the hero's list.
 export const steps = [
   { initials: "1", name: "Couple & design", detail: "Floral", tone: 1, age: "Done" },
-  { initials: "2", name: "Wedding details", detail: "12 December 2026, 11:00", tone: 3, age: "Done" },
+  { initials: "2", name: "Wedding details", detail: "12 December 2027, 11:00", tone: 3, age: "Done" },
   { initials: "3", name: "Venue", detail: "Dewan Seri Kenanga", tone: 4, age: "Done" },
   { initials: "4", name: "Photos", detail: "Up to seven photos", tone: 2, age: "Done" },
 ];
@@ -128,7 +128,7 @@ export const features = {
   ],
   calendar: {
     month: "December",
-    year: "2026",
+    year: "2027",
     range: "Dec 1 – 14",
     events: [
       { day: "1", title: "Invitation opens", sub: "Guests can open the link from 00:00" },
