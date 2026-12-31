@@ -57,7 +57,7 @@ export const website: { label: string; h2: string; lead: string; features: Featu
       title: "A live sample of every design",
       text: "Any design opens as a sample invitation on a phone, with example names, before the couple pays anything.",
       gain: "Couples see exactly what their guests will see.",
-      shot: "card-cover", alt: "The Floral sample on a phone: Wedding Reception, Adam & Hawa, 12 December 2026, Open invitation", phone: true,
+      shot: "card-cover", alt: "The Floral sample on a phone: Wedding Reception, Adam & Hawa, 12 December 2027, Open invitation", phone: true,
     },
     {
       title: "An editor with a live preview",
