@@ -92,13 +92,21 @@ document.addEventListener("click", (event) => {
   if (remove) {
     const line = remove.closest("[data-line]");
     if (body.children.length > 1) line.remove();
-    else line.querySelectorAll("input").forEach((input) => (input.value = ""));
+    else line.querySelectorAll("input, select").forEach((input) => (input.value = ""));
   }
   addUp(form);
 });
 
 document.addEventListener("input", (event) => {
   const form = event.target.closest("form[data-lines]");
-  if (form) addUp(form);
+  if (!form) return;
+  if (event.target.closest("[data-lines-body], textarea")) form.dataset.typed = "1";
+  addUp(form);
+});
+
+// Choosing who is paying fills in their monthly fee, unless something has been typed already.
+document.addEventListener("change", (event) => {
+  const pick = event.target.closest("select[data-client-pick]");
+  if (pick && pick.value && !pick.form.dataset.typed) location.assign(`/erp/receipts/new?client=${encodeURIComponent(pick.value)}`);
 });
 document.querySelectorAll("form[data-lines]").forEach(addUp);

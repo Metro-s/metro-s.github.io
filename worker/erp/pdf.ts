@@ -1,6 +1,6 @@
 // An invoice or receipt as a PDF (A4). Written by hand, with no library: it is only text, a few lines and the logo,
 // and the Worker's free plan allows very little work for one request.
-import { kindOf, numberOf } from "./charges.ts";
+import { kindOf, numberOf, replacedWords } from "./charges.ts";
 import type { Charge, Company } from "./charges.ts";
 import { niceDate, rm } from "./format.ts";
 import { LOGO_HEIGHT, LOGO_JPEG, LOGO_WIDTH } from "./logo.ts";
@@ -175,6 +175,10 @@ export function documentPdf(charge: Charge, company: Company): Uint8Array {
   y += 28;
   text(PRICE, y, receipt ? "TOTAL PAID" : "AMOUNT DUE", { size: 10, bold: true, right: true });
   text(AMOUNT, y, rm(charge.total_sen), { size: 16, bold: true, right: true });
+  if (charge.replaces) {
+    y += 8;
+    write([`Replaces ${replacedWords(charge)}.`], 16);
+  }
 
   if (receipt) {
     y += 8;

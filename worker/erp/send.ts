@@ -1,6 +1,6 @@
 // Emailing an invoice or receipt to the client, with the PDF attached (Cloudflare's send_email binding).
 import type { Env } from "../env.ts";
-import { dropEmail, kindOf, numberOf, startEmail } from "./charges.ts";
+import { dropEmail, kindOf, numberOf, replacedWords, startEmail } from "./charges.ts";
 import type { Charge, Company } from "./charges.ts";
 import { rm } from "./format.ts";
 import { documentPdf } from "./pdf.ts";
@@ -29,9 +29,10 @@ export function emailWords(charge: Charge, company: Company): { subject: string;
   const number = numberOf(charge);
   const total = rm(charge.total_sen);
   const bank = [company.bank_name, company.bank_holder, company.bank_account].filter(Boolean).join("\n");
+  const replaces = charge.replaces ? ` It replaces ${replacedWords(charge)}.` : "";
   const body = receipt
-    ? `Thank you for your payment of ${total}. Your receipt ${number} is attached.`
-    : `Please find invoice ${number} for ${total} attached.\n\n${bank ? `How to pay:\n${bank}\n` : ""}Please use ${number} as the payment reference.`;
+    ? `Thank you for your payment of ${total}. Your receipt ${number} is attached.${replaces}`
+    : `Please find invoice ${number} for ${total} attached.${replaces}\n\n${bank ? `How to pay:\n${bank}\n` : ""}Please use ${number} as the payment reference.`;
   const signed = [company.name, company.email, company.phone].filter(Boolean).join("\n");
   return {
     subject: `${receipt ? "Receipt" : "Invoice"} ${number} from ${company.name}${receipt ? "" : ` (${total})`}`,

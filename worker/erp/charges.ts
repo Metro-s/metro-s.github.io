@@ -1,13 +1,24 @@
 // Clients and what they are charged. A charge is an invoice (asking to be paid), a receipt (paid), or an invoice
 // that became a receipt. Nothing issued is edited or deleted: a wrong one is cancelled. Money is in sen.
-import { parseAmount } from "./format.ts";
+import { isMonth, parseAmount } from "./format.ts";
+import { FIRST_MONTH, LAST_MONTH, MAX_MONTHS, span } from "./monthly.ts";
 
-export interface Client { id: number; name: string; email: string; phone: string; address: string; note: string }
-export interface ClientRow extends Client { paid_sen: number; waiting_sen: number }
-export interface Item { description: string; qty: number; unitSen: number }
+export interface Client {
+  id: number; name: string; email: string; phone: string; address: string; note: string;
+  /** 0 when there is no monthly fee. */
+  monthly_sen: number; monthly_what: string; monthly_from: string;
+}
+export interface ClientRow extends Client { paid_sen: number }
+export interface Item {
+  description: string; qty: number; unitSen: number;
+  /** For a monthly fee: the first month it covers (qty is how many), and what it is for without the months. */
+  month?: string; what?: string;
+}
 export interface Charge {
   id: number; client_id: number; client_name: string; client_address: string; items: Item[]; total_sen: number; note: string;
   issued_on: string; invoice_no: string | null; receipt_no: string | null; paid_on: string | null; method: string; cancelled_on: string | null;
+  /** The document that took over this unpaid one's months, and the invoices this one took over. */
+  replaced_by: number | null; replaced_by_no: string | null; replaces: string | null;
 }
 export interface Company {
   name: string; reg_no: string; address: string; email: string; phone: string; bank_name: string; bank_holder: string; bank_account: string;
@@ -20,21 +31,30 @@ export const METHODS = ["Bank transfer", "DuitNow / QR", "Cash", "Card", "Cheque
 /** Once paid, it is a receipt. */
 export const kindOf = (charge: Charge): Kind => (charge.receipt_no ? "receipt" : "invoice");
 export const numberOf = (charge: Charge) => (charge.receipt_no ?? charge.invoice_no)!;
+/** "invoice INV-2026-0001", for a document that took over others. */
+export const replacedWords = (charge: Charge) => `${charge.replaces!.includes(",") ? "invoices" : "invoice"} ${charge.replaces}`;
 
 export const MAX_LINES = 30;
-export interface Line { description: string; qty: string; price: string }
+export interface Line { description: string; qty: string; price: string; month?: string }
 
 /** The lines typed in the form and their total, or why they cannot be used. Empty lines are skipped. */
 export function readItems(lines: Line[]): { items: Item[]; total: number } | string {
   const items: Item[] = [];
-  for (const { description, qty, price } of lines) {
+  for (const { description, qty, price, month } of lines) {
     if (!description && !price) continue;
     const unitSen = parseAmount(price);
     if (!description) return "Each line needs a description.";
     if (description.length > 200) return "Keep each description under 200 letters.";
     if (qty && !/^[1-9]\d{0,3}$/.test(qty)) return "A quantity is a whole number, like 1 or 12.";
     if (unitSen === null) return "Write each price like 50 or 49.90.";
-    items.push({ description, qty: Number(qty || 1), unitSen });
+    const count = Number(qty || 1);
+    if (!month) {
+      items.push({ description, qty: count, unitSen });
+      continue;
+    }
+    if (!isMonth(month) || month < FIRST_MONTH || month > LAST_MONTH) return "Choose the month the line starts at.";
+    if (count > MAX_MONTHS) return `At most ${MAX_MONTHS} months fit on one line.`;
+    items.push({ description: `${description}, ${span(month, count)}`, qty: count, unitSen, month, what: description });
   }
   if (!items.length) return "Add at least one line with a description and a price.";
   if (items.length > MAX_LINES) return `At most ${MAX_LINES} lines fit on one document.`;
@@ -46,29 +66,31 @@ export function readItems(lines: Line[]): { items: Item[]; total: number } | str
 
 // ---- clients
 
+const CLIENT = "id, name, email, phone, address, note, monthly_sen, monthly_what, monthly_from";
+
 export async function clientList(db: D1Database): Promise<ClientRow[]> {
   return (await db.prepare(
-    `SELECT c.id, c.name, c.email, c.phone, c.address, c.note,
-       COALESCE(SUM(CASE WHEN ch.receipt_no IS NOT NULL THEN ch.total_sen END), 0) AS paid_sen,
-       COALESCE(SUM(CASE WHEN ch.receipt_no IS NULL THEN ch.total_sen END), 0) AS waiting_sen
+    `SELECT c.id, c.name, c.email, c.phone, c.address, c.note, c.monthly_sen, c.monthly_what, c.monthly_from,
+       COALESCE(SUM(CASE WHEN ch.receipt_no IS NOT NULL THEN ch.total_sen END), 0) AS paid_sen
      FROM clients c LEFT JOIN charges ch ON ch.client_id = c.id AND ch.cancelled_on IS NULL
      GROUP BY c.id ORDER BY c.name COLLATE NOCASE, c.id`,
   ).all<ClientRow>()).results;
 }
 
 export async function clientById(db: D1Database, id: number): Promise<Client | null> {
-  return db.prepare("SELECT id, name, email, phone, address, note FROM clients WHERE id = ?").bind(id).first<Client>();
+  return db.prepare(`SELECT ${CLIENT} FROM clients WHERE id = ?`).bind(id).first<Client>();
 }
 
 export async function addClient(db: D1Database, client: Omit<Client, "id">): Promise<number> {
-  const made = await db.prepare("INSERT INTO clients (name, email, phone, address, note) VALUES (?, ?, ?, ?, ?) RETURNING id")
-    .bind(client.name, client.email, client.phone, client.address, client.note).first<{ id: number }>();
+  const made = await db.prepare("INSERT INTO clients (name, email, phone, address, note, monthly_sen, monthly_what, monthly_from) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(client.name, client.email, client.phone, client.address, client.note, client.monthly_sen, client.monthly_what, client.monthly_from)
+    .first<{ id: number }>();
   return made!.id;
 }
 
 export async function updateClient(db: D1Database, id: number, client: Omit<Client, "id">): Promise<void> {
-  await db.prepare("UPDATE clients SET name = ?, email = ?, phone = ?, address = ?, note = ? WHERE id = ?")
-    .bind(client.name, client.email, client.phone, client.address, client.note, id).run();
+  await db.prepare("UPDATE clients SET name = ?, email = ?, phone = ?, address = ?, note = ?, monthly_sen = ?, monthly_what = ?, monthly_from = ? WHERE id = ?")
+    .bind(client.name, client.email, client.phone, client.address, client.note, client.monthly_sen, client.monthly_what, client.monthly_from, id).run();
 }
 
 /** Only a client with no invoice or receipt, not even a cancelled one, can be removed. */
@@ -80,7 +102,10 @@ export async function deleteClient(db: D1Database, id: number): Promise<boolean>
 // ---- invoices and receipts
 
 type Row = Omit<Charge, "items"> & { items: string };
-const CHARGE = "SELECT id, client_id, client_name, client_address, items, total_sen, note, issued_on, invoice_no, receipt_no, paid_on, method, cancelled_on FROM charges";
+const CHARGE = `SELECT id, client_id, client_name, client_address, items, total_sen, note, issued_on, invoice_no, receipt_no, paid_on, method, cancelled_on, replaced_by,
+  (SELECT COALESCE(n.receipt_no, n.invoice_no) FROM charges n WHERE n.id = charges.replaced_by) AS replaced_by_no,
+  (SELECT group_concat(o.invoice_no, ', ') FROM charges o WHERE o.replaced_by = charges.id) AS replaces
+  FROM charges`;
 const toCharge = (row: Row): Charge => ({ ...row, items: JSON.parse(row.items) as Item[] });
 
 export async function allCharges(db: D1Database): Promise<Charge[]> {
@@ -105,30 +130,49 @@ export interface NewCharge {
   client: Client; items: Item[]; total: number; note: string; today: string;
   /** Set when the money has already arrived: a receipt is made straight away. */
   paid?: { on: string; method: string };
+  /** Unpaid invoices whose months this one takes over. */
+  replaces?: number[];
 }
 
 /** The same thing made twice within this long is one press too many. */
 const TWICE_MS = 10_000;
 
+/** An exact copy, a moment old: the same client, lines, note and date. */
+function copyOf({ client, items, note, paid }: NewCharge, now: Date) {
+  const column = paid ? "receipt_no" : "invoice_no";
+  return {
+    where: `client_id = ? AND items = ? AND note = ? AND COALESCE(paid_on, '') = ? AND created_at > ? AND cancelled_on IS NULL AND ${column} IS NOT NULL`,
+    values: [client.id, JSON.stringify(items), note, paid?.on ?? "", now.getTime() - TWICE_MS],
+  };
+}
+
+/** The id of the copy made a moment ago, if there is one. */
+export async function justMade(db: D1Database, charge: NewCharge, now: Date): Promise<number | null> {
+  const copy = copyOf(charge, now);
+  const found = await db.prepare(`SELECT id FROM charges WHERE ${copy.where} ORDER BY id DESC`).bind(...copy.values).first<{ id: number }>();
+  return found?.id ?? null;
+}
+
 /** Makes an invoice, or a receipt when `paid` is set, and returns its id. The number is taken in the same statement. */
 export async function createCharge(db: D1Database, charge: NewCharge, now: Date): Promise<number> {
-  const { client, total, note, today, paid } = charge;
+  const { client, total, note, today, paid, replaces = [] } = charge;
   const column = paid ? "receipt_no" : "invoice_no";
   const prefix = `${paid ? "RCP" : "INV"}-${(paid?.on ?? today).slice(0, 4)}-`;
-  const items = JSON.stringify(charge.items);
-  // An exact copy, a moment old: the same client, lines, note and date.
-  const same = `client_id = ? AND items = ? AND note = ? AND COALESCE(paid_on, '') = ? AND created_at > ? AND cancelled_on IS NULL AND ${column} IS NOT NULL`;
-  const copy = [client.id, items, note, paid?.on ?? "", now.getTime() - TWICE_MS];
-  const made = await db.prepare(
+  const copy = copyOf(charge, now);
+  const insert = db.prepare(
     `INSERT INTO charges (client_id, client_name, client_address, items, total_sen, note, issued_on, ${column}, paid_on, method, created_at)
      SELECT ?, ?, ?, ?, ?, ?, ?, ? || printf('%04d', seq.n), ?, ?, ?
      FROM (SELECT COALESCE(MAX(CAST(substr(${column}, 10) AS INTEGER)), 0) + 1 AS n FROM charges WHERE ${column} LIKE ? || '%') AS seq
-     WHERE NOT EXISTS (SELECT 1 FROM charges WHERE ${same})
+     WHERE NOT EXISTS (SELECT 1 FROM charges WHERE ${copy.where})
      RETURNING id`,
-  ).bind(client.id, client.name, client.address, items, total, note, today, prefix, paid?.on ?? null, paid?.method ?? "", now.getTime(), prefix, ...copy)
-    .first<{ id: number }>();
-  if (made) return made.id;
-  return (await db.prepare(`SELECT id FROM charges WHERE ${same} ORDER BY id DESC`).bind(...copy).first<{ id: number }>())!.id;
+  ).bind(client.id, client.name, client.address, JSON.stringify(charge.items), total, note, today, prefix, paid?.on ?? null, paid?.method ?? "", now.getTime(), prefix, ...copy.values);
+  // Only if the new one was really made, and never one that has been paid meanwhile.
+  const retire = replaces.map((id) => db.prepare(
+    `UPDATE charges SET cancelled_on = ?, replaced_by = (SELECT id FROM charges WHERE client_id = ? AND created_at = ? ORDER BY id DESC)
+     WHERE id = ? AND receipt_no IS NULL AND cancelled_on IS NULL AND EXISTS (SELECT 1 FROM charges WHERE client_id = ? AND created_at = ?)`,
+  ).bind(today, client.id, now.getTime(), id, client.id, now.getTime()));
+  const [made] = await db.batch<{ id: number }>([insert, ...retire]);
+  return made.results[0]?.id ?? (await justMade(db, charge, now))!;
 }
 
 /** Turns an invoice into a receipt. False if it is already paid or cancelled. */

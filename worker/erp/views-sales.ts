@@ -1,30 +1,42 @@
 // The pages for clients, invoices and receipts, and the company details.
-import { kindOf, METHODS, numberOf } from "./charges.ts";
+import { kindOf, METHODS, numberOf, replacedWords } from "./charges.ts";
 import type { Charge, Client, ClientRow, Company, Line, Sent } from "./charges.ts";
 import type { Owner } from "./data.ts";
-import { niceDate, niceTime, rm } from "./format.ts";
+import { addMonths, isMonth, niceDate, niceMonth, niceTime, rm } from "./format.ts";
 import { html, type Html } from "./html.ts";
+import { FIRST_MONTH, LAST_MONTH, monthByMonth, owed, paidUpTo } from "./monthly.ts";
+import type { MonthRow } from "./monthly.ts";
 import { chargeTable, page, statusTag } from "./views.ts";
 
 const newDocument = (clientId?: number) =>
   html`<a class="button" href="/erp/receipts/new${clientId ? html`?client=${clientId}` : ""}">New invoice or receipt</a>`;
 
+/** The months that can be picked: from when the books start to some years ahead. */
+function monthOptions(today: string, chosen?: string) {
+  const ahead = addMonths(today.slice(0, 7), 36);
+  const last = isMonth(chosen) && chosen > ahead && chosen <= LAST_MONTH ? chosen : ahead;
+  const months: string[] = [];
+  for (let month = FIRST_MONTH; month <= last; month = addMonths(month, 1)) months.push(month);
+  return months.map((month) => html`<option value="${month}"${month === chosen && html` selected`}>${niceMonth(month)}</option>`);
+}
+
 // ---- clients
 
-export function clientsPage(data: { owner: Owner; clients: ClientRow[]; notice?: string }): Html {
+export function clientsPage(data: { owner: Owner; clients: (ClientRow & { owed_sen: number })[]; notice?: string }): Html {
   const { owner, clients, notice } = data;
   return page("Clients", html`
 <section class="card">
   ${clients.length
     ? html`<div class="table-wrap"><table>
-    <thead><tr><th>Name</th><th class="wide-only">Email</th><th class="wide-only">Phone</th><th class="num">Paid</th><th class="num">Waiting</th></tr></thead>
+    <thead><tr><th>Name</th><th class="wide-only">Email</th><th class="wide-only">Phone</th><th class="num wide-only">Monthly</th><th class="num">Paid</th><th class="num">Owes now</th></tr></thead>
     <tbody>
     ${clients.map((client) => html`<tr>
       <td><a href="/erp/clients/${client.id}">${client.name}</a></td>
       <td class="wide-only">${client.email || "–"}</td>
       <td class="wide-only">${client.phone || "–"}</td>
+      <td class="num wide-only">${client.monthly_sen ? rm(client.monthly_sen) : "–"}</td>
       <td class="num">${rm(client.paid_sen)}</td>
-      <td class="num">${rm(client.waiting_sen)}</td>
+      <td class="num">${rm(client.owed_sen)}</td>
     </tr>`)}
     </tbody>
   </table></div>`
@@ -32,28 +44,79 @@ export function clientsPage(data: { owner: Owner; clients: ClientRow[]; notice?:
 </section>`, { owner, path: "/erp/clients", notice, actions: html`<a class="button" href="/erp/clients/new">New client</a>` });
 }
 
-type ClientValues = Partial<Omit<Client, "id">>;
+/** A client's form: `monthly` is the fee as typed, in ringgit. */
+export interface ClientValues {
+  name?: string; email?: string; phone?: string; address?: string; note?: string;
+  monthly?: string; monthly_what?: string; monthly_from?: string;
+}
 
-const clientFields = (v: ClientValues) => html`
+const valuesOf = (client: Client): ClientValues => ({ ...client, monthly: client.monthly_sen ? (client.monthly_sen / 100).toFixed(2) : "" });
+
+const clientFields = (v: ClientValues, today: string) => html`
     <label>Name (person or company) <input name="name" value="${v.name}" maxlength="100" required></label>
     <label>Email (to send them documents) <input type="email" name="email" value="${v.email}" maxlength="254"></label>
     <label>Phone <input name="phone" value="${v.phone}" maxlength="30" inputmode="tel"></label>
     <label class="wide">Address (printed on their documents) <textarea name="address" rows="3" maxlength="300">${v.address}</textarea></label>
-    <label class="wide">Your own note (never printed) <textarea name="note" rows="2" maxlength="500" placeholder="Server renews every January">${v.note}</textarea></label>`;
+    <label class="wide">Your own note (never printed) <textarea name="note" rows="2" maxlength="500" placeholder="Server renews every January">${v.note}</textarea></label>
+    <label>Monthly fee in RM (empty if none) <input name="monthly" value="${v.monthly}" maxlength="20" inputmode="decimal" placeholder="50.00"></label>
+    <label>What the monthly fee is for <input name="monthly_what" value="${v.monthly_what}" maxlength="100" placeholder="Server fee"></label>
+    <label>First month to charge <select name="monthly_from">${monthOptions(today, v.monthly_from || today.slice(0, 7))}</select></label>`;
 
-export function newClientPage(data: { owner: Owner; values?: ClientValues; error?: string }): Html {
-  const { owner, values = {}, error } = data;
+export function newClientPage(data: { owner: Owner; today: string; values?: ClientValues; error?: string }): Html {
+  const { owner, today, values = {}, error } = data;
   return page("New client", html`
 <section class="card">
-  <form class="fields fields--3" method="post" action="/erp/clients">${clientFields(values)}
+  <form class="fields fields--3" method="post" action="/erp/clients">${clientFields(values, today)}
     <div class="actions wide"><button>Add client</button><a class="button quiet" href="/erp/clients">Back</a></div>
   </form>
 </section>`, { owner, path: "/erp/clients", error });
 }
 
-export function clientPage(data: { owner: Owner; client: Client; charges: Charge[]; values?: ClientValues; notice?: string; error?: string }): Html {
-  const { owner, client, charges, values, notice, error } = data;
+const monthTag = (row: MonthRow, thisMonth: string) =>
+  row.charge?.receipt_no ? html`<span class="tag tag--good">Paid</span>`
+    : row.charge ? html`<span class="tag tag--wait">Waiting</span>`
+    : row.month < thisMonth ? html`<span class="tag tag--bad">Not paid</span>`
+    : html`<span class="tag tag--wait">Due</span>`;
+
+/** What a client has paid and still owes, one month at a time. */
+function monthsCard(client: Client, charges: Charge[], today: string): Html {
+  const thisMonth = today.slice(0, 7);
+  const rows = monthByMonth(client, charges, thisMonth);
+  const owes = owed(client, charges, thisMonth);
+  const upTo = paidUpTo(client, charges);
+  const aYearAgo = `${Number(today.slice(0, 4)) - 1}${today.slice(4)}`;
+  const paid = charges.filter((c) => !c.cancelled_on && c.paid_on && c.paid_on > aYearAgo).reduce((sum, c) => sum + c.total_sen, 0);
+  return html`<section class="card" id="record">
+  <h2>Month by month</h2>
+  <p class="muted">${client.monthly_sen
+    ? `${client.monthly_what}: ${rm(client.monthly_sen)} a month, from ${niceMonth(client.monthly_from)}.`
+    : "No monthly fee set. Add one under Details to see which months are paid."}</p>
+  <div class="figures">
+    ${owes > 0 && html`<div class="owes"><span class="muted">Owes now</span><b>${rm(owes)}</b></div>`}
+    <div><span class="muted">Paid in the last 12 months</span><b>${rm(paid)}</b></div>
+    ${upTo && html`<div><span class="muted">Monthly fee</span><b>Paid up to ${niceMonth(upTo)}</b></div>`}
+  </div>
+  ${rows.length
+    ? html`<div class="table-wrap"><table>
+    <thead><tr><th>Month</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead>
+    <tbody>
+    ${rows.map((row) => html`<tr>
+      <td class="month">${niceMonth(row.month)}</td>
+      <td>${row.what}</td>
+      <td class="num amount">${rm(row.sen)}</td>
+      <td>${monthTag(row, thisMonth)}${row.charge && html`<small><a href="/erp/receipts/${row.charge.id}">${numberOf(row.charge)}</a></small><small>${niceDate(row.charge.paid_on ?? row.charge.issued_on)}</small>`}</td>
+    </tr>`)}
+    </tbody>
+  </table></div>`
+    : html`<p class="muted">Nothing in the last 12 months.</p>`}
+</section>`;
+}
+
+export function clientPage(data: { owner: Owner; today: string; client: Client; charges: Charge[]; values?: ClientValues; notice?: string; error?: string }): Html {
+  const { owner, today, client, charges, values, notice, error } = data;
   return page(client.name, html`
+${monthsCard(client, charges, today)}
+
 <section class="card">
   <h2>Invoices and receipts</h2>
   ${charges.length ? chargeTable(charges, false) : html`<p class="muted">Nothing for this client yet.</p>`}
@@ -61,7 +124,7 @@ export function clientPage(data: { owner: Owner; client: Client; charges: Charge
 
 <section class="card">
   <h2>Details</h2>
-  <form class="fields fields--3" method="post" action="/erp/clients/${client.id}">${clientFields(values ?? client)}
+  <form class="fields fields--3" method="post" action="/erp/clients/${client.id}">${clientFields(values ?? valuesOf(client), today)}
     <div class="actions wide"><button>Save</button></div>
   </form>
   ${!charges.length && html`<form class="actions" method="post" action="/erp/clients/${client.id}/delete" data-confirm="Remove this client?"><button class="quiet danger">Remove client</button></form>`}
@@ -84,16 +147,38 @@ const methodSelect = (chosen?: string) => html`<select name="method">${METHODS.m
 
 const BLANK: Line = { description: "", qty: "", price: "" };
 
-const lineRow = (line: Line) => html`<div class="line" data-line>
-      <label class="line-what">Description <input name="desc" value="${line.description}" maxlength="200" placeholder="Server hosting, 1 year"></label>
+const lineRow = (line: Line, today: string) => html`<div class="line" data-line>
+      <label class="line-what">Description <input name="desc" value="${line.description}" maxlength="200" placeholder="Server fee"></label>
+      <label class="line-month">From month <select name="month"><option value="">Not monthly</option>${monthOptions(today, line.month)}</select></label>
       <label>Qty <input name="qty" value="${line.qty}" inputmode="numeric" placeholder="1"></label>
       <label>Price (RM) <input name="price" value="${line.price}" inputmode="decimal" placeholder="50.00"></label>
       <div class="line-amount"><span>Amount</span><output data-amount>–</output></div>
       <button type="button" class="quiet" data-remove-line aria-label="Remove this line">×</button>
     </div>`;
 
-export function newChargePage(data: { owner: Owner; clients: ClientRow[]; today: string; values?: NewChargeValues; error?: string }): Html {
-  const { owner, clients, today, values = {}, error } = data;
+/** The chosen client's monthly fee: how many months are due, and what to say about invoices still waiting. */
+export interface MonthlyHelp { client: Client; due: number; notes: string[] }
+
+const monthlyCard = ({ client, due, notes }: MonthlyHelp) => {
+  const fill = (months: number) => `/erp/receipts/new?client=${client.id}&months=${months}`;
+  return html`${notes.map((note) => html`<p class="hint">${note}</p>`)}
+  <section class="card">
+    <h2>Monthly fee</h2>
+    <p>${client.monthly_what}: ${rm(client.monthly_sen)} a month. Fill in:</p>
+    <div class="actions">
+      ${due > 0 && html`<a class="button quiet" href="/erp/receipts/new?client=${client.id}">Owed now (${due} ${due === 1 ? "month" : "months"})</a>`}
+      <a class="button quiet" href="${fill(1)}">1 month</a>
+      <a class="button quiet" href="${fill(6)}">6 months</a>
+      <a class="button quiet" href="${fill(12)}">1 year</a>
+    </div>
+    <p class="muted small">For another number of months, change Qty below. You can change the price too.</p>
+  </section>`;
+};
+
+export function newChargePage(data: {
+  owner: Owner; clients: ClientRow[]; today: string; values?: NewChargeValues; monthly?: MonthlyHelp; error?: string;
+}): Html {
+  const { owner, clients, today, values = {}, monthly, error } = data;
   const options = { owner, path: "/erp/receipts", error };
   if (!clients.length) {
     return page("New invoice or receipt", html`<section class="card"><p>Add the client first, then come back to make their invoice or receipt.</p>
@@ -106,15 +191,18 @@ export function newChargePage(data: { owner: Owner; clients: ClientRow[]; today:
   <section class="card">
     <h2>Client</h2>
     <div class="fields">
-      <label>Who is paying <select name="client" required><option value="">Choose a client…</option>${clients.map((client) => html`<option value="${client.id}"${client.id === values.client && html` selected`}>${client.name}</option>`)}</select></label>
+      <label>Who is paying <select name="client" required data-client-pick><option value="">Choose a client…</option>${clients.map((client) => html`<option value="${client.id}"${client.id === values.client && html` selected`}>${client.name}</option>`)}</select></label>
       <p><a href="/erp/clients/new">Add a new client</a></p>
     </div>
   </section>
 
+  ${monthly && monthlyCard(monthly)}
+
   <section class="card">
     <h2>What they pay for</h2>
-    <div data-lines-body>${(values.lines?.length ? values.lines : [BLANK]).map(lineRow)}</div>
-    <template data-line-template>${lineRow(BLANK)}</template>
+    <p class="muted">For a monthly fee, choose the month it starts at. Qty is then the number of months.</p>
+    <div data-lines-body>${(values.lines?.length ? values.lines : [BLANK]).map((line) => lineRow(line, today))}</div>
+    <template data-line-template>${lineRow(BLANK, today)}</template>
     <p><button type="button" class="quiet" data-add-line>+ Add a line</button></p>
     <p class="total"><span>Total</span><output data-total>RM 0.00</output></p>
     <label>Note on the document (optional) <textarea name="note" rows="2" maxlength="500">${values.note}</textarea></label>
@@ -169,6 +257,7 @@ export function chargePage(data: {
     <tbody>${charge.items.map((item) => html`<tr><td>${item.description}</td><td class="num">${item.qty}</td><td class="num wide-only">${rm(item.unitSen)}</td><td class="num">${rm(item.qty * item.unitSen)}</td></tr>`)}</tbody>
   </table></div>
   <p class="total"><span>${receipt ? "Total paid" : "Amount due"}</span><b>${rm(charge.total_sen)}</b></p>
+  ${charge.replaces && html`<p>Replaces ${replacedWords(charge)}.</p>`}
   ${receipt
     ? html`<p>Paid by ${charge.method} on ${niceDate(charge.paid_on!)}.${charge.invoice_no && ` For invoice ${charge.invoice_no}.`} Thank you.</p>`
     : html`<p class="label">How to pay</p><p>${bank.map((part) => html`${part}<br>`)}Please use ${number} as the payment reference.</p>`}
@@ -179,6 +268,7 @@ export function chargePage(data: {
 <div class="side-cards">
   <section class="card">
     <p>${statusTag(charge)}</p>
+    ${charge.replaced_by && html`<p class="muted small">Replaced by <a href="/erp/receipts/${charge.replaced_by}">${charge.replaced_by_no}</a>.</p>`}
     <p class="muted">For <a href="/erp/clients/${client.id}">${client.name}</a></p>
     <div class="stack">
       <a class="button" href="${here}/pdf">Download PDF</a>

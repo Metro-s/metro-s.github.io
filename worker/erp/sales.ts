@@ -2,18 +2,19 @@
 import type { Env } from "../env.ts";
 import {
   addClient, allCharges, cancelCharge, chargeById, chargesOfClient, clientById, clientList, companyDetails, createCharge, deleteClient,
-  emailsOf, markPaid, MAX_LINES, METHODS, numberOf, readItems, saveCompany, updateClient,
+  emailsOf, justMade, markPaid, MAX_LINES, METHODS, numberOf, readItems, saveCompany, updateClient,
 } from "./charges.ts";
 import type { Charge, Client, Company, Line } from "./charges.ts";
 import type { Owner } from "./data.ts";
-import { isDate } from "./format.ts";
+import { addMonths, isDate, isMonth, parseAmount } from "./format.ts";
 import { redirect, respond, SECURITY } from "./http.ts";
 import type { Field } from "./http.ts";
+import { claim, FIRST_MONTH, fillIn, MAX_MONTHS, owed } from "./monthly.ts";
 import { canPrint, documentPdf } from "./pdf.ts";
 import { emailCharge } from "./send.ts";
 import { message } from "./views.ts";
 import { chargePage, chargesPage, clientPage, clientsPage, companyPage, newChargePage, newClientPage } from "./views-sales.ts";
-import type { NewChargeValues } from "./views-sales.ts";
+import type { ClientValues, NewChargeValues } from "./views-sales.ts";
 
 export interface Asked {
   env: Env; url: URL; now: Date; today: string; owner: Owner; post: boolean; path: string; field: Field; form: FormData;
@@ -29,24 +30,40 @@ const tidy = (text: string) => text.normalize("NFC").replace(/[\u200b-\u200d\ufe
 const oneLine = (text: string, max: number) => tidy(text).replace(/\s+/g, " ").slice(0, max);
 const someLines = (text: string, max: number) => tidy(text).replace(/\r\n?/g, "\n").replace(/[^\S\n]/g, " ").slice(0, max);
 
-function readClient(field: Field): { client: Omit<Client, "id">; error?: string } {
-  const client = {
+/** The client as typed (to show again if something is wrong) and as it would be saved. */
+function readClient(field: Field, thisMonth: string): { typed: ClientValues; client: Omit<Client, "id">; error?: string } {
+  const typed = {
     name: oneLine(field("name"), 100),
     email: field("email").slice(0, 254),
     phone: oneLine(field("phone"), 30),
     address: someLines(field("address"), 300),
     note: someLines(field("note"), 500),
+    monthly: field("monthly").slice(0, 20),
+    monthly_what: oneLine(field("monthly_what"), 100),
+    monthly_from: field("monthly_from"),
   };
-  if (!client.name) return { client, error: "Write the client's name." };
-  if (client.email && !EMAIL_ADDRESS.test(client.email)) return { client, error: "That email address does not look right." };
-  if (!canPrint(client.name + client.address)) return { client, error: UNPRINTABLE };
-  return { client };
+  const sen = typed.monthly ? parseAmount(typed.monthly) : 0;
+  const from = typed.monthly_from || thisMonth;
+  const { monthly, ...kept } = typed;
+  const client = {
+    ...kept,
+    monthly_sen: sen ?? 0,
+    monthly_what: typed.monthly_what || (sen ? "Monthly fee" : ""),
+    monthly_from: sen ? from : "",
+  };
+  const error = !client.name ? "Write the client's name."
+    : client.email && !EMAIL_ADDRESS.test(client.email) ? "That email address does not look right."
+    : sen === null || sen > 99_999_999 ? "Write the monthly fee as an amount, such as 50 or 49.90."
+    : sen && (!isMonth(from) || from < FIRST_MONTH || from > addMonths(thisMonth, MAX_MONTHS)) ? "Choose the first month to charge."
+    : !canPrint(client.name + client.address + client.monthly_what) ? UNPRINTABLE
+    : undefined;
+  return { typed, client, error };
 }
 
 function typedLines(form: FormData): Line[] {
   const all = (name: string) => form.getAll(name).map((value) => String(value).trim());
-  const [quantities, prices] = [all("qty"), all("price")];
-  return all("desc").map((description, i) => ({ description: oneLine(description, 201), qty: quantities[i] ?? "", price: prices[i] ?? "" }));
+  const [quantities, prices, months] = [all("qty"), all("price"), all("month")];
+  return all("desc").map((description, i) => ({ description: oneLine(description, 201), qty: quantities[i] ?? "", price: prices[i] ?? "", month: months[i] ?? "" }));
 }
 
 /** Why a payment's date or way cannot be right, or null. */
@@ -58,24 +75,27 @@ function paymentError(on: string, method: string, today: string): string | null 
 
 // ---- clients
 
-async function clients({ env, url, owner, post, path, field }: Asked): Promise<Response | null> {
+async function clients({ env, url, today, owner, post, path, field }: Asked): Promise<Response | null> {
   const db = env.DB;
+  const thisMonth = today.slice(0, 7);
   if (path === "/erp/clients" && !post) {
-    return respond(clientsPage({ owner, clients: await clientList(db), notice: url.searchParams.has("removed") ? "Client removed." : undefined }));
+    const [list, all] = await Promise.all([clientList(db), allCharges(db)]);
+    const withOwed = list.map((client) => ({ ...client, owed_sen: owed(client, all.filter((charge) => charge.client_id === client.id), thisMonth) }));
+    return respond(clientsPage({ owner, clients: withOwed, notice: url.searchParams.has("removed") ? "Client removed." : undefined }));
   }
   if (path === "/erp/clients") {
-    const { client, error } = readClient(field);
-    if (error) return respond(newClientPage({ owner, values: client, error }), 400);
+    const { typed, client, error } = readClient(field, thisMonth);
+    if (error) return respond(newClientPage({ owner, today, values: typed, error }), 400);
     return redirect(`/erp/clients/${await addClient(db, client)}?added=1`);
   }
-  if (path === "/erp/clients/new" && !post) return respond(newClientPage({ owner }));
+  if (path === "/erp/clients/new" && !post) return respond(newClientPage({ owner, today }));
 
   const match = path.match(/^\/erp\/clients\/(\d{1,9})(\/delete)?$/);
   if (!match) return null;
   const client = await clientById(db, Number(match[1]));
   if (!client) return respond(message("Not found", "There is no such client.", owner), 404);
-  const show = async (extra: { notice?: string; error?: string; values?: Omit<Client, "id"> }, status = 200) =>
-    respond(clientPage({ owner, client, charges: await chargesOfClient(db, client.id), ...extra }), status);
+  const show = async (extra: { notice?: string; error?: string; values?: ClientValues }, status = 200) =>
+    respond(clientPage({ owner, today, client, charges: await chargesOfClient(db, client.id), ...extra }), status);
 
   if (match[2]) {
     if (!post) return null;
@@ -83,13 +103,20 @@ async function clients({ env, url, owner, post, path, field }: Asked): Promise<R
     return show({ error: "This client has invoices or receipts on record, so they cannot be removed." }, 400);
   }
   if (!post) return show({ notice: url.searchParams.has("added") ? "Client added." : url.searchParams.has("saved") ? "Saved." : undefined });
-  const read = readClient(field);
-  if (read.error) return show({ error: read.error, values: read.client }, 400);
+  const read = readClient(field, thisMonth);
+  if (read.error) return show({ error: read.error, values: read.typed }, 400);
   await updateClient(db, client.id, read.client);
   return redirect(`/erp/clients/${client.id}?saved=1`);
 }
 
 // ---- invoices and receipts
+
+/** What the new invoice or receipt page says about a client's monthly fee, and the lines it starts with. */
+async function monthlyOf(db: D1Database, client: Client | null, today: string, count?: number) {
+  if (!client?.monthly_sen) return undefined;
+  const filled = fillIn(client, await chargesOfClient(db, client.id), today.slice(0, 7), count);
+  return { client, ...filled };
+}
 
 async function newCharge({ env, now, today, owner, field, form }: Asked): Promise<Response> {
   const db = env.DB;
@@ -101,9 +128,10 @@ async function newCharge({ env, now, today, owner, field, form }: Asked): Promis
     paidOn: field("paid_on"),
     method: field("method"),
   };
-  const again = async (error: string) => respond(newChargePage({ owner, clients: await clientList(db), today, values, error }), 400);
-
   const client = await clientById(db, values.client || 0);
+  const again = async (error: string) =>
+    respond(newChargePage({ owner, clients: await clientList(db), today, values, monthly: await monthlyOf(db, client, today), error }), 400);
+
   if (!client) return again("Choose a client.");
   const read = readItems(typedLines(form));
   if (typeof read === "string") return again(read);
@@ -114,7 +142,13 @@ async function newCharge({ env, now, today, owner, field, form }: Asked): Promis
   if (wrong) return again(wrong);
 
   const paid = kind === "receipt" ? { on: values.paidOn, method: values.method } : undefined;
-  const id = await createCharge(db, { client, items: read.items, total: read.total, note: values.note, today, paid }, now);
+  const charge = { client, items: read.items, total: read.total, note: values.note, today, paid };
+  // Looked for first: to a second press, the months already look taken.
+  const copy = await justMade(db, charge, now);
+  if (copy) return redirect(`/erp/receipts/${copy}?made=1`);
+  const replaced = claim(kind, read.items, await chargesOfClient(db, client.id));
+  if (typeof replaced === "string") return again(replaced);
+  const id = await createCharge(db, { ...charge, replaces: replaced.map((old) => old.id) }, now);
   return redirect(`/erp/receipts/${id}?made=1`);
 }
 
@@ -130,7 +164,11 @@ async function charges(asked: Asked): Promise<Response | null> {
   const db = env.DB;
   if (path === "/erp/receipts") return post ? newCharge(asked) : respond(chargesPage({ owner, charges: await allCharges(db) }));
   if (path === "/erp/receipts/new" && !post) {
-    return respond(newChargePage({ owner, clients: await clientList(db), today, values: { client: Number(url.searchParams.get("client")) } }));
+    const client = await clientById(db, Number(url.searchParams.get("client")) || 0);
+    const months = Number(url.searchParams.get("months"));
+    const count = Number.isInteger(months) && months > 0 && months <= MAX_MONTHS ? months : undefined;
+    const monthly = await monthlyOf(db, client, today, count);
+    return respond(newChargePage({ owner, clients: await clientList(db), today, values: { client: client?.id, lines: monthly?.lines }, monthly }));
   }
 
   const match = path.match(/^\/erp\/receipts\/(\d{1,9})(?:\/(pdf|email|paid|cancel))?$/);

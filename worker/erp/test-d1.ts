@@ -18,5 +18,20 @@ export function testD1(): D1Database {
       return {};
     },
   });
-  return { prepare: (sql: string) => statement(sql) } as unknown as D1Database;
+  return {
+    prepare: (sql: string) => statement(sql),
+    // Like D1: the statements run one after another, in one transaction.
+    batch: async (statements: { all: () => Promise<unknown> }[]) => {
+      db.exec("BEGIN");
+      try {
+        const results = [];
+        for (const one of statements) results.push(await one.all());
+        db.exec("COMMIT");
+        return results;
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
+    },
+  } as unknown as D1Database;
 }
