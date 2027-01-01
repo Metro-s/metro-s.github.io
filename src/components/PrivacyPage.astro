@@ -1,0 +1,57 @@
+---
+// The privacy notice: what "Continue with Google" hands to a site Metro's built, and what is done with it. Google
+// asks for this page before it lets everyone use that button. In both languages, as Malaysia's PDPA asks.
+// Used by src/pages/privacy.astro (/privacy) and src/pages/ms-privacy.astro (/ms-privacy).
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../content/site";
+import type { Lang } from "../content/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const text = {
+  en: {
+    title: "Privacy notice · Metro's",
+    description: "What happens to your details when you use Continue with Google on a website Metro's built.",
+    h1: "Privacy notice",
+    lead: "What happens to your details when you use \u201cContinue with Google\u201d on a website that Metro's builds and looks after.",
+    updated: "Last updated 1 January 2027",
+    parts: [
+      ["Who we are", "Metro's (METROS WORLD, 202603325896) builds websites and systems. Some of them have a \u201cContinue with Google\u201d button, among them PHYLLA, Estro, Heritage.Clo and Tanah Untuk Dijual. Each of those websites is run by its own business, which keeps its own records and may have its own privacy notice."],
+      ["What Google gives the website", "When you choose Continue with Google and agree, Google gives the website your name, your email address, whether Google has confirmed that address, a link to your profile picture and an ID number for your Google account. Nobody sees your Google password, and the website cannot read your Gmail, contacts, files or calendar."],
+      ["What it is used for", "To create your account on that website, to sign you in, and to contact you about your account or your orders. It is not sold, not used for advertising and not passed to anyone else, except to the services the website needs to run, such as hosting (Cloudflare) and email delivery, or when the law requires it."],
+      ["Keeping and deleting", `It is kept for as long as you have the account. To see, correct or delete your details, write to ${CONTACT_EMAIL}, or to the contact shown on that website. You can also disconnect the website from your Google account at myaccount.google.com/connections. Malaysia's Personal Data Protection Act 2010 gives you the right to see and correct your personal data.`],
+      ["Other details you give", "A website may ask for more, such as your phone number or delivery address, for its own service. That website's privacy notice covers those."],
+    ],
+  },
+  ms: {
+    title: "Notis privasi · Metro's",
+    description: "Apa yang berlaku kepada butiran anda apabila anda menekan Teruskan dengan Google di laman web binaan Metro's.",
+    h1: "Notis privasi",
+    lead: "Apa yang berlaku kepada butiran anda apabila anda menekan \u201cTeruskan dengan Google\u201d di laman web yang dibina dan dijaga oleh Metro's.",
+    updated: "Kemas kini terakhir 1 Januari 2027",
+    parts: [
+      ["Siapa kami", "Metro's (METROS WORLD, 202603325896) membina laman web dan sistem. Sebahagiannya mempunyai butang \u201cTeruskan dengan Google\u201d, antaranya PHYLLA, Estro, Heritage.Clo dan Tanah Untuk Dijual. Setiap laman itu dikendalikan oleh perniagaannya sendiri, yang menyimpan rekodnya sendiri dan mungkin mempunyai notis privasinya sendiri."],
+      ["Apa yang Google berikan kepada laman itu", "Apabila anda memilih Teruskan dengan Google dan bersetuju, Google memberikan kepada laman itu nama anda, alamat e-mel anda, sama ada Google telah mengesahkan alamat itu, pautan gambar profil anda dan nombor ID akaun Google anda. Tiada sesiapa melihat kata laluan Google anda, dan laman itu tidak boleh membaca Gmail, kenalan, fail atau kalendar anda."],
+      ["Untuk apa ia digunakan", "Untuk membuka akaun anda di laman itu, untuk log masuk, dan untuk menghubungi anda tentang akaun atau pesanan anda. Ia tidak dijual, tidak digunakan untuk pengiklanan dan tidak diserahkan kepada pihak lain, kecuali kepada perkhidmatan yang diperlukan untuk menjalankan laman itu, seperti pengehosan (Cloudflare) dan penghantaran e-mel, atau apabila undang-undang mewajibkannya."],
+      ["Simpanan dan pemadaman", `Ia disimpan selagi anda mempunyai akaun itu. Untuk melihat, membetulkan atau memadam butiran anda, tulis kepada ${CONTACT_EMAIL}, atau kepada hubungan yang tertera di laman itu. Anda juga boleh memutuskan sambungan laman itu daripada akaun Google anda di myaccount.google.com/connections. Akta Perlindungan Data Peribadi 2010 memberi anda hak untuk melihat dan membetulkan data peribadi anda.`],
+      ["Butiran lain yang anda berikan", "Sesebuah laman mungkin meminta maklumat tambahan, seperti nombor telefon atau alamat penghantaran, untuk perkhidmatannya sendiri. Notis privasi laman itu meliputi maklumat tersebut."],
+    ],
+  },
+}[lang];
+---
+<Base title={text.title} description={text.description} path={lang === "ms" ? "ms-privacy" : "privacy"} lang={lang} alt={lang === "ms" ? "/privacy" : "/ms-privacy"}>
+  <section class="section hc-flow legal" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="legal__body">
+        <h1 id="privacy-h">{text.h1}</h1>
+        <p class="t-lead">{text.lead}</p>
+        <p class="muted">{text.updated}</p>
+        {text.parts.map(([heading, body]) => <>
+          <h2>{heading}</h2>
+          <p>{body}</p>
+        </>)}
+      </div>
+    </div>
+  </section>
+</Base>

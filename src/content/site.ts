@@ -286,6 +286,7 @@ export const closing = {
     { label: "Products", href: "/products" },
     { label: "Showcase", href: "/showcase" },
     { label: "Write to us", href: "/#contact-form" },
+    { label: "Privacy", href: "/privacy" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",
 };
