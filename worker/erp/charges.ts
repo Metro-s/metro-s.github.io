@@ -11,8 +11,10 @@ export interface Client {
 export interface ClientRow extends Client { paid_sen: number }
 export interface Item {
   description: string; qty: number; unitSen: number;
-  /** For a monthly fee: the first month it covers (qty is how many), and what it is for without the months. */
+  /** For a line that is for a month: the first one it covers (qty is how many), and what it is without the months. */
   month?: string; what?: string;
+  /** It was the client's monthly fee when the document was made. */
+  fee?: boolean;
 }
 export interface Charge {
   id: number; client_id: number; client_name: string; client_address: string; items: Item[]; total_sen: number; note: string;

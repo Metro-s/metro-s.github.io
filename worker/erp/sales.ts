@@ -9,7 +9,7 @@ import type { Owner } from "./data.ts";
 import { addMonths, isDate, isMonth, parseAmount } from "./format.ts";
 import { redirect, respond, SECURITY } from "./http.ts";
 import type { Field } from "./http.ts";
-import { claim, FIRST_MONTH, fillIn, MAX_MONTHS, owed } from "./monthly.ts";
+import { claim, FIRST_MONTH, fillIn, isFee, MAX_MONTHS, owed } from "./monthly.ts";
 import { canPrint, documentPdf } from "./pdf.ts";
 import { emailCharge } from "./send.ts";
 import { message } from "./views.ts";
@@ -111,9 +111,9 @@ async function clients({ env, url, today, owner, post, path, field }: Asked): Pr
 
 // ---- invoices and receipts
 
-/** What the new invoice or receipt page says about a client's monthly fee, and the lines it starts with. */
+/** What the new invoice or receipt page says about a client's fee and unpaid months, and the lines it starts with. */
 async function monthlyOf(db: D1Database, client: Client | null, today: string, count?: number) {
-  if (!client?.monthly_sen) return undefined;
+  if (!client) return undefined;
   const filled = fillIn(client, await chargesOfClient(db, client.id), today.slice(0, 7), count);
   return { client, ...filled };
 }
@@ -142,11 +142,12 @@ async function newCharge({ env, now, today, owner, field, form }: Asked): Promis
   if (wrong) return again(wrong);
 
   const paid = kind === "receipt" ? { on: values.paidOn, method: values.method } : undefined;
-  const charge = { client, items: read.items, total: read.total, note: values.note, today, paid };
+  const items = read.items.map((item) => (isFee(item, client) ? { ...item, fee: true } : item));
+  const charge = { client, items, total: read.total, note: values.note, today, paid };
   // Looked for first: to a second press, the months already look taken.
   const copy = await justMade(db, charge, now);
   if (copy) return redirect(`/erp/receipts/${copy}?made=1`);
-  const replaced = claim(kind, read.items, await chargesOfClient(db, client.id));
+  const replaced = claim(kind, items, client, await chargesOfClient(db, client.id));
   if (typeof replaced === "string") return again(replaced);
   const id = await createCharge(db, { ...charge, replaces: replaced.map((old) => old.id) }, now);
   return redirect(`/erp/receipts/${id}?made=1`);
