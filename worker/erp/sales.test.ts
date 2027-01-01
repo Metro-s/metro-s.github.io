@@ -398,7 +398,7 @@ test("an invoice with other things keeps its months, and another invoice cannot 
 
   await make("invoice", [["Server fee", "2", "50", "2027-01"]]);
   later(60);
-  assert.match((await make("invoice", [["Server fee", "1", "50", "2027-01"]])).body, /INV-2026-0002 also asks for Feb 2027/);
+  assert.match((await make("invoice", [["Server fee", "1", "50", "2027-01"]])).body, /INV-2026-0002 also asks for Server fee, Feb 2027/);
 });
 
 test("paying only some months of an invoice leaves the rest owed", async () => {
@@ -436,5 +436,53 @@ test("a monthly fee that cannot be read is refused, and other payments show in t
   const record = recordOf((await call("GET", "/erp/clients/1")).body);
   assert.match(record, /Website setup<\/td> <td class="num amount">RM 500\.00/);
   assert.match(record, /Owes now<\/span><b>RM 100\.00/);
+});
+
+// ---- several things for one month
+
+const THREE: [string, string, string, string][] = [["Server", "", "53", "2026-12"], ["Email", "", "75", "2026-12"], ["Domain", "", "139", "2026-12"]];
+
+test("several things can be for the same month, each only once", async () => {
+  const { call, later, addClient, make } = await office();
+  await addClient();
+  assert.equal((await make("receipt", THREE)).location, "/erp/receipts/1?made=1");
+  assert.match((await call("GET", "/erp/receipts/1")).body, /RM 267\.00/);
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  for (const what of ["Server", "Email", "Domain"]) assert.match(record, new RegExp(`Dec 2026</td> <td>${what}</td>`));
+  later(60);
+  assert.match((await make("receipt", [["email", "", "75", "2026-12"]])).body, /Email, Dec 2026 is already paid \(RCP-2026-0001\)/);
+  const twice: [string, string, string, string] = ["Backup", "", "10", "2027-01"];
+  assert.match((await make("invoice", [twice, twice])).body, /Backup, Jan 2027 is on two lines/);
+  assert.equal((await make("receipt", [["Backup", "", "10", "2026-12"]])).location, "/erp/receipts/2?made=1");
+});
+
+test("an unpaid bill with several things is carried into the next one, and none of them can drop out", async () => {
+  const { call, later, addClient, make } = await office();
+  await addClient();
+  await make("invoice", [["Server", "", "53", "2026-11"], ["Email", "", "75", "2026-11"]]);
+  later(60);
+  const fresh = (await call("GET", "/erp/receipts/new?client=1")).body;
+  assert.match(fresh, /INV-2026-0001 is not paid yet \(RM 128\.00\)/);
+  assert.deepEqual(filled(fresh), [["2026-11", "1", "53.00"], ["2026-11", "1", "75.00"]]);
+  assert.match((await make("receipt", [["Server", "", "53", "2026-11"]])).body, /INV-2026-0001 also asks for Email, Nov 2026/);
+  assert.match((await make("invoice", [["Server", "2", "53", "2026-11"]])).body, /INV-2026-0001 also asks for Email, Nov 2026/);
+  const both: [string, string, string, string][] = [["Server", "2", "53", "2026-11"], ["Email", "2", "75", "2026-11"]];
+  assert.equal((await make("invoice", both)).location, "/erp/receipts/2?made=1");
+  assert.match((await call("GET", "/erp/clients")).body, /<td class="num">RM 256\.00<\/td>/);
+});
+
+test("only the line with the fee's name counts as the monthly fee, even after the fee is renamed", async () => {
+  const { call, later, addClient, make } = await office();
+  const fee = { monthly: "53", monthly_what: "Server", monthly_from: "2026-12" };
+  await addClient(fee);
+  const record = async () => recordOf((await call("GET", "/erp/clients/1")).body);
+  await make("receipt", [["Domain", "", "139", "2026-12"]]);
+  assert.match(await record(), /Owes now<\/span><b>RM 53\.00/);
+  later(60);
+  assert.deepEqual(filled((await call("GET", "/erp/receipts/new?client=1")).body), [["2026-12", "1", "53.00"]]);
+  assert.equal((await make("receipt", [["server", "", "53", "2026-12"]])).location, "/erp/receipts/2?made=1");
+  assert.ok(!(await record()).includes("Owes now"));
+  await call("POST", "/erp/clients/1", { name: "Contoh Sdn Bhd", ...fee, monthly_what: "Hosting" });
+  assert.ok(!(await record()).includes("Owes now"));
 });
 

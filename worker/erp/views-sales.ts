@@ -59,7 +59,7 @@ const clientFields = (v: ClientValues, today: string) => html`
     <label class="wide">Address (printed on their documents) <textarea name="address" rows="3" maxlength="300">${v.address}</textarea></label>
     <label class="wide">Your own note (never printed) <textarea name="note" rows="2" maxlength="500" placeholder="Server renews every January">${v.note}</textarea></label>
     <label>Monthly fee in RM (empty if none) <input name="monthly" value="${v.monthly}" maxlength="20" inputmode="decimal" placeholder="50.00"></label>
-    <label>What the monthly fee is for <input name="monthly_what" value="${v.monthly_what}" maxlength="100" placeholder="Server fee"></label>
+    <label>What the monthly fee is for <input name="monthly_what" value="${v.monthly_what}" maxlength="100" placeholder="Server"></label>
     <label>First month to charge <select name="monthly_from">${monthOptions(today, v.monthly_from || today.slice(0, 7))}</select></label>`;
 
 export function newClientPage(data: { owner: Owner; today: string; values?: ClientValues; error?: string }): Html {
@@ -90,7 +90,7 @@ function monthsCard(client: Client, charges: Charge[], today: string): Html {
   <h2>Month by month</h2>
   <p class="muted">${client.monthly_sen
     ? `${client.monthly_what}: ${rm(client.monthly_sen)} a month, from ${niceMonth(client.monthly_from)}.`
-    : "No monthly fee set. Add one under Details to see which months are paid."}</p>
+    : "No monthly fee set. Add one under Details to also see the months not paid yet."}</p>
   <div class="figures">
     ${owes > 0 && html`<div class="owes"><span class="muted">Owes now</span><b>${rm(owes)}</b></div>`}
     <div><span class="muted">Paid in the last 12 months</span><b>${rm(paid)}</b></div>
@@ -148,7 +148,7 @@ const methodSelect = (chosen?: string) => html`<select name="method">${METHODS.m
 const BLANK: Line = { description: "", qty: "", price: "" };
 
 const lineRow = (line: Line, today: string) => html`<div class="line" data-line>
-      <label class="line-what">Description <input name="desc" value="${line.description}" maxlength="200" placeholder="Server fee"></label>
+      <label class="line-what">Description <input name="desc" value="${line.description}" maxlength="200" placeholder="Server"></label>
       <label class="line-month">From month <select name="month"><option value="">Not monthly</option>${monthOptions(today, line.month)}</select></label>
       <label>Qty <input name="qty" value="${line.qty}" inputmode="numeric" placeholder="1"></label>
       <label>Price (RM) <input name="price" value="${line.price}" inputmode="decimal" placeholder="50.00"></label>
@@ -156,13 +156,13 @@ const lineRow = (line: Line, today: string) => html`<div class="line" data-line>
       <button type="button" class="quiet" data-remove-line aria-label="Remove this line">×</button>
     </div>`;
 
-/** The chosen client's monthly fee: how many months are due, and what to say about invoices still waiting. */
+/** The chosen client: how many months of their fee are due, and what to say about invoices still waiting. */
 export interface MonthlyHelp { client: Client; due: number; notes: string[] }
 
 const monthlyCard = ({ client, due, notes }: MonthlyHelp) => {
   const fill = (months: number) => `/erp/receipts/new?client=${client.id}&months=${months}`;
   return html`${notes.map((note) => html`<p class="hint">${note}</p>`)}
-  <section class="card">
+  ${client.monthly_sen > 0 && html`<section class="card">
     <h2>Monthly fee</h2>
     <p>${client.monthly_what}: ${rm(client.monthly_sen)} a month. Fill in:</p>
     <div class="actions">
@@ -171,8 +171,8 @@ const monthlyCard = ({ client, due, notes }: MonthlyHelp) => {
       <a class="button quiet" href="${fill(6)}">6 months</a>
       <a class="button quiet" href="${fill(12)}">1 year</a>
     </div>
-    <p class="muted small">For another number of months, change Qty below. You can change the price too.</p>
-  </section>`;
+    <p class="muted small">For another number of months, change Qty below. You can change the price too. Keep the name "${client.monthly_what}" on that line, so it is counted as the monthly fee.</p>
+  </section>`}`;
 };
 
 export function newChargePage(data: {
@@ -200,7 +200,7 @@ export function newChargePage(data: {
 
   <section class="card">
     <h2>What they pay for</h2>
-    <p class="muted">For a monthly fee, choose the month it starts at. Qty is then the number of months.</p>
+    <p class="muted">To record which month a line is for, choose it under From month. Qty is then the number of months.</p>
     <div data-lines-body>${(values.lines?.length ? values.lines : [BLANK]).map((line) => lineRow(line, today))}</div>
     <template data-line-template>${lineRow(BLANK, today)}</template>
     <p><button type="button" class="quiet" data-add-line>+ Add a line</button></p>
