@@ -242,6 +242,7 @@ export const closing = {
     { label: "Produk", href: "/ms-products" },
     { label: "Contoh", href: "/ms-showcase" },
     { label: "Tulis kepada kami", href: "/ms#contact-form" },
+    { label: "Privasi", href: "/ms-privacy" },
   ],
   copyright: "© 2026 Metro's · METROS WORLD, 202603325896 (003916023-D)",
 };

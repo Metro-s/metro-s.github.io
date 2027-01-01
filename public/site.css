@@ -554,3 +554,10 @@ main > section.section.hc-flow.games { padding: var(--s-7) 0; scroll-margin-top:
 /* a live app's button to its real website, beside the link to its page here */
 .p-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .pp-visit { margin-top: var(--s-5, 24px); }
+
+/* ---- the privacy notice (PrivacyPage.astro): plain reading text in one narrow column */
+main > section.section.hc-flow.legal { padding-top: calc(var(--nav, 72px) + 48px); }
+.legal__body { max-width: 68ch; }
+.legal__body h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; }
+.legal__body h2 { margin-top: var(--s-7, 48px); font-size: 22px; line-height: 30px; }
+.legal__body p { margin-top: var(--s-3, 12px); overflow-wrap: anywhere; }
