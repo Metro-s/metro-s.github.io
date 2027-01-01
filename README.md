@@ -75,13 +75,13 @@ npm test                         # the sums, signing in, invoices and receipts, 
   receipt. **Generate receipt** is for money already paid. Each can be downloaded as a PDF (`worker/erp/pdf.ts`) or
   emailed to the client. A receipt counts as money in by itself, so don't type it in as well.
   - Nothing issued is edited or deleted: **Cancel** keeps it on record and takes a receipt's money out of the sums.
-  - **Monthly fees** (`worker/erp/monthly.ts`): give a client a fee a month, what it is for and the first month to
-    charge. Their page then shows each month as paid, waiting, due or not paid. A line with a **From month** covers
-    that month and the ones after it (Qty is how many), so 6 or 12 months can be paid at once. Several things can be
-    for the same month; the line with the fee's name is the one counted as the fee, and the same thing is never charged
-    twice for a month. A new invoice or receipt starts with everything owed, earlier unpaid months included; the unpaid
-    invoice it takes over stays on record as **Replaced**. Nothing is made or sent by itself. A month not yet invoiced
-    is counted at today's fee.
+  - **Monthly fees** (`worker/erp/monthly.ts`): give a client what they pay every month, one row for each thing
+    (server, email), with its amount and first month to charge. Their page then shows each month as paid, waiting, due
+    or not paid. A line with a **From month** covers that month and the ones after it (Qty is how many), so 6 or 12
+    months can be paid at once. A line with a fee's name counts as that fee; other things can be for the same month,
+    and the same thing is never charged twice for a month. A new invoice or receipt starts with everything owed,
+    earlier unpaid months included; the unpaid invoice it takes over stays on record as **Replaced**. Nothing is made
+    or sent by itself. A month not yet invoiced is counted at today's amount.
   - Put the bank account and address under **Company details**: invoices say where to pay from there.
   - **Emailing clients needs the Workers Paid plan** (US$5 a month). On the free plan Cloudflare only sends to verified
     addresses, and the page says so; downloading the PDF still works.

@@ -3,18 +3,16 @@
 import { isMonth, parseAmount } from "./format.ts";
 import { FIRST_MONTH, LAST_MONTH, MAX_MONTHS, span } from "./monthly.ts";
 
-export interface Client {
-  id: number; name: string; email: string; phone: string; address: string; note: string;
-  /** 0 when there is no monthly fee. */
-  monthly_sen: number; monthly_what: string; monthly_from: string;
-}
+/** Something a client pays every month. `from` is the first month it is counted, YYYY-MM. */
+export interface Fee { id: number; what: string; sen: number; from: string }
+export interface Client { id: number; name: string; email: string; phone: string; address: string; note: string; fees: Fee[] }
 export interface ClientRow extends Client { paid_sen: number }
 export interface Item {
   description: string; qty: number; unitSen: number;
   /** For a line that is for a month: the first one it covers (qty is how many), and what it is without the months. */
   month?: string; what?: string;
-  /** It was the client's monthly fee when the document was made. */
-  fee?: boolean;
+  /** The id of the monthly fee it was for when the document was made. */
+  fee?: number;
 }
 export interface Charge {
   id: number; client_id: number; client_name: string; client_address: string; items: Item[]; total_sen: number; note: string;
@@ -68,31 +66,33 @@ export function readItems(lines: Line[]): { items: Item[]; total: number } | str
 
 // ---- clients
 
-const CLIENT = "id, name, email, phone, address, note, monthly_sen, monthly_what, monthly_from";
+const CLIENT = "id, name, email, phone, address, note, fees";
+const withFees = <T>(row: T & { fees: string }) => ({ ...row, fees: JSON.parse(row.fees) as Fee[] });
 
 export async function clientList(db: D1Database): Promise<ClientRow[]> {
   return (await db.prepare(
-    `SELECT c.id, c.name, c.email, c.phone, c.address, c.note, c.monthly_sen, c.monthly_what, c.monthly_from,
+    `SELECT c.id, c.name, c.email, c.phone, c.address, c.note, c.fees,
        COALESCE(SUM(CASE WHEN ch.receipt_no IS NOT NULL THEN ch.total_sen END), 0) AS paid_sen
      FROM clients c LEFT JOIN charges ch ON ch.client_id = c.id AND ch.cancelled_on IS NULL
      GROUP BY c.id ORDER BY c.name COLLATE NOCASE, c.id`,
-  ).all<ClientRow>()).results;
+  ).all<Omit<ClientRow, "fees"> & { fees: string }>()).results.map(withFees);
 }
 
 export async function clientById(db: D1Database, id: number): Promise<Client | null> {
-  return db.prepare(`SELECT ${CLIENT} FROM clients WHERE id = ?`).bind(id).first<Client>();
+  const row = await db.prepare(`SELECT ${CLIENT} FROM clients WHERE id = ?`).bind(id).first<Omit<Client, "fees"> & { fees: string }>();
+  return row ? withFees(row) : null;
 }
 
 export async function addClient(db: D1Database, client: Omit<Client, "id">): Promise<number> {
-  const made = await db.prepare("INSERT INTO clients (name, email, phone, address, note, monthly_sen, monthly_what, monthly_from) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
-    .bind(client.name, client.email, client.phone, client.address, client.note, client.monthly_sen, client.monthly_what, client.monthly_from)
+  const made = await db.prepare("INSERT INTO clients (name, email, phone, address, note, fees) VALUES (?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(client.name, client.email, client.phone, client.address, client.note, JSON.stringify(client.fees))
     .first<{ id: number }>();
   return made!.id;
 }
 
 export async function updateClient(db: D1Database, id: number, client: Omit<Client, "id">): Promise<void> {
-  await db.prepare("UPDATE clients SET name = ?, email = ?, phone = ?, address = ?, note = ?, monthly_sen = ?, monthly_what = ?, monthly_from = ? WHERE id = ?")
-    .bind(client.name, client.email, client.phone, client.address, client.note, client.monthly_sen, client.monthly_what, client.monthly_from, id).run();
+  await db.prepare("UPDATE clients SET name = ?, email = ?, phone = ?, address = ?, note = ?, fees = ? WHERE id = ?")
+    .bind(client.name, client.email, client.phone, client.address, client.note, JSON.stringify(client.fees), id).run();
 }
 
 /** Only a client with no invoice or receipt, not even a cancelled one, can be removed. */

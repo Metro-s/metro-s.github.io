@@ -1,13 +1,14 @@
-// A client's monthly fee, and which month each line of an invoice or receipt is for. A line that is for a month says
-// which month it starts at, and its quantity is how many months it covers. Several things can be for the same month
-// (a server, email, a domain); the monthly fee is the line with the fee's name.
-import type { Charge, Client, Item, Kind, Line } from "./charges.ts";
+// A client's monthly fees (a server, email), and which month each line of an invoice or receipt is for. A line that
+// is for a month says which month it starts at, and its quantity is how many months it covers. A line is for one of
+// the client's fees when it has that fee's name.
+import type { Charge, Client, Fee, Item, Kind, Line } from "./charges.ts";
 import { addMonths, niceMonth, rm } from "./format.ts";
 
 /** The books start here. */
 export const FIRST_MONTH = "2026-01";
 export const LAST_MONTH = "2099-12";
 export const MAX_MONTHS = 60;
+export const MAX_FEES = 20;
 
 /** The months a line covers, the first one first. */
 const monthsOf = (item: Item): string[] =>
@@ -28,20 +29,24 @@ function listOf(months: string[]): string {
   return runs.map(([from, count]) => span(from, count)).join(", ");
 }
 
-const tidyName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+export const tidyName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
 
-/** Whether a line is the client's monthly fee: it has the fee's name, or had it when the document was made. */
-export const isFee = (item: Item, client: Client) =>
-  !!item.month && !!client.monthly_sen && (!!item.fee || tidyName(item.what!) === tidyName(client.monthly_what));
+/** The monthly fee a line is for, if any: the one it was marked with when made, or else the one with its name. */
+export function feeOf(item: Item, client: Client): Fee | undefined {
+  if (!item.month) return undefined;
+  return client.fees.find((fee) => fee.id === item.fee) ?? client.fees.find((fee) => tidyName(fee.what) === tidyName(item.what!));
+}
 
 /** One month of one line. `key` tells apart the different things a month can be for. */
-interface Part { month: string; key: string; what: string; sen: number; fee: boolean; charge?: Charge }
+interface Part { month: string; key: string; what: string; sen: number; fee?: Fee; charge?: Charge }
 
 function partsOf(items: Item[], client: Client, charge?: Charge): Part[] {
   return items.flatMap((item) => {
     const what = item.what ?? item.description;
-    const fee = isFee(item, client);
-    return monthsOf(item).map((month) => ({ month, key: `${month} ${fee ? "" : tidyName(what)}`, what, sen: item.unitSen, fee, charge }));
+    const fee = feeOf(item, client);
+    // A fee is one thing whatever it is called; anything else is told apart by its name.
+    const thing = fee ? `#${fee.id}` : tidyName(what);
+    return monthsOf(item).map((month) => ({ month, key: `${month} ${thing}`, what, sen: item.unitSen, fee, charge }));
   });
 }
 
@@ -55,31 +60,36 @@ function inWords(parts: Part[]): string {
 const counts = (charge: Charge) => !charge.cancelled_on;
 const waits = (charge: Charge) => !charge.cancelled_on && !charge.receipt_no;
 
-/** Months up to now that have a fee and are on no document. */
-function unbilled(client: Client, charges: Charge[], thisMonth: string): string[] {
-  const months: string[] = [];
-  if (!client.monthly_sen || !client.monthly_from) return months;
-  const billed = new Set(charges.filter(counts).flatMap((charge) => partsOf(charge.items, client)).filter((part) => part.fee).map((part) => part.month));
-  for (let month = client.monthly_from; month <= thisMonth; month = addMonths(month, 1)) {
-    if (!billed.has(month)) months.push(month);
-  }
-  return months;
+/** Each fee's months up to now that are on no document. */
+function unbilled(client: Client, charges: Charge[], thisMonth: string): { fee: Fee; month: string }[] {
+  const billed = new Set(charges.filter(counts).flatMap((charge) => partsOf(charge.items, client)).map((part) => part.key));
+  return client.fees.flatMap((fee) => {
+    const months: { fee: Fee; month: string }[] = [];
+    for (let month = fee.from; month <= thisMonth; month = addMonths(month, 1)) {
+      if (!billed.has(`${month} #${fee.id}`)) months.push({ fee, month });
+    }
+    return months;
+  });
 }
 
 /** What they have not paid: invoices waiting, and monthly fees up to now that are on none. */
 export function owed(client: Client, charges: Charge[], thisMonth: string): number {
   const waiting = charges.filter(waits).reduce((sum, charge) => sum + charge.total_sen, 0);
-  return waiting + client.monthly_sen * unbilled(client, charges, thisMonth).length;
+  return waiting + unbilled(client, charges, thisMonth).reduce((sum, { fee }) => sum + fee.sen, 0);
 }
 
-/** The last of the months whose fee was paid one after another from the first, or null. */
+/** The month up to which every fee is paid, each from its first month, or null. */
 export function paidUpTo(client: Client, charges: Charge[]): string | null {
-  if (!client.monthly_sen) return null;
+  if (!client.fees.length) return null;
   const receipts = charges.filter((charge) => counts(charge) && charge.receipt_no);
-  const paid = new Set(receipts.flatMap((charge) => partsOf(charge.items, client)).filter((part) => part.fee).map((part) => part.month));
-  let last: string | null = null;
-  for (let month = client.monthly_from; paid.has(month); month = addMonths(month, 1)) last = month;
-  return last;
+  const paid = new Set(receipts.flatMap((charge) => partsOf(charge.items, client)).map((part) => part.key));
+  const firstUnpaid = client.fees.map((fee) => {
+    let month = fee.from;
+    while (paid.has(`${month} #${fee.id}`)) month = addMonths(month, 1);
+    return month;
+  }).sort()[0];
+  const last = addMonths(firstUnpaid, -1);
+  return last >= client.fees.map((fee) => fee.from).sort()[0] ? last : null;
 }
 
 /** The waiting invoices a new document takes the place of, or why its lines cannot be charged. */
@@ -98,9 +108,9 @@ export function claim(kind: Kind, items: Item[], client: Client, charges: Charge
     if (charge.items.some((item) => !item.month)) {
       return `${inWords(both)} is already on ${charge.invoice_no}, which has other things too. Mark it paid or cancel it first.`;
     }
-    // Nothing the old invoice asks for may drop out. The one thing that can be left for later is the monthly fee of a
+    // Nothing the old invoice asks for may drop out. The one thing that can be left for later is a monthly fee on a
     // part payment, because it is then owed again by itself.
-    const lost = theirs.filter((part) => !wanted.has(part.key) && !(kind === "receipt" && part.fee && part.month >= client.monthly_from));
+    const lost = theirs.filter((part) => !wanted.has(part.key) && !(kind === "receipt" && part.fee && part.month >= part.fee.from));
     if (lost.length) {
       const then = kind === "receipt"
         ? `Add that too if they paid it. If not, cancel ${charge.invoice_no} first.`
@@ -113,10 +123,11 @@ export function claim(kind: Kind, items: Item[], client: Client, charges: Charge
 }
 
 /**
- * What a new invoice or receipt for this client starts with: the fee for every month owed, and the lines of unpaid
- * invoices whose month has come. With a count: the fee for that many months not paid yet, from the first of them.
+ * What a new invoice or receipt for this client starts with: each fee for every month owed, and the lines of unpaid
+ * invoices whose month has come. With a count: each fee for that many months not paid yet, from the first of them.
+ * `dueSen` is what is owed now, whatever the count.
  */
-export function fillIn(client: Client, charges: Charge[], thisMonth: string, count?: number): { lines: Line[]; notes: string[]; due: number } {
+export function fillIn(client: Client, charges: Charge[], thisMonth: string, count?: number): { lines: Line[]; notes: string[]; dueSen: number } {
   const live = charges.filter(counts);
   const parts = live.flatMap((charge) => partsOf(charge.items, client, charge));
   // A waiting invoice with other things too stays as it is.
@@ -124,31 +135,41 @@ export function fillIn(client: Client, charges: Charge[], thisMonth: string, cou
   const open = parts.filter((part) => waits(part.charge!) && !mixed.has(part.charge!));
   // The invoices the new document takes over.
   const over = new Set(open.filter((part) => part.month <= thisMonth).map((part) => part.charge!));
-  const taken = (month: string) => parts.some((part) => part.fee && part.month === month && (!!part.charge!.receipt_no || mixed.has(part.charge!)));
+  const taken = (key: string) => parts.some((part) => part.key === key && (!!part.charge!.receipt_no || mixed.has(part.charge!)));
+  const takenOver = () => open.filter((part) => over.has(part.charge!));
 
-  const due = new Set([...unbilled(client, live, thisMonth), ...open.filter((part) => part.fee && over.has(part.charge!)).map((part) => part.month)]);
-  let months = [...due].sort();
-  if (count && client.monthly_sen) {
-    let month = months[0] ?? client.monthly_from;
-    for (months = []; months.length < count; month = addMonths(month, 1)) if (!taken(month)) months.push(month);
-    for (const part of open) if (part.fee && months.includes(part.month)) over.add(part.charge!);
+  let fill: { month: string; what: string; sen: number; fee?: Fee }[] = [
+    ...unbilled(client, live, thisMonth).map(({ fee, month }) => ({ month, what: fee.what, sen: fee.sen, fee })),
+    // A fee already asked for keeps its price, and goes by the name it has now.
+    ...takenOver().map((part) => ({ month: part.month, what: part.fee?.what ?? part.what, sen: part.sen, fee: part.fee })),
+  ];
+  const dueSen = fill.reduce((sum, line) => sum + line.sen, 0);
+
+  if (count && client.fees.length) {
+    const fees = client.fees.flatMap((fee) => {
+      const months: typeof fill = [];
+      let month = fill.filter((line) => line.fee === fee).map((line) => line.month).sort()[0] ?? fee.from;
+      for (; months.length < count; month = addMonths(month, 1)) {
+        if (taken(`${month} #${fee.id}`)) continue;
+        const asked = open.find((part) => part.fee === fee && part.month === month);
+        if (asked) over.add(asked.charge!);
+        months.push({ month, what: fee.what, sen: asked?.sen ?? fee.sen, fee });
+      }
+      return months;
+    });
+    fill = [...fees, ...takenOver().filter((part) => !part.fee)];
   }
 
-  // The fee for those months (one already asked for keeps its name and price), then the rest of what is taken over.
-  const fill = months.map((month) => {
-    const asked = open.find((part) => part.fee && part.month === month);
-    return { month, what: asked?.what ?? client.monthly_what, sen: asked?.sen ?? client.monthly_sen, fee: true };
-  });
-  fill.push(...open.filter((part) => !part.fee && over.has(part.charge!)));
-
-  const runs: { month: string; qty: number; what: string; sen: number; fee: boolean }[] = [];
-  for (const { month, what, sen, fee } of fill.sort((a, b) => a.month.localeCompare(b.month))) {
-    const run = runs.find((r) => r.fee === fee && r.what === what && r.sen === sen && r.qty < MAX_MONTHS && addMonths(r.month, r.qty) === month);
+  const runs: ((typeof fill)[number] & { qty: number })[] = [];
+  for (const line of [...fill].sort((a, b) => a.month.localeCompare(b.month))) {
+    const run = runs.find((r) => r.fee === line.fee && r.what === line.what && r.sen === line.sen && r.qty < MAX_MONTHS && addMonths(r.month, r.qty) === line.month);
     if (run) run.qty++;
-    else runs.push({ month, qty: 1, what, sen, fee });
+    else runs.push({ ...line, qty: 1 });
   }
+  // The fees in the client's order, then the rest.
+  const place = (fee?: Fee) => (fee ? client.fees.indexOf(fee) : client.fees.length);
   const lines = runs
-    .sort((a, b) => Number(b.fee) - Number(a.fee))
+    .sort((a, b) => place(a.fee) - place(b.fee))
     .map((run) => ({ description: run.what, qty: String(run.qty), price: (run.sen / 100).toFixed(2), month: run.month }));
 
   const notes = live.filter(waits).flatMap((charge) => {
@@ -159,7 +180,7 @@ export function fillIn(client: Client, charges: Charge[], thisMonth: string, cou
     if (!over.has(charge)) return [];
     return [`${charge.invoice_no} is not paid yet (${rm(charge.total_sen)}). Its lines are filled in below, and the new one takes its place.`];
   });
-  return { lines, notes, due: due.size };
+  return { lines, notes, dueSen };
 }
 
 export interface MonthRow { month: string; what: string; sen: number; charge: Charge | null }
@@ -174,15 +195,19 @@ export function monthByMonth(client: Client, charges: Charge[], thisMonth: strin
   })));
   const missing = unbilled(client, charges, thisMonth);
   const waiting = parts.filter((part) => !part.charge!.receipt_no).map((part) => part.month);
-  const first = [addMonths(thisMonth, -11), ...missing, ...waiting].sort()[0];
+  const first = [addMonths(thisMonth, -11), ...missing.map(({ month }) => month), ...waiting].sort()[0];
   const last = [thisMonth, ...parts.map((part) => part.month)].sort().at(-1)!;
 
   const rows: MonthRow[] = [];
   for (let month = last; month >= first; month = addMonths(month, -1)) {
-    if (missing.includes(month)) rows.push({ month, what: client.monthly_what, sen: client.monthly_sen, charge: null });
-    // The monthly fee first, then what else the month was for.
-    const on = parts.filter((part) => part.month === month).sort((a, b) => Number(b.fee) - Number(a.fee));
-    rows.push(...on.map((part) => ({ month, what: part.what, sen: part.sen, charge: part.charge! })), ...others.filter((other) => other.month === month));
+    const on = parts.filter((part) => part.month === month);
+    const row = ({ what, sen, charge }: Part): MonthRow => ({ month, what, sen, charge: charge! });
+    // The monthly fees first, in the client's order, then what else the month was for.
+    for (const fee of client.fees) {
+      rows.push(...on.filter((part) => part.fee === fee).map(row));
+      if (missing.some((gap) => gap.fee === fee && gap.month === month)) rows.push({ month, what: fee.what, sen: fee.sen, charge: null });
+    }
+    rows.push(...on.filter((part) => !part.fee).map(row), ...others.filter((other) => other.month === month));
   }
   return rows;
 }

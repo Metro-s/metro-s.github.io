@@ -4,17 +4,17 @@ import {
   addClient, allCharges, cancelCharge, chargeById, chargesOfClient, clientById, clientList, companyDetails, createCharge, deleteClient,
   emailsOf, justMade, markPaid, MAX_LINES, METHODS, numberOf, readItems, saveCompany, updateClient,
 } from "./charges.ts";
-import type { Charge, Client, Company, Line } from "./charges.ts";
+import type { Charge, Client, Company, Fee, Line } from "./charges.ts";
 import type { Owner } from "./data.ts";
 import { addMonths, isDate, isMonth, parseAmount } from "./format.ts";
 import { redirect, respond, SECURITY } from "./http.ts";
 import type { Field } from "./http.ts";
-import { claim, FIRST_MONTH, fillIn, isFee, MAX_MONTHS, owed } from "./monthly.ts";
+import { claim, feeOf, FIRST_MONTH, fillIn, MAX_FEES, MAX_MONTHS, owed, tidyName } from "./monthly.ts";
 import { canPrint, documentPdf } from "./pdf.ts";
 import { emailCharge } from "./send.ts";
 import { message } from "./views.ts";
 import { chargePage, chargesPage, clientPage, clientsPage, companyPage, newChargePage, newClientPage } from "./views-sales.ts";
-import type { ClientValues, NewChargeValues } from "./views-sales.ts";
+import type { ClientValues, FeeValues, NewChargeValues } from "./views-sales.ts";
 
 export interface Asked {
   env: Env; url: URL; now: Date; today: string; owner: Owner; post: boolean; path: string; field: Field; form: FormData;
@@ -30,32 +30,46 @@ const tidy = (text: string) => text.normalize("NFC").replace(/[\u200b-\u200d\ufe
 const oneLine = (text: string, max: number) => tidy(text).replace(/\s+/g, " ").slice(0, max);
 const someLines = (text: string, max: number) => tidy(text).replace(/\r\n?/g, "\n").replace(/[^\S\n]/g, " ").slice(0, max);
 
-/** The client as typed (to show again if something is wrong) and as it would be saved. */
-function readClient(field: Field, thisMonth: string): { typed: ClientValues; client: Omit<Client, "id">; error?: string } {
+/** The rows of monthly fees in a client's form. A row left blank is not a fee. */
+function typedFees(form: FormData): FeeValues[] {
+  const all = (name: string) => form.getAll(name).map((value) => String(value).trim());
+  const [ids, amounts, froms] = [all("fee_id"), all("fee_amount"), all("fee_from")];
+  return all("fee_what")
+    .map((what, i) => ({ id: ids[i] ?? "", what: oneLine(what, 100), amount: (amounts[i] ?? "").slice(0, 20), from: froms[i] ?? "" }))
+    .filter((row) => row.what || row.amount);
+}
+
+/** The client as typed (to show again if something is wrong) and as it would be saved. `before` are their fees now. */
+function readClient({ field, form, today, now }: Asked, before: Fee[] = []): { typed: ClientValues; client: Omit<Client, "id">; error?: string } {
+  const thisMonth = today.slice(0, 7);
   const typed = {
     name: oneLine(field("name"), 100),
     email: field("email").slice(0, 254),
     phone: oneLine(field("phone"), 30),
     address: someLines(field("address"), 300),
     note: someLines(field("note"), 500),
-    monthly: field("monthly").slice(0, 20),
-    monthly_what: oneLine(field("monthly_what"), 100),
-    monthly_from: field("monthly_from"),
+    fees: typedFees(form),
   };
-  const sen = typed.monthly ? parseAmount(typed.monthly) : 0;
-  const from = typed.monthly_from || thisMonth;
-  const { monthly, ...kept } = typed;
-  const client = {
-    ...kept,
-    monthly_sen: sen ?? 0,
-    monthly_what: typed.monthly_what || (sen ? "Monthly fee" : ""),
-    monthly_from: sen ? from : "",
-  };
+  const fees: Fee[] = [];
+  let wrong = typed.fees.length > MAX_FEES ? `At most ${MAX_FEES} monthly fees.` : undefined;
+  for (const [i, row] of typed.fees.entries()) {
+    const sen = parseAmount(row.amount);
+    const from = row.from || thisMonth;
+    if (!row.what) wrong ??= "Write what each monthly fee is for.";
+    else if (!sen || sen > 99_999_999) wrong ??= "Write each monthly amount like 50 or 49.90.";
+    else if (!isMonth(from) || from < FIRST_MONTH || from > addMonths(thisMonth, MAX_MONTHS)) wrong ??= "Choose the first month to charge.";
+    else if (fees.some((fee) => tidyName(fee.what) === tidyName(row.what))) wrong ??= "Two monthly fees have the same name.";
+    else {
+      const kept = before.find((fee) => String(fee.id) === row.id && !fees.some((other) => other.id === fee.id));
+      // A new one gets a number never used before, so that old documents cannot take it for one that was removed.
+      fees.push({ id: kept?.id ?? now.getTime() + i, what: row.what, sen, from });
+    }
+  }
+  const client = { ...typed, fees };
   const error = !client.name ? "Write the client's name."
     : client.email && !EMAIL_ADDRESS.test(client.email) ? "That email address does not look right."
-    : sen === null || sen > 99_999_999 ? "Write the monthly fee as an amount, such as 50 or 49.90."
-    : sen && (!isMonth(from) || from < FIRST_MONTH || from > addMonths(thisMonth, MAX_MONTHS)) ? "Choose the first month to charge."
-    : !canPrint(client.name + client.address + client.monthly_what) ? UNPRINTABLE
+    : wrong ? wrong
+    : !canPrint(client.name + client.address + fees.map((fee) => fee.what).join("")) ? UNPRINTABLE
     : undefined;
   return { typed, client, error };
 }
@@ -75,7 +89,8 @@ function paymentError(on: string, method: string, today: string): string | null 
 
 // ---- clients
 
-async function clients({ env, url, today, owner, post, path, field }: Asked): Promise<Response | null> {
+async function clients(asked: Asked): Promise<Response | null> {
+  const { env, url, today, owner, post, path } = asked;
   const db = env.DB;
   const thisMonth = today.slice(0, 7);
   if (path === "/erp/clients" && !post) {
@@ -84,7 +99,7 @@ async function clients({ env, url, today, owner, post, path, field }: Asked): Pr
     return respond(clientsPage({ owner, clients: withOwed, notice: url.searchParams.has("removed") ? "Client removed." : undefined }));
   }
   if (path === "/erp/clients") {
-    const { typed, client, error } = readClient(field, thisMonth);
+    const { typed, client, error } = readClient(asked);
     if (error) return respond(newClientPage({ owner, today, values: typed, error }), 400);
     return redirect(`/erp/clients/${await addClient(db, client)}?added=1`);
   }
@@ -103,7 +118,7 @@ async function clients({ env, url, today, owner, post, path, field }: Asked): Pr
     return show({ error: "This client has invoices or receipts on record, so they cannot be removed." }, 400);
   }
   if (!post) return show({ notice: url.searchParams.has("added") ? "Client added." : url.searchParams.has("saved") ? "Saved." : undefined });
-  const read = readClient(field, thisMonth);
+  const read = readClient(asked, client.fees);
   if (read.error) return show({ error: read.error, values: read.typed }, 400);
   await updateClient(db, client.id, read.client);
   return redirect(`/erp/clients/${client.id}?saved=1`);
@@ -142,7 +157,10 @@ async function newCharge({ env, now, today, owner, field, form }: Asked): Promis
   if (wrong) return again(wrong);
 
   const paid = kind === "receipt" ? { on: values.paidOn, method: values.method } : undefined;
-  const items = read.items.map((item) => (isFee(item, client) ? { ...item, fee: true } : item));
+  const items = read.items.map((item) => {
+    const fee = feeOf(item, client);
+    return fee ? { ...item, fee: fee.id } : item;
+  });
   const charge = { client, items, total: read.total, note: values.note, today, paid };
   // Looked for first: to a second press, the months already look taken.
   const copy = await justMade(db, charge, now);
