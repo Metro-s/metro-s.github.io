@@ -55,8 +55,8 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") menu(false);
 });
 
-// The lines of a new invoice or receipt, totalled as they are typed. The server adds them up again when the
-// document is made; these figures are only there to check before pressing the button.
+// The lines of a new invoice or receipt, and a client's monthly fees, totalled as they are typed. The server adds
+// them up again when it saves; these figures are only there to check before pressing the button.
 const senOf = (text) => {
   const typed = text.trim().replace(/^rm\s*/i, "");
   if (!/^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(typed)) return null;
@@ -68,11 +68,13 @@ const rmOf = (sen) => `RM ${Math.floor(sen / 100).toLocaleString("en-US")}.${Str
 function addUp(form) {
   let total = 0;
   for (const line of form.querySelectorAll("[data-line]")) {
-    const typed = line.querySelector('[name="qty"]').value.trim();
+    // A monthly fee has no quantity and no amount of its own to show.
+    const typed = line.querySelector('[name="qty"]')?.value.trim() ?? "";
     const quantity = typed === "" ? 1 : /^[1-9]\d{0,3}$/.test(typed) ? Number(typed) : null;
-    const price = senOf(line.querySelector('[name="price"]').value);
+    const price = senOf(line.querySelector('[name="price"], [name="fee_amount"]').value);
     const amount = quantity === null || price === null ? null : quantity * price;
-    line.querySelector("[data-amount]").textContent = amount === null ? "–" : rmOf(amount);
+    const shown = line.querySelector("[data-amount]");
+    if (shown) shown.textContent = amount === null ? "–" : rmOf(amount);
     total += amount ?? 0;
   }
   form.querySelector("[data-total]").textContent = rmOf(total);
@@ -92,7 +94,7 @@ document.addEventListener("click", (event) => {
   if (remove) {
     const line = remove.closest("[data-line]");
     if (body.children.length > 1) line.remove();
-    else line.querySelectorAll("input, select").forEach((input) => (input.value = ""));
+    else line.querySelectorAll("input, select").forEach((input) => (input.value = input.dataset.blank ?? ""));
   }
   addUp(form);
 });

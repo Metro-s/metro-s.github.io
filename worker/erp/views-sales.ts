@@ -34,7 +34,7 @@ export function clientsPage(data: { owner: Owner; clients: (ClientRow & { owed_s
       <td><a href="/erp/clients/${client.id}">${client.name}</a></td>
       <td class="wide-only">${client.email || "–"}</td>
       <td class="wide-only">${client.phone || "–"}</td>
-      <td class="num wide-only">${client.monthly_sen ? rm(client.monthly_sen) : "–"}</td>
+      <td class="num wide-only">${client.fees.length ? rm(client.fees.reduce((sum, fee) => sum + fee.sen, 0)) : "–"}</td>
       <td class="num">${rm(client.paid_sen)}</td>
       <td class="num">${rm(client.owed_sen)}</td>
     </tr>`)}
@@ -44,13 +44,24 @@ export function clientsPage(data: { owner: Owner; clients: (ClientRow & { owed_s
 </section>`, { owner, path: "/erp/clients", notice, actions: html`<a class="button" href="/erp/clients/new">New client</a>` });
 }
 
-/** A client's form: `monthly` is the fee as typed, in ringgit. */
-export interface ClientValues {
-  name?: string; email?: string; phone?: string; address?: string; note?: string;
-  monthly?: string; monthly_what?: string; monthly_from?: string;
-}
+/** One monthly fee in a client's form, as typed: the amount is in ringgit. */
+export interface FeeValues { id: string; what: string; amount: string; from: string }
+export interface ClientValues { name?: string; email?: string; phone?: string; address?: string; note?: string; fees?: FeeValues[] }
 
-const valuesOf = (client: Client): ClientValues => ({ ...client, monthly: client.monthly_sen ? (client.monthly_sen / 100).toFixed(2) : "" });
+const valuesOf = (client: Client): ClientValues => ({
+  ...client,
+  fees: client.fees.map((fee) => ({ id: String(fee.id), what: fee.what, amount: (fee.sen / 100).toFixed(2), from: fee.from })),
+});
+
+const NO_FEE: FeeValues = { id: "", what: "", amount: "", from: "" };
+
+const feeRow = (fee: FeeValues, today: string) => html`<div class="fee" data-line>
+        <input type="hidden" name="fee_id" value="${fee.id}">
+        <label class="fee-what">What for <input name="fee_what" value="${fee.what}" maxlength="100" placeholder="Server"></label>
+        <label>RM a month <input name="fee_amount" value="${fee.amount}" maxlength="20" inputmode="decimal" placeholder="50.00"></label>
+        <label>First month to charge <select name="fee_from" data-blank="${today.slice(0, 7)}">${monthOptions(today, fee.from || today.slice(0, 7))}</select></label>
+        <button type="button" class="quiet" data-remove-line aria-label="Remove this monthly fee">×</button>
+      </div>`;
 
 const clientFields = (v: ClientValues, today: string) => html`
     <label>Name (person or company) <input name="name" value="${v.name}" maxlength="100" required></label>
@@ -58,15 +69,20 @@ const clientFields = (v: ClientValues, today: string) => html`
     <label>Phone <input name="phone" value="${v.phone}" maxlength="30" inputmode="tel"></label>
     <label class="wide">Address (printed on their documents) <textarea name="address" rows="3" maxlength="300">${v.address}</textarea></label>
     <label class="wide">Your own note (never printed) <textarea name="note" rows="2" maxlength="500" placeholder="Server renews every January">${v.note}</textarea></label>
-    <label>Monthly fee in RM (empty if none) <input name="monthly" value="${v.monthly}" maxlength="20" inputmode="decimal" placeholder="50.00"></label>
-    <label>What the monthly fee is for <input name="monthly_what" value="${v.monthly_what}" maxlength="100" placeholder="Server"></label>
-    <label>First month to charge <select name="monthly_from">${monthOptions(today, v.monthly_from || today.slice(0, 7))}</select></label>`;
+    <div class="wide fees">
+      <h3>Monthly fees</h3>
+      <p class="muted small">What they pay every month, such as a server or email. Leave empty if nothing.</p>
+      <div data-lines-body>${(v.fees?.length ? v.fees : [NO_FEE]).map((fee) => feeRow(fee, today))}</div>
+      <template data-line-template>${feeRow(NO_FEE, today)}</template>
+      <p><button type="button" class="quiet" data-add-line>+ Add another monthly fee</button></p>
+      <p class="total"><span>A month</span><output data-total>RM 0.00</output></p>
+    </div>`;
 
 export function newClientPage(data: { owner: Owner; today: string; values?: ClientValues; error?: string }): Html {
   const { owner, today, values = {}, error } = data;
   return page("New client", html`
 <section class="card">
-  <form class="fields fields--3" method="post" action="/erp/clients">${clientFields(values, today)}
+  <form class="fields fields--3" method="post" action="/erp/clients" data-lines>${clientFields(values, today)}
     <div class="actions wide"><button>Add client</button><a class="button quiet" href="/erp/clients">Back</a></div>
   </form>
 </section>`, { owner, path: "/erp/clients", error });
@@ -88,13 +104,13 @@ function monthsCard(client: Client, charges: Charge[], today: string): Html {
   const paid = charges.filter((c) => !c.cancelled_on && c.paid_on && c.paid_on > aYearAgo).reduce((sum, c) => sum + c.total_sen, 0);
   return html`<section class="card" id="record">
   <h2>Month by month</h2>
-  <p class="muted">${client.monthly_sen
-    ? `${client.monthly_what}: ${rm(client.monthly_sen)} a month, from ${niceMonth(client.monthly_from)}.`
+  <p class="muted">${client.fees.length
+    ? `${client.fees.map((fee) => `${fee.what} ${rm(fee.sen)} a month, from ${niceMonth(fee.from)}`).join("; ")}.`
     : "No monthly fee set. Add one under Details to also see the months not paid yet."}</p>
   <div class="figures">
     ${owes > 0 && html`<div class="owes"><span class="muted">Owes now</span><b>${rm(owes)}</b></div>`}
     <div><span class="muted">Paid in the last 12 months</span><b>${rm(paid)}</b></div>
-    ${upTo && html`<div><span class="muted">Monthly fee</span><b>Paid up to ${niceMonth(upTo)}</b></div>`}
+    ${upTo && html`<div><span class="muted">Monthly fees</span><b>Paid up to ${niceMonth(upTo)}</b></div>`}
   </div>
   ${rows.length
     ? html`<div class="table-wrap"><table>
@@ -124,7 +140,7 @@ ${monthsCard(client, charges, today)}
 
 <section class="card">
   <h2>Details</h2>
-  <form class="fields fields--3" method="post" action="/erp/clients/${client.id}">${clientFields(values ?? valuesOf(client), today)}
+  <form class="fields fields--3" method="post" action="/erp/clients/${client.id}" data-lines>${clientFields(values ?? valuesOf(client), today)}
     <div class="actions wide"><button>Save</button></div>
   </form>
   ${!charges.length && html`<form class="actions" method="post" action="/erp/clients/${client.id}/delete" data-confirm="Remove this client?"><button class="quiet danger">Remove client</button></form>`}
@@ -156,22 +172,22 @@ const lineRow = (line: Line, today: string) => html`<div class="line" data-line>
       <button type="button" class="quiet" data-remove-line aria-label="Remove this line">×</button>
     </div>`;
 
-/** The chosen client: how many months of their fee are due, and what to say about invoices still waiting. */
-export interface MonthlyHelp { client: Client; due: number; notes: string[] }
+/** The chosen client: what is owed now, and what to say about invoices still waiting. */
+export interface MonthlyHelp { client: Client; dueSen: number; notes: string[] }
 
-const monthlyCard = ({ client, due, notes }: MonthlyHelp) => {
+const monthlyCard = ({ client, dueSen, notes }: MonthlyHelp) => {
   const fill = (months: number) => `/erp/receipts/new?client=${client.id}&months=${months}`;
   return html`${notes.map((note) => html`<p class="hint">${note}</p>`)}
-  ${client.monthly_sen > 0 && html`<section class="card">
-    <h2>Monthly fee</h2>
-    <p>${client.monthly_what}: ${rm(client.monthly_sen)} a month. Fill in:</p>
+  ${client.fees.length > 0 && html`<section class="card">
+    <h2>Monthly fees</h2>
+    <p>Every month: ${client.fees.map((fee) => `${fee.what} ${rm(fee.sen)}`).join(", ")}. Fill in:</p>
     <div class="actions">
-      ${due > 0 && html`<a class="button quiet" href="/erp/receipts/new?client=${client.id}">Owed now (${due} ${due === 1 ? "month" : "months"})</a>`}
+      ${dueSen > 0 && html`<a class="button quiet" href="/erp/receipts/new?client=${client.id}">Owed now (${rm(dueSen)})</a>`}
       <a class="button quiet" href="${fill(1)}">1 month</a>
       <a class="button quiet" href="${fill(6)}">6 months</a>
       <a class="button quiet" href="${fill(12)}">1 year</a>
     </div>
-    <p class="muted small">For another number of months, change Qty below. You can change the price too. Keep the name "${client.monthly_what}" on that line, so it is counted as the monthly fee.</p>
+    <p class="muted small">For another number of months, change Qty below. You can change the price too. Keep the names on those lines, so they are counted as the monthly fees.</p>
   </section>`}`;
 };
 
