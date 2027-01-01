@@ -133,7 +133,7 @@ export function setupPage(key: string, existing: Owner[], reset: boolean, error?
 }
 
 export const statusTag = (charge: Charge) =>
-  charge.cancelled_on ? html`<span class="tag">Cancelled</span>`
+  charge.cancelled_on ? html`<span class="tag">${charge.replaced_by ? "Replaced" : "Cancelled"}</span>`
     : charge.receipt_no ? html`<span class="tag tag--good">Paid</span>`
     : html`<span class="tag tag--wait">Waiting for payment</span>`;
 

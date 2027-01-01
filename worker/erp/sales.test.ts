@@ -37,10 +37,10 @@ async function office() {
   const addClient = (fields: Record<string, string> = {}) =>
     call("POST", "/erp/clients", { name: "Contoh Sdn Bhd", email: "accounts@contoh.example", phone: "", address: "1 Jalan Contoh\nShah Alam", note: "", ...fields });
   /** Makes a document for client 1. lines: [description, quantity, price]. */
-  const make = (kind: "invoice" | "receipt", lines: [string, string, string][] = [["Server hosting", "12", "50"]], extra: Record<string, string> = {}) =>
+  const make = (kind: "invoice" | "receipt", lines: [string, string, string, string?][] = [["Server hosting", "12", "50"]], extra: Record<string, string> = {}) =>
     call("POST", "/erp/receipts", [
       ...Object.entries({ client: "1", kind, note: "", paid_on: "2026-12-31", method: "Bank transfer", ...extra }),
-      ...lines.flatMap(([desc, qty, price]): [string, string][] => [["desc", desc], ["qty", qty], ["price", price]]),
+      ...lines.flatMap(([desc, qty, price, month = ""]): [string, string][] => [["desc", desc], ["qty", qty], ["price", price], ["month", month]]),
     ]);
   const moneyIn = async () => (await call("GET", "/erp")).body.match(/Money in<\/span><b>([^<]+)</)![1];
   return { env, call, mail, later, addClient, make, moneyIn };
@@ -295,3 +295,146 @@ test("nothing is emailed without an address, or once cancelled", async () => {
   assert.equal((await call("POST", "/erp/receipts/1/email")).status, 400);
   assert.equal(mail.length, 0);
 });
+
+// ---- monthly fees (today is 31 December 2026)
+
+const MONTHLY = { monthly: "50", monthly_what: "Server fee", monthly_from: "2026-11" };
+
+/** The lines already filled in on a new invoice or receipt: [first month, months, price]. */
+const filled = (body: string) =>
+  body.replace(/<template[\s\S]*?<\/template>/g, "").split("data-line>").slice(1).map((line) => [
+    line.match(/<option value="(\d{4}-\d{2})" selected>/)?.[1] ?? "",
+    line.match(/name="qty" value="([^"]*)"/)![1],
+    line.match(/name="price" value="([^"]*)"/)![1],
+  ]);
+
+/** A client's page: the month by month card, as one line of text. */
+const recordOf = (body: string) => body.match(/<section class="card" id="record">[\s\S]*?<\/section>/)![0].replace(/\s+/g, " ");
+/** One month's row in it. */
+const row = (record: string, month: string) => record.split("<tr>").find((part) => part.includes(`>${month}<`)) ?? "";
+
+test("a monthly fee shows what is owed and fills in the unpaid months", async () => {
+  const { call, addClient } = await office();
+  await addClient(MONTHLY);
+  assert.match((await call("GET", "/erp/clients")).body, /<td class="num">RM 100\.00<\/td>/);
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  assert.match(record, /Owes now<\/span><b>RM 100\.00/);
+  assert.match(row(record, "Nov 2026"), /Not paid/);
+  assert.match(row(record, "Dec 2026"), />Due</);
+  assert.deepEqual(filled((await call("GET", "/erp/receipts/new?client=1")).body), [["2026-11", "2", "50.00"]]);
+});
+
+test("a receipt for months records each of them as paid", async () => {
+  const { call, addClient, make, moneyIn } = await office();
+  await addClient(MONTHLY);
+  await make("receipt", [["Server fee", "2", "50", "2026-11"]]);
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  for (const month of ["Nov 2026", "Dec 2026"]) assert.match(row(record, month), /Paid<\/span>.*RCP-2026-0001/);
+  assert.ok(!record.includes("Owes now"));
+  assert.equal(await moneyIn(), "RM 100.00");
+  assert.match(readPdf((await call("GET", "/erp/receipts/1/pdf")).bytes), /Server fee, Nov 2026 to Dec 2026/);
+});
+
+test("an unpaid month moves into the next invoice, so it is asked for once", async () => {
+  const { call, mail, later, addClient, make } = await office();
+  await addClient(MONTHLY);
+  await make("invoice", [["Server fee", "1", "50", "2026-11"]]);
+  later(60);
+  const fresh = (await call("GET", "/erp/receipts/new?client=1")).body;
+  assert.match(fresh, /INV-2026-0001 is not paid yet/);
+  assert.deepEqual(filled(fresh), [["2026-11", "2", "50.00"]]);
+
+  assert.equal((await make("invoice", [["Server fee", "2", "50", "2026-11"]])).location, "/erp/receipts/2?made=1");
+  assert.match((await call("GET", "/erp/receipts/1")).body, /Replaced by <a href="\/erp\/receipts\/2">INV-2026-0002/);
+  assert.match((await call("GET", "/erp/receipts/2")).body, /Replaces invoice INV-2026-0001/);
+  assert.match(recordOf((await call("GET", "/erp/clients/1")).body), /Owes now<\/span><b>RM 100\.00/);
+  assert.match(readPdf((await call("GET", "/erp/receipts/2/pdf")).bytes), /Replaces invoice INV-2026-0001/);
+  await call("POST", "/erp/receipts/2/email");
+  assert.match(mail[0].text, /It replaces invoice INV-2026-0001/);
+});
+
+test("a year can be paid ahead, and the next charge starts after it", async () => {
+  const { call, addClient, make, moneyIn } = await office();
+  await addClient({ ...MONTHLY, monthly_from: "2026-12" });
+  assert.deepEqual(filled((await call("GET", "/erp/receipts/new?client=1&months=12")).body), [["2026-12", "12", "50.00"]]);
+  await make("receipt", [["Server fee", "12", "50", "2026-12"]]);
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  assert.match(row(record, "Nov 2027"), /RCP-2026-0001/);
+  assert.match(record, /Paid up to Nov 2027/);
+  assert.deepEqual(filled((await call("GET", "/erp/receipts/new?client=1")).body), [["", "", ""]]);
+  assert.deepEqual(filled((await call("GET", "/erp/receipts/new?client=1&months=6")).body), [["2027-12", "6", "50.00"]]);
+  assert.equal(await moneyIn(), "RM 600.00");
+});
+
+test("a paid month is not charged again, and a month on two lines is refused", async () => {
+  const { later, addClient, make } = await office();
+  await addClient(MONTHLY);
+  await make("receipt", [["Server fee", "1", "50", "2026-11"]]);
+  later(60);
+  const again = await make("invoice", [["Server fee", "2", "50", "2026-11"]]);
+  assert.equal(again.status, 400);
+  assert.match(again.body, /Nov 2026 is already paid \(RCP-2026-0001\)/);
+  assert.match((await make("invoice", [["Server fee", "2", "50", "2026-12"], ["Server fee", "1", "50", "2027-01"]])).body, /Jan 2027 is on two lines/);
+  assert.match((await make("invoice", [["Server fee", "1", "50", "2025-12"]])).body, /Choose the month/);
+});
+
+test("pressing twice for the same months makes one document", async () => {
+  const { addClient, make } = await office();
+  await addClient(MONTHLY);
+  const lines: [string, string, string, string][] = [["Server fee", "2", "50", "2026-11"]];
+  const first = await make("receipt", lines);
+  assert.equal((await make("receipt", lines)).location, first.location);
+});
+
+test("an invoice with other things keeps its months, and another invoice cannot take only some", async () => {
+  const { call, later, addClient, make } = await office();
+  await addClient(MONTHLY);
+  await make("invoice", [["Server fee", "1", "50", "2026-11"], ["Website setup", "1", "500"]]);
+  later(60);
+  const fresh = (await call("GET", "/erp/receipts/new?client=1")).body;
+  assert.match(fresh, /Nov 2026 is already on INV-2026-0001/);
+  assert.deepEqual(filled(fresh), [["2026-12", "1", "50.00"]]);
+  assert.match((await make("receipt", [["Server fee", "1", "50", "2026-11"]])).body, /has other things too/);
+
+  await make("invoice", [["Server fee", "2", "50", "2027-01"]]);
+  later(60);
+  assert.match((await make("invoice", [["Server fee", "1", "50", "2027-01"]])).body, /INV-2026-0002 also asks for Feb 2027/);
+});
+
+test("paying only some months of an invoice leaves the rest owed", async () => {
+  const { call, later, addClient, make } = await office();
+  await addClient(MONTHLY);
+  await make("invoice", [["Server fee", "2", "50", "2026-11"]]);
+  later(60);
+  assert.equal((await make("receipt", [["Server fee", "1", "50", "2026-11"]])).location, "/erp/receipts/2?made=1");
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  assert.match(record, /Owes now<\/span><b>RM 50\.00/);
+  assert.match(row(record, "Dec 2026"), />Due</);
+});
+
+test("paying an invoice pays its months, and cancelling the receipt makes them unpaid again", async () => {
+  const { call, addClient, make } = await office();
+  await addClient(MONTHLY);
+  await make("invoice", [["Server fee", "2", "50", "2026-11"]]);
+  const record = async () => recordOf((await call("GET", "/erp/clients/1")).body);
+  assert.match(row(await record(), "Nov 2026"), /Waiting/);
+  await call("POST", "/erp/receipts/1/paid", { paid_on: "2026-12-31", method: "Cash" });
+  assert.match(row(await record(), "Nov 2026"), /Paid<\/span>.*31 Dec 2026/);
+  await call("POST", "/erp/receipts/1/cancel");
+  assert.match(row(await record(), "Nov 2026"), /Not paid/);
+  assert.match(await record(), /Owes now<\/span><b>RM 100\.00/);
+});
+
+test("a monthly fee that cannot be read is refused, and other payments show in their month", async () => {
+  const { call, addClient, make } = await office();
+  const bad = await addClient({ ...MONTHLY, monthly: "fifty" });
+  assert.equal(bad.status, 400);
+  assert.match(bad.body, /Write the monthly fee/);
+  assert.match(bad.body, /name="monthly" value="fifty"/);
+  await addClient(MONTHLY);
+  await make("receipt", [["Website setup", "1", "500"]]);
+  const record = recordOf((await call("GET", "/erp/clients/1")).body);
+  assert.match(record, /Website setup<\/td> <td class="num amount">RM 500\.00/);
+  assert.match(record, /Owes now<\/span><b>RM 100\.00/);
+});
+
